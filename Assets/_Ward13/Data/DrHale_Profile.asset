@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f6cb1f5f7332e43a2e84d2918998e5, type: 3}
+  m_Name: DrHale_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.AI.EnemyProfile
+  patrolSpeed: 1.1
+  alertSpeed: 0.9
+  searchSpeed: 2.2
+  chaseSpeed: 5
+  viewDistance: 14
+  viewAngle: 110
+  closeSenseRadius: 2
+  crouchViewMultiplier: 0.6
+  playerTargetHeight: 1.4
+  sightCheckInterval: 0.1
+  suspicionRiseRate: 0.8
+  suspicionDecayRate: 0.25
+  alertThreshold: 0.15
+  alertDuration: 4
+  chaseRepathInterval: 0.25
+  loseSightGrace: 2
+  catchDistance: 1.3
+  catchCooldown: 3
+  searchDuration: 12
+  searchRadius: 6
+  searchPointPause: 1.5
+  stuckTimeout: 3
