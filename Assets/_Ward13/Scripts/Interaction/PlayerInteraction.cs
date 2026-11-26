@@ -8,37 +8,49 @@ public class PlayerInteraction : MonoBehaviour
     public float interactionDistance = 3f;
     public TextMeshProUGUI interactionText;
 
-    private PlayerInput playerInput;
-    private InputAction interactAction;
-
-    void Awake()
-    {
-        playerInput = GetComponent<PlayerInput>();
-        interactAction = playerInput.actions["Interact"];
-    }
-
     void Start()
     {
-        interactionText.gameObject.SetActive(false);
+        // Automatically find the Main Camera
+        if (playerCamera == null)
+        {
+            playerCamera = Camera.main;
+        }
+
+        // Interaction text is optional for now
+        if (interactionText != null)
+        {
+            interactionText.gameObject.SetActive(false);
+        }
     }
 
     void Update()
     {
+        if (playerCamera == null)
+            return;
+
         Ray ray = new Ray(
             playerCamera.transform.position,
             playerCamera.transform.forward
         );
 
-        if (Physics.SphereCast(ray, 0.35f, out RaycastHit hit, interactionDistance))
+        if (Physics.SphereCast(
+            ray,
+            0.35f,
+            out RaycastHit hit,
+            interactionDistance))
         {
             IInteractable interactable =
                 hit.collider.GetComponent<IInteractable>();
 
             if (interactable != null)
             {
-                interactionText.gameObject.SetActive(true);
+                if (interactionText != null)
+                {
+                    interactionText.gameObject.SetActive(true);
+                }
 
-                if (interactAction.WasPressedThisFrame())
+                if (Keyboard.current != null &&
+                    Keyboard.current.eKey.wasPressedThisFrame)
                 {
                     interactable.Interact();
                 }
@@ -47,6 +59,9 @@ public class PlayerInteraction : MonoBehaviour
             }
         }
 
-        interactionText.gameObject.SetActive(false);
+        if (interactionText != null)
+        {
+            interactionText.gameObject.SetActive(false);
+        }
     }
 }
