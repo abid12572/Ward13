@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2850684730163156256}
   - component: {fileID: 1490073519161261343}
   - component: {fileID: 5050785441077143136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: HaiderPlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 529241411823085120}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}

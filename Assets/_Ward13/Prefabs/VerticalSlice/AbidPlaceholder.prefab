@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1801441203523717506}
   - component: {fileID: 6521676289265695861}
   - component: {fileID: 2678932564469127994}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AbidPlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
