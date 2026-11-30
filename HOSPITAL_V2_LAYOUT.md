@@ -33,6 +33,113 @@ The construction hierarchy has one 40 × 45 × 0.2 m floor at (0, −0.1, 0), us
 
 The exterior shell uses 86 linked `PF_Wall_2m` instances. North and south run the full 40 m at Z = ±22.4. East and west sit at X = ±19.9 and span Z = −22.3 to 22.3, butting into the north and south walls. Each side uses two 1.3 m end modules scaled on local X only to close the run. Wall tops reach Y = 3.2. The shell is continuous pending confirmation of entrance locations and widths.
 
+## Approved Phases 6.4–6.6 floor plan
+
+[Annotated top-down floor plan](HOSPITAL_V2_FLOOR_PLAN.svg). North is +Z and east is +X. Dimensions are in metres. The team approved the opening locations, circulation extents, and layout adjustments in this plan. The plan retains the 40 × 45 m shell, the Y = 0 floor, and the Y = 3.2 wall top.
+
+### Room boundaries and departures from D3
+
+Treat the recovered D3 rectangles as nominal layout zones. Interior walls are 0.20 m thick and centered on shared lines. Perimeter walls already take 0.20 m inward. A shared wall appears once, and perpendicular runs butt into it instead of passing through it. Room clear dimensions therefore differ from the nominal zones.
+
+Patient Room 1 is boxed in by the shell, Treatment, and Patient Room 2. The plan proposes a **3.4 × 3.5 m notch** in the northeast corner of Patient Room 2, X [−10.4, −7], Z [9.5, 13]. It becomes an independent access spur from the north gallery to Patient Room 1. Patient Room 2 keeps its D3 nominal envelope and has an L-shaped enclosure with **98.6 m² nominal plan area** before wall allowances. Its own door opens onto the patient approach. All other fully dimensioned D3 rooms retain their nominal rectangles.
+
+The older blockout established a south entry, reception and waiting on opposite sides, a central corridor, and side branches. Its entrance lobby was 18 × 16 m, Emergency was 16 × 14 m, and the main corridor was 7 m wide. The old Emergency placement was east of the spine. The D3 center on the west side governs this plan. The old lobby and Emergency dimensions cannot fit at their D3 centers within the footprint. No separate staff or storage dimensions were recovered.
+
+| Proposed space | Center or anchor (X, Z) | X range | Z range | Nominal dimensions |
+|---|---|---|---|---|
+| Emergency | (−13.5, −12), D3 center | −20 to −7 | −17 to −7 | 13 × 10 |
+| Main lobby core | (1.25, −16.75), D3 center | −5.5 to 8 | −22.5 to −11 | 13.5 × 11.5 |
+| Lobby overflow | Open to lobby along west side | −20 to −5.5 | −22.5 to −17 | 14.5 × 5.5 |
+| Reception zone | West side of lobby | −5.25 to −1.25 | −18 to −12 | 4 × 6 |
+| Waiting zone | East side of lobby | 4.5 to 7.75 | −20 to −12 | 3.25 × 8 |
+| Staff area | (11.75, −16.75) | 8 to 15.5 | −22.5 to −11 | 7.5 × 11.5 |
+| Storage | (17.75, −16.75) | 15.5 to 20 | −22.5 to −11 | 4.5 × 11.5 |
+
+Reception and waiting are open-use zones with an unobstructed path through the lobby. The southwest overflow and the space immediately east of Emergency remain connected to the lobby without a separating wall. The 1.5 m residual strip between the lounge and nurse station at X [−10.5, −9], Z [−3, 3] is a closed service chase, outside the public route.
+
+### Circulation and widths
+
+Clear widths below are conservative after deducting 0.10 m at each partition face or 0.20 m at an exterior face. Open boundaries can be wider. The cross-corridors open directly into the spine and clinical concourse.
+
+| Route | Proposed X range | Proposed Z range | Nominal width | Minimum clear width along run |
+|---|---|---|---|---|
+| Main spine | −2.5 to 4.5 | −11 to 9 | 7.0 | 6.8 |
+| Central junction at spine and patient/clinical approaches | −2.5 to 4.5 | 1 to 9 | 7.0 × 8.0 zone | Open intersections |
+| North gallery | −7 to 20 | 9 to 13 | 4.0 | 3.8 |
+| Patient approach | −7 to −2.5 | 3 to 9.5 | 4.5 | 4.3 |
+| Patient Room 1 spur | −10.4 to −7 | 9.5 to 13 | 3.4 | 3.2 |
+| West cross-corridor | −20 to −2.5 | −7 to −3 | 4.0 | 3.8 |
+| Clinical concourse | 4.5 to 10.5 | −7 to 9 | 6.0 | 5.8 |
+| South clinical cross-corridor | 4.5 to 20 | −11 to −7 | 4.0 | 3.8 |
+
+The public route runs from the entrance through the lobby and central junction, then to the north gallery for Treatment, Elevator Lobby, and Stairwell. The clinical concourse connects the north gallery and south clinical cross-corridor back to the spine to provide a loop. The west branch provides independent access to Emergency and the lounge. The spawn remains at (0, 0.1, −4) inside the open spine. The current camera uses a 4 m follow distance, 0.8 m shoulder offset, and 0.25 m collision radius. The plan provides room to turn at junctions, with gameplay checks still needed at doorways and the access spur.
+
+### Door and window schedule
+
+Centers are world (X, Z) at Y = 0. Bay axis identifies the direction of the opening along the wall. All door schedules use the 3 m nominal double bay with 1.90 m clear frame width and 2.5216 m clear height. The existing placeholder controllers have a 1.00 m diameter, so the 0.95 m single frame is unsuitable. Install linked assemblies with doors swinging into their served rooms, except the exterior entrance, which swings outward. Verify open leaf clearance and interaction from both sides. The entrance ends at the footprint edge. An exterior apron is outside this plan.
+
+| ID | Connection | Center (X, Z) | Bay axis | Assembly |
+|---|---|---|---|---|
+| D01 | Main entrance | (0, -22.4) | X | Double door |
+| D02 | Patient Room 1 | (-8.7, 13) | X | Double door |
+| D03 | Patient Room 2 | (-7, 7) | Z | Double door |
+| D04 | Patient lounge | (-15.25, -3) | X | Double door |
+| D05 | Nurse station | (-2.5, 1.2) | Z | Open double frame |
+| D06 | Treatment room | (0.5, 13) | X | Double door |
+| D07 | Elevator lobby | (10.75, 13) | X | Open double frame |
+| D08 | Stairwell reserve | (16.75, 13) | X | Double door |
+| D09 | Consultation | (10.5, 5) | Z | Double door |
+| D10 | Examination | (10.5, -3) | Z | Double door |
+| D11 | Emergency | (-13.5, -7) | X | Double door |
+| D12 | Staff area | (11.75, -11) | X | Double door |
+| D13 | Storage | (17.75, -11) | X | Double door |
+
+| ID | Serves | Center (X, Z) | Bay axis |
+|---|---|---|---|
+| W01 | Patient Room 1 north | (-15, 22.4) | X |
+| W02 | Patient Room 1 north | (-11, 22.4) | X |
+| W03 | Treatment north | (1, 22.4) | X |
+| W04 | Treatment north | (5, 22.4) | X |
+| W05 | Consultation east | (19.9, 5) | Z |
+| W06 | Examination east | (19.9, -3) | Z |
+| W07 | Nurse station observation | (-2.5, -1.75) | Z |
+
+Each 2 m window is a solid glazing bay using `PF_Window_2m`. Keep the exterior face aligned to the shell, allowing for the 0.177 m window depth versus the 0.20 m wall depth. For doors and windows on the exterior, resegment only the affected shell spans and keep all unaffected spans and the floor. Keep the elevator and stairwell footprints reserved. Build only their enclosing partitions and scheduled access during this pass.
+
+## As built in Phases 6.4–6.6
+
+The saved scene contains 25 interior wall runs and 131 new linked wall instances, including replacement spans around exterior bays. Ten original exterior spans affected by approved bays were deactivated and retained. The approved floor, unaffected shell spans, and inactive reference hierarchy were preserved. The scene has 17 department anchors and eight circulation anchors for inspection and later integration. The lobby overflow and junction signage space remain open.
+
+### Clear dimensions and openings
+
+| Enclosed area | Clear width × length in metres |
+|---|---|
+| Patient Room 1 | 12.7 × 9.2 |
+| Patient Room 2 | L-shaped, 12.7 lower width, 9.3 upper width, 8.3 overall length |
+| Patient lounge | 9.2 × 7.3 |
+| Nurse station | 6.3 × 5.8 between solid wall faces |
+| Treatment | 14.8 × 9.2 |
+| Elevator lobby reserve | 5.3 × 9.2 |
+| Stairwell reserve | 6.2 × 9.2 |
+| Consultation and Examination | 9.2 × 7.8 each |
+| Emergency | 12.7 × 9.8 |
+| Staff | 7.3 × 11.2 |
+| Storage | 4.2 × 11.2 |
+
+The assigned room anchors match the approved schedule. Reception, waiting, main lobby, lobby overflow, and junction remain open-use zones. Measured clear cross-sections were 3.8 m in the north gallery and both cross-corridors, 3.3 m along the Patient Room 1 spur at X = −9.9, and 12.8 m across the combined spine and clinical concourse at Z = 0. Where the corridors open into the junction, the named width represents an allocated route through a wider open space.
+
+All 13 door or frame bays and seven glazing bays are installed. D05 and D07 are open frames at 1.90 m clear width. At full runtime swing, the double door leaves reduce the clear width of the 11 operable bays to about 1.8235 m. Exterior glazing pivots are shifted outward by 0.0115 m to align the thinner glazing with the exterior face. Interior glazing centers remain on the approved partitions.
+
+### Verification
+
+- Unity reported 275 linked, solid wall and opening colliders, excluding the floor. A collider-bounds scan found no positive-volume intersections at a 0.1 mm tolerance. All 25 interior runs and all four shell runs had continuous collider coverage at Y = 2.8 m, above the doorway openings. It confirmed wall tops at Y = 3.2 m.
+- A 0.10 m grid test with a 0.51 m clearance radius, using the as-built obstacle bounds and ignoring operable leaves, reached every public department and route anchor from the spawn. The service chase was unreachable.
+- In Play Mode, the existing spawner was invoked for the Abid placeholder and the existing door interaction method was exercised on all 11 assemblies. Each door opened in its planned direction and closed again. Sphere casts using the interaction system's radius and range detected each assembly from both sides. With the doors open, the 1.00 m wide, 2.00 m tall controller passed all 13 bays in both directions, including the south threshold. The test drove the controller through Unity's movement API. It did not replay keyboard input or drive the normal third-person view through the full route.
+- The entrance crossing verified the threshold. A supported exterior approach still requires a future apron beyond the current floor. The elevator lobby and stairwell remain reserved for Phase 6.8.
+- Unity Console reported zero errors. The scene was saved, and a comparison against the baseline found no removed serialized objects and changes to existing records limited to construction parent references and the affected original shell spans.
+
+Captures from Unity include the [orthographic Top view](Captures/Hospital_V2_6466_Top.png), [lobby](Captures/Hospital_V2_6466_Lobby.png), [central junction](Captures/Hospital_V2_6466_Central_Junction.png), [patient wing](Captures/Hospital_V2_6466_Patient_Wing.png), and [clinical wing](Captures/Hospital_V2_6466_Clinical_Wing.png). The Top capture used a temporary camera pointing down from +Y and excludes editor selection overlays and gizmos.
+
 ## Pre-construction live measurements
 
 Measured through Unity MCP in `Hospital_V2`. The inventory includes the inactive `Hospital_Structure` root and all 168 descendants, including 140 mesh objects and 138 colliders. Bounds use transformed mesh bounds and authored collider geometry, which can be measured while the parent is inactive. Reported extents are axis-aligned, in metres. For shaped meshes, they describe the envelope.
