@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -35,7 +36,8 @@ public class ThirdPersonCamera : MonoBehaviour
 
         if (Mouse.current != null)
         {
-            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+            Vector2 mouseDelta =
+                Mouse.current.delta.ReadValue();
 
             yaw += mouseDelta.x * mouseSensitivity;
             pitch -= mouseDelta.y * mouseSensitivity;
@@ -43,40 +45,54 @@ public class ThirdPersonCamera : MonoBehaviour
             pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
         }
 
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Quaternion rotation =
+            Quaternion.Euler(pitch, yaw, 0f);
+
+        Vector3 pivotPosition =
+            target.position
+            + Vector3.up * verticalOffset;
 
         Vector3 shoulderPosition =
-            target.position
-            + rotation * Vector3.right * shoulderOffset
-            + Vector3.up * verticalOffset;
+            pivotPosition
+            + rotation * Vector3.right * shoulderOffset;
 
         Vector3 desiredCameraPosition =
             shoulderPosition
             - rotation * Vector3.forward * distance;
 
         Vector3 direction =
-            desiredCameraPosition - shoulderPosition;
+            desiredCameraPosition - pivotPosition;
 
-        float finalDistance = distance;
-
-        // Check for walls/objects between player and camera
-        if (Physics.SphereCast(
-            shoulderPosition,
-            collisionRadius,
-            direction.normalized,
-            out RaycastHit hit,
-            distance))
-        {
-            finalDistance =
-                Mathf.Max(
-                    hit.distance - collisionPadding,
-                    0.5f
-                );
-        }
+        float castDistance = direction.magnitude;
 
         Vector3 finalCameraPosition =
-            shoulderPosition
-            - rotation * Vector3.forward * finalDistance;
+            desiredCameraPosition;
+
+        // Ignore the Player layer
+        int collisionMask =
+            Physics.DefaultRaycastLayers
+            & ~LayerMask.GetMask("Player");
+
+        // Detect obstacles between target and camera
+        if (castDistance > 0.001f &&
+            Physics.SphereCast(
+                pivotPosition,
+                collisionRadius,
+                direction.normalized,
+                out RaycastHit hit,
+                castDistance,
+                collisionMask,
+                QueryTriggerInteraction.Ignore))
+        {
+            float safeDistance = Mathf.Max(
+                hit.distance - collisionPadding,
+                0f
+            );
+
+            finalCameraPosition =
+                pivotPosition
+                + direction.normalized * safeDistance;
+        }
 
         transform.position = finalCameraPosition;
         transform.rotation = rotation;
