@@ -41,7 +41,9 @@ Unity MCP confirmed 87 enabled colliders on active objects, one per wall module 
 
 The approved [annotated floor plan](HOSPITAL_V2_FLOOR_PLAN.svg) is implemented in the saved `Hospital_V2` scene. Phases 6.4–6.6 added shared partitions, department and circulation anchors, 13 door or frame bays, seven window bays, and the open circulation network. D05 and D07 remain open. The construction retains the lobby overflow and reserves the junction, elevator lobby, and stairwell for future work. See the [as-built layout and verification](HOSPITAL_V2_LAYOUT.md#as-built-in-phases-6466) for clear dimensions, static and Play Mode test results, and five Unity screenshots.
 
-The 1.00 m wide Abid controller passed all 13 bays in both directions in Play Mode, and all 11 door assemblies opened and closed through their interaction method. The service chase is outside the accessible circulation network. The Console reported zero errors. End-to-end keyboard interaction and camera behaviour still need a gameplay pass. The main entrance has a tested threshold and still needs an exterior apron in a future pass. Phase 6.7 awaits review.
+The 1.00 m wide Abid controller passed all 13 bays in both directions in Play Mode, and all 11 door assemblies opened and closed through their interaction method. The service chase is outside the accessible circulation network.
+
+Phases 6.7–6.8 are built and saved. Two lobby piers, corner and door trims, and a flush supported entrance apron are installed. The reserved areas now contain a modular elevator cabin with visible controls and a guarded switchback stair. The existing controller traversed both flights and the cabin, and simulated W input moved the player from the lobby through the south entrance to the apron. The upper landing is blocked. Elevator doors remain parked open and floor controls are visual pending gameplay integration. The existing camera retracts tightly inside the cabin despite clear sampled camera positions. The Console reported zero errors. See the [as-built Phase 6.7–6.8 notes and captures](HOSPITAL_V2_LAYOUT.md#as-built-in-phases-6768). Phase 6.9 awaits review.
 
 | Step | Planned work |
 |---|---|
@@ -51,8 +53,8 @@ The 1.00 m wide Abid controller passed all 13 bays in both directions in Play Mo
 | 6.4 | Complete. Shared walls and department layout installed. |
 | 6.5 | Complete. Thirteen door or frame bays and seven glazing bays installed. |
 | 6.6 | Complete. Corridor and junction layout verified. |
-| 6.7 | Place pillars and structural details. |
-| 6.8 | Construct elevator and stairwell areas. |
+| 6.7 | Complete. Installed lobby piers, structural trims, and entrance apron. |
+| 6.8 | Complete for architecture. Installed elevator cabin and staircase, with future elevator logic and camera review recorded. |
 | 6.9 | Install ceiling modules. |
 | 6.10 | Place fluorescent fixtures. |
 | 6.11 | Test the complete architecture, including route connectivity, clearances, collisions, and camera behaviour. |

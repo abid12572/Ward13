@@ -140,6 +140,30 @@ All 13 door or frame bays and seven glazing bays are installed. D05 and D07 are 
 
 Captures from Unity include the [orthographic Top view](Captures/Hospital_V2_6466_Top.png), [lobby](Captures/Hospital_V2_6466_Lobby.png), [central junction](Captures/Hospital_V2_6466_Central_Junction.png), [patient wing](Captures/Hospital_V2_6466_Patient_Wing.png), and [clinical wing](Captures/Hospital_V2_6466_Clinical_Wing.png). The Top capture used a temporary camera pointing down from +Y and excludes editor selection overlays and gizmos.
 
+## As built in Phases 6.7–6.8
+
+### Structure and main entrance
+
+- Two linked 0.50 × 3.2 × 0.50 m lobby piers stand at (−5.5, −20.95) and (6.8, −20.95), outside the main entry route. They have solid colliders and decorative head and base trims. The central junction remains open, with shallow decorative corner protection on the exposed nurse station corner.
+- The south apron is a supported 6 × 3.5 m slab, X [−3, 3], Z [−26, −22.5], with a solid BoxCollider and top at Y = 0. It meets the existing floor flush at Z = −22.5 and leaves the enclosed 40 × 45 m shell unchanged.
+- The existing south door pivots and colliders were retained. Thin non-colliding meeting and header seals were added to its leaves to reduce the visible daylight gap.
+
+### Elevator
+
+The single elevator is centered on X = 10.75 within the approved lobby. The open front bay is at Z = 17.75 and uses the linked 3 m double frame with a 1.90 m clear opening. The clear cabin is approximately 4.20 × 4.25 m with a ceiling underside at Y = 3.2. Its finish sits over the continuous load-bearing floor. Wall, roof, frame, and parked door leaves have solid colliders. The exterior call button and floor indicator, interior control panel, and reserved floor 13 button are visible. The leaves are parked open for free access. Door travel, button logic, and the Ward 13 transition are future work. The cabin uses the hospital kit with three new shared finishes for the elevator and metal details.
+
+### Stairwell
+
+The switchback stays inside the reserved stairwell. Both flights are 2.55 m wide, with eight 0.20 m risers and 0.40 m treads each. The lower flight climbs north from Z = 16 to 19.2. The return flight climbs south. The intermediate landing is 6.20 × 3.10 m at Y = 1.6. The terminal landing is at Y = 3.2 and ends at a solid barrier 2.7 m above it. The stairwell enclosure extends locally to Y = 5.9. There is no open upper-floor route. Each flight has handrails and guards, with linked kit walls enclosing the stairs. No general ceiling, lighting, or second hospital floor was installed.
+
+### Verification
+
+- Physics inspected 72 new solid colliders. At 1 mm tolerance, the only reported penetrations were six designed handrail joints. The landing was adjusted to butt against the existing wall faces. The enclosed floor collider still measures 40 × 45 m.
+- In Play Mode, the original Abid controller traversed the cabin in both directions and was supported on the apron. It ascended and descended both flights, crossed the intermediate landing, and stopped against the upper terminal barrier. The three current character prefabs share the measured 1.00 m wide, 2.00 m tall controller dimensions. The other two characters were not individually driven.
+- A virtual keyboard supplied W to the existing movement update, which moved the Abid character through the open south door and onto the apron. This is a simulated input check. Stair and cabin traversal used direct controller movement.
+- The existing third-person camera was sampled near the pillar, door, stair landings, and cabin. A cabin ceiling clip found on the first pass was resolved by raising the local ceiling to Y = 3.2. The final sampled camera spheres did not intersect geometry. In the cabin, the collision camera still retracted to roughly 0.48–0.52 m at the default 15° pitch and closer at steeper pitches. A free-look gameplay pass and any cabin-specific camera behaviour remain open.
+- Unity Console reported zero errors before saving. Captures include the [orthographic Top](Captures/Hospital_V2_6768_Top.png), [structural details](Captures/Hospital_V2_6768_Structure.png), [entrance apron](Captures/Hospital_V2_6768_Apron.png), [elevator lobby](Captures/Hospital_V2_6768_Elevator_Lobby.png), [elevator interior](Captures/Hospital_V2_6768_Elevator_Cabin.png), and [stairwell](Captures/Hospital_V2_6768_Stairwell.png).
+
 ## Pre-construction live measurements
 
 Measured through Unity MCP in `Hospital_V2`. The inventory includes the inactive `Hospital_Structure` root and all 168 descendants, including 140 mesh objects and 138 colliders. Bounds use transformed mesh bounds and authored collider geometry, which can be measured while the parent is inactive. Reported extents are axis-aligned, in metres. For shaped meshes, they describe the envelope.
