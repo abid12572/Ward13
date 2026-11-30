@@ -15,7 +15,7 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadHospital()
     {
-        SceneManager.LoadScene("Hospital");
+        SceneManager.LoadScene("Hospital_V2");
     }
 
     public void LoadWard13()

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
@@ -40,7 +41,7 @@ public class PlayerInteraction : MonoBehaviour
             interactionDistance))
         {
             IInteractable interactable =
-                hit.collider.GetComponent<IInteractable>();
+                hit.collider.GetComponentInParent<IInteractable>();
 
             if (interactable != null)
             {
