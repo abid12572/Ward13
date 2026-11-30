@@ -164,6 +164,35 @@ The switchback stays inside the reserved stairwell. Both flights are 2.55 m wide
 - The existing third-person camera was sampled near the pillar, door, stair landings, and cabin. A cabin ceiling clip found on the first pass was resolved by raising the local ceiling to Y = 3.2. The final sampled camera spheres did not intersect geometry. In the cabin, the collision camera still retracted to roughly 0.48–0.52 m at the default 15° pitch and closer at steeper pitches. A free-look gameplay pass and any cabin-specific camera behaviour remain open.
 - Unity Console reported zero errors before saving. Captures include the [orthographic Top](Captures/Hospital_V2_6768_Top.png), [structural details](Captures/Hospital_V2_6768_Structure.png), [entrance apron](Captures/Hospital_V2_6768_Apron.png), [elevator lobby](Captures/Hospital_V2_6768_Elevator_Lobby.png), [elevator interior](Captures/Hospital_V2_6768_Elevator_Cabin.png), and [stairwell](Captures/Hospital_V2_6768_Stairwell.png).
 
+## As built in Phases 6.9–6.11
+
+### Roof, fixtures, and floor
+
+- Added 130 linked ceiling modules in dedicated bay groups. The standard underside is Y = 3.2 m, and the stairwell roof underside is Y = 5.9 m, with 2.7 m over the upper landing. The four existing elevator cabin ceiling modules remain at Y = 3.2 m. The roof closes against the stairwell headwall without overlapping it.
+- Installed 72 linked emissive fluorescent fixtures, each with a short-range, cool-neutral, unshadowed realtime spotlight. Flat cool-neutral ambient light fills the gaps between fixture cones. The existing directional light remains the sole realtime shadow caster. The PC URP asset was retained. A metre-grid floor sample found at most three spot cones overlapping one point. A central-junction render sample was about 6% brighter with the fixtures' spotlights enabled than with the spotlights disabled. This is a scene comparison, not a photometric or target-hardware benchmark.
+- The original slab material had a white base color and no texture. The new slab material uses a repeatable crop from the existing hospital floor atlas, with approximately 0.45 m tiles. The original atlas, material, and slab collider were preserved.
+- Solid temporary parapets close the three exposed edges of the south apron. The upper stair terminal landing now has a wall-supported slab with 3.0 m of clearance underneath, preserving its Y = 3.2 m walking surface and opening the approach beyond D08.
+
+No lightmaps were baked. The scene uses realtime lights as saved. A build profile on the target laptop can determine whether to bake static fill and keep selected fixtures realtime for later horror lighting.
+
+### Verification
+
+- The 134 ceiling colliders, including the four retained cabin modules, cover approximately 1,800 m². A 0.25 m grid check found no holes or duplicate coverage. The final penetration check found no unintended overlaps greater than 1 mm in the ceilings, revised landing, or apron barriers. The inherited room boundaries, doors, windows, and pillar positions were retained. The script and serialized-reference scan found zero missing scripts or unresolved non-null component references. The four spawner references resolved.
+- The existing Character Selection buttons were invoked in Play Mode. Each loaded Hospital_V2, spawned the correct Abid, Areeba, or Haider placeholder, and bound the camera. Virtual keyboard input tested W and W+Left Shift through each character's existing movement code. Simulated E input passed through the existing camera interaction cast and opened all 11 interactive door assemblies. Door tests used controlled aim positions.
+- With the doors open, direct controller tests passed all 13 bays in both directions for all three characters. Separate controller probes tested cabin entry and exit, both stair flights, the intermediate and upper landings, the terminal barrier, and all three apron boundaries with each character. Those probes supplement the earlier room and circulation reachability check. They did not trace one uninterrupted manual gameplay route.
+- Hospital_V2 enables a scene-local option on the existing third-person camera. It lowers the pivot under close ceilings and adjusts framing when the collision cast shortens the follow distance. Other scenes retain their previous configuration. A simulated mouse delta exercised free-look. Sixteen controlled camera poses produced no geometry-sphere intersections. At the cabin center and 15° pitch, the camera had about 1.8 m of horizontal offset and kept the sampled body point on screen. Tight positions against the cabin rear, pillar, entrance, and upper stairs can still crop the character.
+- Unity reported zero Console errors and warnings at verification. An Editor Play Mode sample was approximately 16.5 ms per frame on the current machine. A standalone target-laptop performance test and manual keyboard-and-mouse playthrough remain open.
+
+### Final captures
+
+- [Orthographic Top, ceilings hidden](Captures/Hospital_V2_6911/01_Top.png) · [Exterior, ceilings installed](Captures/Hospital_V2_6911/02_Exterior.png)
+- [Entrance and lobby](Captures/Hospital_V2_6911/03_Entrance_Lobby.png) · [Central junction](Captures/Hospital_V2_6911/04_Central_Junction.png) · [Patient corridor](Captures/Hospital_V2_6911/05_Patient_Wing.png) · [Clinical corridor](Captures/Hospital_V2_6911/06_Clinical_Wing.png)
+- [Patient room](Captures/Hospital_V2_6911/07_Patient_Room.png) · [Treatment room](Captures/Hospital_V2_6911/08_Treatment_Room.png)
+- [Elevator lobby](Captures/Hospital_V2_6911/09_Elevator_Lobby.png) · [Elevator cabin](Captures/Hospital_V2_6911/10_Elevator_Cabin.png) · [Stairwell](Captures/Hospital_V2_6911/11_Stairwell.png)
+- [Ceiling fixtures](Captures/Hospital_V2_6911/12_Ceiling_Fixtures.png) · [Spawned-player third-person view](Captures/Hospital_V2_6911/13_Third_Person.png)
+
+Ceiling, cabin roof, and lighting visibility was restored after the Top capture. The scene was saved in Edit Mode.
+
 ## Pre-construction live measurements
 
 Measured through Unity MCP in `Hospital_V2`. The inventory includes the inactive `Hospital_Structure` root and all 168 descendants, including 140 mesh objects and 138 colliders. Bounds use transformed mesh bounds and authored collider geometry, which can be measured while the parent is inactive. Reported extents are axis-aligned, in metres. For shaped meshes, they describe the envelope.

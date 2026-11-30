@@ -43,7 +43,11 @@ The approved [annotated floor plan](HOSPITAL_V2_FLOOR_PLAN.svg) is implemented i
 
 The 1.00 m wide Abid controller passed all 13 bays in both directions in Play Mode, and all 11 door assemblies opened and closed through their interaction method. The service chase is outside the accessible circulation network.
 
-Phases 6.7–6.8 are built and saved. Two lobby piers, corner and door trims, and a flush supported entrance apron are installed. The reserved areas now contain a modular elevator cabin with visible controls and a guarded switchback stair. The existing controller traversed both flights and the cabin, and simulated W input moved the player from the lobby through the south entrance to the apron. The upper landing is blocked. Elevator doors remain parked open and floor controls are visual pending gameplay integration. The existing camera retracts tightly inside the cabin despite clear sampled camera positions. The Console reported zero errors. See the [as-built Phase 6.7–6.8 notes and captures](HOSPITAL_V2_LAYOUT.md#as-built-in-phases-6768). Phase 6.9 awaits review.
+Phases 6.7–6.8 were approved. Two lobby piers, corner and door trims, a flush apron, a modular elevator cabin, and a guarded switchback stair are installed. Elevator doors remain parked open and floor controls are visual pending gameplay integration. See the [as-built Phase 6.7–6.8 notes and captures](HOSPITAL_V2_LAYOUT.md#as-built-in-phases-6768).
+
+Phases 6.9–6.11 are built, verified, and saved. Complete modular ceiling coverage, 72 fluorescent fixtures, a tiled slab finish, and apron parapets are installed. The stair approach and close camera framing were refined. All three selection buttons and player spawns passed automated Play Mode checks. Each controller passed every doorway in both directions, and simulated W, Shift, E, and mouse input exercised the existing systems. Unity reported zero errors and warnings. See the [final architectural verification and thirteen captures](HOSPITAL_V2_LAYOUT.md#as-built-in-phases-69611).
+
+The architectural milestone is ready for review. Remaining follow-up includes a hands-on gameplay and target-hardware performance pass, close camera checks in tight corners, and the later furnishing, medical equipment, signage, and story work. The realtime lighting is usable without a bake. Baking static fill can be assessed after performance profiling.
 
 | Step | Planned work |
 |---|---|
@@ -55,9 +59,9 @@ Phases 6.7–6.8 are built and saved. Two lobby piers, corner and door trims, an
 | 6.6 | Complete. Corridor and junction layout verified. |
 | 6.7 | Complete. Installed lobby piers, structural trims, and entrance apron. |
 | 6.8 | Complete for architecture. Installed elevator cabin and staircase, with future elevator logic and camera review recorded. |
-| 6.9 | Install ceiling modules. |
-| 6.10 | Place fluorescent fixtures. |
-| 6.11 | Test the complete architecture, including route connectivity, clearances, collisions, and camera behaviour. |
+| 6.9 | Complete. Linked ceiling modules cover the hospital, including the retained cabin ceiling and raised stairwell roof. |
+| 6.10 | Complete. Emissive fixtures, realtime interior lighting, and basic floor finish are installed. |
+| 6.11 | Complete for this architectural pass. Scene saved after geometry, controller, input, camera, and Console checks. |
 
 After architecture, add furniture, medical equipment, signage, functional lighting, environmental details, and story integration.
 
