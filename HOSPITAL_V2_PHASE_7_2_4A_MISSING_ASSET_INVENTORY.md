@@ -4,6 +4,8 @@
 
 [Coverage overlay](HOSPITAL_V2_PHASE_7_2_4A_COVERAGE.svg) · [Approved placement and mounting schedule](HOSPITAL_V2_FURNISHING_PLAN.md) · [Approved furnishing layout](HOSPITAL_V2_FURNISHING_LAYOUT.svg)
 
+**Implementation cross-reference.** [Phase 7.2.5](HOSPITAL_V2_PHASE_7_2_5_CUSTOM_FURNITURE.md) supplies the custom D01, D03, D08 and E01–E19 families for review and the minor D10 refinements. The original audit counts below record the approved checkpoint. Later decisions accept the adapted D04 cart, keep X4 as the diagnostic host and retain X5 as a trolley. The original placement schedule continues to govern installation.
+
 ## Checkpoint and evidence
 
 - `ward13_ai_development` started clean. HEAD, remote-tracking ref and directly queried GitHub branch all matched `7fab98c010c03cb49cd91f68a02133e5383ab324` (approved Phase 7.2.3).

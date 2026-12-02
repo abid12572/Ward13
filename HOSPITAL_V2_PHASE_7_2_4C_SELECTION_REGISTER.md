@@ -72,3 +72,6 @@ The ten families cover **30 placements**. D10 contains three components at one s
 | [D10-C03 · Pulse oximeter](https://kernelcad.com/catalog/medical/pulse-oximeter/) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), Free (USD 0), GLB/STEP listed | GLB, STEP. 148 triangles; 0.092157 × 0.069907 × 0.05 m publisher axis order | 85 (19/20/18/20/8) → 79 (15/18/18/20/8) | **CONDITIONAL**. Small clamp and dark screen are recognizable in close-up; angular form and saturated accents need a neutral material pass if selected. Evaluate together with cuff and stethoscope. |
 
 [Visual comparison](HOSPITAL_V2_PHASE_7_2_4C_VISUAL_COMPARISON.html) · [Selection register](HOSPITAL_V2_PHASE_7_2_4C_SELECTION_REGISTER.md) · [License verification](HOSPITAL_V2_PHASE_7_2_4C_LICENSE_VERIFICATION.md) · [Acquisition manifest](HOSPITAL_V2_PHASE_7_2_4C_ACQUISITION_MANIFEST.md)
+# Phase 7.2.5 follow-up
+
+The project lead approved the custom furnishing library, the three D10 refinements on X4, and the E16 offset support proposal for future in-room implementation and validation on 3 December 2026. The custom visual and material direction is accepted. See the [approved Phase 7.2.5 report](HOSPITAL_V2_PHASE_7_2_5_CUSTOM_FURNITURE.md).

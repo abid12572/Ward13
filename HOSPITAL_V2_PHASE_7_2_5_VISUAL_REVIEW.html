@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital V2 · Phase 7.2.5 visual review</title>
+<style>
+:root{color-scheme:light;--ink:#233a30;--paper:#f5f6ee;--line:#cdd8cc;--sage:#e5ece3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1480px;padding:clamp(1rem,3vw,3rem);margin:auto}
+header{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.07;letter-spacing:-.045em;margin:0 0 1rem}
+h2{margin-top:2.5rem}p{max-width:75ch}
+a{color:#234f3d;text-underline-offset:.2em}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}
+img{display:block;width:100%;height:auto;background:var(--sage)}
+figcaption{padding:.7rem .9rem;font-size:.95rem}
+.hero img{max-height:1400px;object-fit:contain}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Hospital V2 custom furnishing review</h1>
+<p>Phase 7.2.5 · Neutral Unity previews. Fit images use isolated prefab assemblies. The E16 support schematic records a read-only bounds check and remains a proposal.</p>
+<nav aria-label="Review files"><a href="HOSPITAL_V2_PHASE_7_2_5_CUSTOM_FURNITURE.md">Technical report</a><a href="Captures/Hospital_V2_725_Review_Images.zip">Download review images</a></nav>
+</header>
+<section>
+<h2>Library overview</h2>
+<div class="hero">
+<figure><a href="Captures/Hospital_V2_725/Complete_Custom_Library.png"><img loading="eager" src="Captures/Hospital_V2_725/Complete_Custom_Library.png" alt="All custom families and the diagnostic set"></a><figcaption>All custom families and the diagnostic set</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Workstations and tabletop fit</h2>
+<div class="grid">
+<figure><a href="Captures/Hospital_V2_725/Workstation_On.png"><img loading="lazy" src="Captures/Hospital_V2_725/Workstation_On.png" alt="D01 · powered on, fictional hospital interface"></a><figcaption>D01 · powered on, fictional hospital interface</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Workstation_Off.png"><img loading="lazy" src="Captures/Hospital_V2_725/Workstation_Off.png" alt="D01 · powered off, dark LCD"></a><figcaption>D01 · powered off, dark LCD</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/R1_DualWorkstation.png"><img loading="lazy" src="Captures/Hospital_V2_725/R1_DualWorkstation.png" alt="R1 · two workstations on the actual reception prefab"></a><figcaption>R1 · two workstations on the actual reception prefab</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/R1_ServiceFascia.png"><img loading="lazy" src="Captures/Hospital_V2_725/R1_ServiceFascia.png" alt="R1 / G2 · high service fascia, lower south service end, and plaque backing trial"></a><figcaption>R1 / G2 · high service fascia, lower south service end, and plaque backing trial</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/N1_DualWorkstation.png"><img loading="lazy" src="Captures/Hospital_V2_725/N1_DualWorkstation.png" alt="N1 · two workstations on the observation desk"></a><figcaption>N1 · two workstations on the observation desk</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/C1_X2_Workstation.png"><img loading="lazy" src="Captures/Hospital_V2_725/C1_X2_Workstation.png" alt="C1 / X2 · shared clinical desk and single workstation"></a><figcaption>C1 / X2 · shared clinical desk and single workstation</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Examination couch</h2>
+<div class="grid">
+<figure><a href="Captures/Hospital_V2_725/ExaminationCouch.png"><img loading="lazy" src="Captures/Hospital_V2_725/ExaminationCouch.png" alt="X1 · adjustable-head profile and integrated access step"></a><figcaption>X1 · adjustable-head profile and integrated access step</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Couch_AccessStep.png"><img loading="lazy" src="Captures/Hospital_V2_725/Couch_AccessStep.png" alt="X1 · separate grounded step supports and unobstructed tread"></a><figcaption>X1 · separate grounded step supports and unobstructed tread</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Couch_RearFrame.png"><img loading="lazy" src="Captures/Hospital_V2_725/Couch_RearFrame.png" alt="X1 · rear frame and headrest support"></a><figcaption>X1 · rear frame and headrest support</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Curtains and mounting</h2>
+<div class="grid">
+<figure><a href="Captures/Hospital_V2_725/Curtain_P18_Deployed.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_P18_Deployed.png" alt="P18 · deployed"></a><figcaption>P18 · deployed</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_P18_Gathered.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_P18_Gathered.png" alt="P18 · gathered at the west end"></a><figcaption>P18 · gathered at the west end</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_E8_Deployed.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_E8_Deployed.png" alt="E8 · deployed"></a><figcaption>E8 · deployed</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_E8_Gathered.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_E8_Gathered.png" alt="E8 · gathered at the south end"></a><figcaption>E8 · gathered at the south end</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_E16_Deployed.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_E16_Deployed.png" alt="E16 · deployed"></a><figcaption>E16 · deployed</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_E16_Gathered.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_E16_Gathered.png" alt="E16 · gathered at the south end"></a><figcaption>E16 · gathered at the south end</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_T8_Deployed.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_T8_Deployed.png" alt="T8 · deployed"></a><figcaption>T8 · deployed</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Curtain_T8_Gathered.png"><img loading="lazy" src="Captures/Hospital_V2_725/Curtain_T8_Gathered.png" alt="T8 · gathered at the north end"></a><figcaption>T8 · gathered at the north end</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/E16_RailAndExistingSupports.png"><img loading="lazy" src="Captures/Hospital_V2_725/E16_RailAndExistingSupports.png" alt="E16 · rail and scheduled supports in isolation"></a><figcaption>E16 · rail and scheduled supports in isolation</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/E16_OffsetSupport_Diagram.png"><img loading="lazy" src="Captures/Hospital_V2_725/E16_OffsetSupport_Diagram.png" alt="E16 · read-only fixture-bounds trial and alternate support concept"></a><figcaption>E16 · read-only fixture-bounds trial and alternate support concept</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Diagnostic instruments</h2>
+<div class="grid">
+<figure><a href="Captures/Hospital_V2_725/BloodPressureMonitor_Before.png"><img loading="lazy" src="Captures/Hospital_V2_725/BloodPressureMonitor_Before.png" alt="Blood pressure monitor · before"></a><figcaption>Blood pressure monitor · before</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/BloodPressureMonitor_After.png"><img loading="lazy" src="Captures/Hospital_V2_725/BloodPressureMonitor_After.png" alt="Blood pressure monitor · rounded cuff and flexible pressure hose"></a><figcaption>Blood pressure monitor · rounded cuff and flexible pressure hose</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Stethoscope_Before.png"><img loading="lazy" src="Captures/Hospital_V2_725/Stethoscope_Before.png" alt="Stethoscope · before"></a><figcaption>Stethoscope · before</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Stethoscope_After.png"><img loading="lazy" src="Captures/Hospital_V2_725/Stethoscope_After.png" alt="Stethoscope · smoother branches, metal ear tubes and eartips"></a><figcaption>Stethoscope · smoother branches, metal ear tubes and eartips</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/PulseOximeter_Before.png"><img loading="lazy" src="Captures/Hospital_V2_725/PulseOximeter_Before.png" alt="Pulse oximeter · before"></a><figcaption>Pulse oximeter · before</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/PulseOximeter_After.png"><img loading="lazy" src="Captures/Hospital_V2_725/PulseOximeter_After.png" alt="Pulse oximeter · rounded clamshell with original fictional screen"></a><figcaption>Pulse oximeter · rounded clamshell with original fictional screen</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/X4_DiagnosticTrial.png"><img loading="lazy" src="Captures/Hospital_V2_725/X4_DiagnosticTrial.png" alt="X4 · complete set on the approved clinical cabinet in isolation"></a><figcaption>X4 · complete set on the approved clinical cabinet in isolation</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Room furnishings and accessories</h2>
+<div class="grid">
+<figure><a href="Captures/Hospital_V2_725/ReceptionCounter.png"><img loading="lazy" src="Captures/Hospital_V2_725/ReceptionCounter.png" alt="E01 · reception counter"></a><figcaption>E01 · reception counter</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/NurseObservationDesk.png"><img loading="lazy" src="Captures/Hospital_V2_725/NurseObservationDesk.png" alt="E02 · observation desk"></a><figcaption>E02 · observation desk</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/ClinicalDesk.png"><img loading="lazy" src="Captures/Hospital_V2_725/ClinicalDesk.png" alt="E03 · clinical desk"></a><figcaption>E03 · clinical desk</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/LoungeCoffeeTable.png"><img loading="lazy" src="Captures/Hospital_V2_725/LoungeCoffeeTable.png" alt="E04 · low lounge table"></a><figcaption>E04 · low lounge table</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/Washbasin.png"><img loading="lazy" src="Captures/Hospital_V2_725/Washbasin.png" alt="E06 · basin, mixer and wall trap"></a><figcaption>E06 · basin, mixer and wall trap</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/WasteBin.png"><img loading="lazy" src="Captures/Hospital_V2_725/WasteBin.png" alt="E07 · lidded pedal bin"></a><figcaption>E07 · lidded pedal bin</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/WallClock.png"><img loading="lazy" src="Captures/Hospital_V2_725/WallClock.png" alt="E08 · original static clock face"></a><figcaption>E08 · original static clock face</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/PatientFile.png"><img loading="lazy" src="Captures/Hospital_V2_725/PatientFile.png" alt="E09 · fictional blank patient file"></a><figcaption>E09 · fictional blank patient file</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/WallDispenser.png"><img loading="lazy" src="Captures/Hospital_V2_725/WallDispenser.png" alt="E10 · hand-cleaning dispenser"></a><figcaption>E10 · hand-cleaning dispenser</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/WayfindingAndNotices.png"><img loading="lazy" src="Captures/Hospital_V2_725/WayfindingAndNotices.png" alt="E11 / E12 · fictional signage and notice variants"></a><figcaption>E11 / E12 · fictional signage and notice variants</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/LobbyPlant.png"><img loading="lazy" src="Captures/Hospital_V2_725/LobbyPlant.png" alt="E13 · potted plant"></a><figcaption>E13 · potted plant</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/StaffLockers.png"><img loading="lazy" src="Captures/Hospital_V2_725/StaffLockers.png" alt="E14 · locker bank"></a><figcaption>E14 · locker bank</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/SupplyShelving.png"><img loading="lazy" src="Captures/Hospital_V2_725/SupplyShelving.png" alt="E15 · shelved storage with support reference heights"></a><figcaption>E15 · shelved storage with support reference heights</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/WaterDispenser.png"><img loading="lazy" src="Captures/Hospital_V2_725/WaterDispenser.png" alt="E16 asset family · staff water dispenser"></a><figcaption>E16 asset family · staff water dispenser</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/StaffMug.png"><img loading="lazy" src="Captures/Hospital_V2_725/StaffMug.png" alt="E17 · ceramic staff mug"></a><figcaption>E17 · ceramic staff mug</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/SupplyCarton.png"><img loading="lazy" src="Captures/Hospital_V2_725/SupplyCarton.png" alt="E18 · supply carton"></a><figcaption>E18 · supply carton</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/FoldedLinen.png"><img loading="lazy" src="Captures/Hospital_V2_725/FoldedLinen.png" alt="E19 · folded linen"></a><figcaption>E19 · folded linen</figcaption></figure>
+<figure><a href="Captures/Hospital_V2_725/StorageShelfAssembly.png"><img loading="lazy" src="Captures/Hospital_V2_725/StorageShelfAssembly.png" alt="K1–K4 · two cartons and one linen stack on the shared shelf prefab"></a><figcaption>K1–K4 · two cartons and one linen stack on the shared shelf prefab</figcaption></figure>
+</div>
+</section>
+</main></body>
+</html>

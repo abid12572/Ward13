@@ -1,5 +1,13 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.2.5
+
+- Phase 7.2.4 is approved and published at `180f5b75ffc0a9e4b9fe8ee13460cd8b2d95bd04` on `ward13_ai_development`. Local and remote match. The earlier Blender workflow investigation remains blocked as recorded. The accepted preparation route is Unity with glTFast.
+- The project lead approved Phase 7.2.5 on 3 December 2026, including 40 native visual prefabs, the three D10 refinements, the custom material direction, and the E16 offset support proposal for in-room implementation and validation. X4 remains the diagnostic host.
+- The `Hospital_V2` scene remains saved in Edit Mode. Forty-three affected prefabs passed save/reload and reference checks, and all 11 original archived GLB hashes matched. The final Unity Console showed zero errors and warnings. No runtime profiling was conducted.
+- Carry forward E16 support and fixture clearance, S1 chair clearance, X4's cabinet fit, IV sorting, equipment retention, door sweeps, player and camera clearance, final collision validation and the approved 4K atlas hold. The project lead authorized combined Phase 7.2.6 and 7.2.7 after publication of this checkpoint.
+- [Technical report](HOSPITAL_V2_PHASE_7_2_5_CUSTOM_FURNITURE.md) · [Visual gallery](HOSPITAL_V2_PHASE_7_2_5_VISUAL_REVIEW.html) · [Review images ZIP](Captures/Hospital_V2_725_Review_Images.zip)
+
 ## Audit baseline
 
 - Git branch `ward13_ai_development` tracks `origin/ward13_ai_development`. The working tree already had edits to `Packages/manifest.json` and `Packages/packages-lock.json` associated with Unity MCP.
