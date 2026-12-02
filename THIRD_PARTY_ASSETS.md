@@ -2,6 +2,8 @@
 
 This record tracks third-party source rights and attribution for Hospital V2. Stated permissions come from the publisher or license linked below. A proposed asset becomes an acquired entry only after approval and verification.
 
+Phase 7.2.6 and 7.2.7 added or adjusted Unity primitive collider configuration and shadow settings in existing furnishing prefabs. The project preserves third-party model geometry, artwork, texture import settings, source archives, original notices and existing attribution. See the [library inventory and final review](HOSPITAL_V2_PHASE_7_2_6_7_FINAL_ASSET_LIBRARY_REVIEW.md).
+
 The project lead approved the Phase 7.2.5 Unity-native furnishing geometry, fictional artwork and three kernelCAD D10 refinements on 3 December 2026. The refinements retain the documented CC0 source lineage and existing fictional display artwork. All 11 original archive hashes were reverified. See the [approved Phase 7.2.5 report](HOSPITAL_V2_PHASE_7_2_5_CUSTOM_FURNITURE.md).
 
 ## MADDUCK-001 · Free Modular 3D hospital environment

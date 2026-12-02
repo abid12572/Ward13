@@ -1,5 +1,13 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.2.6 and 7.2.7
+
+- Phase 7.2.5 was approved and published as `cefcb8a7b01babbe570f538797b5c609d771382b`. Local HEAD and the actual GitHub branch matched before combined preparation began.
+- The project lead approved combined Phase 7.2.6 and 7.2.7. All 70 prefabs reloaded with valid references. Thirty have primitive collision and 25 definitions received targeted shadow changes. Existing geometry and the four original 4K atlas PNGs remain intact. The four approved default and Standalone import caps are 2048.
+- Measured isolated Play Mode counters and a controlled 4K versus 2K atlas trial. The 2K configuration is approved and implemented. The isolated trials establish no occupied-room performance claim.
+- Mapped all 128 approved furnishing requirements and preserved W3 as an empty reserve. Room mounting, clearance, collision, navigation and runtime profiling remain Phase 7.3 checks. Phase 7.3.1 is authorized after publishing Phase 7.2.
+- [Final library report](HOSPITAL_V2_PHASE_7_2_6_7_FINAL_ASSET_LIBRARY_REVIEW.md) · [Prefab inventory](HOSPITAL_V2_PHASE_7_2_6_7_PREFAB_INVENTORY.tsv) · [Placement mapping](HOSPITAL_V2_PHASE_7_3_PLACEMENT_MAPPING.md) · [Review gallery](HOSPITAL_V2_PHASE_7_2_6_7_VISUAL_REVIEW.html)
+
 ## Current checkpoint · Hospital V2 Phase 7.2.5
 
 - Phase 7.2.4 is approved and published at `180f5b75ffc0a9e4b9fe8ee13460cd8b2d95bd04` on `ward13_ai_development`. Local and remote match. The earlier Blender workflow investigation remains blocked as recorded. The accepted preparation route is Unity with glTFast.
