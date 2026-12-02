@@ -51,7 +51,7 @@ Phase 6.12 corrected the reviewed design deviations. The hospital now has six li
 
 Phase 6.13 is implemented, verified, and saved. It unified freestanding pier finishes, corrected straight wall joints, fitted double-door seals, tuned existing lighting, cleared the elevator panel from its handrail, and improved close-camera framing. All three controller regressions and 24 final camera probes passed. The final Console check was clear. See the [Phase 6.13 report and captures](HOSPITAL_V2_LAYOUT.md#phase-613-final-architectural-polish) for the before-and-after Editor measurements and manual checklist.
 
-Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is complete and approved. Phase 7.2.4B is next, authorized for external research and candidate identification only.
+Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is approved at `7b93398`. Phase 7.2.4B research is complete and approved. Phase 7.2.4C awaits a separate implementation prompt.
 
 | Step | Planned work |
 |---|---|
@@ -121,7 +121,8 @@ Future visual refinement should prioritize realistic quality for the intended de
 | 7.2.2 Furniture materials and visual quality | Officially approved. Local checkpoint `9ce2d24` contains the nineteen textures and eight URP/Lit materials. |
 | 7.2.3 Reusable furniture prefab preparation | Complete and approved. All 16 prefabs and the final visual review are approved. The eight materials and 19 textures are retained. |
 | 7.2.4A Missing asset requirements audit | Complete and officially approved. All nine decisions recorded. |
-| 7.2.4B Missing asset sourcing | Next. External research and candidate identification authorized. Research begins in a separate task. |
+| 7.2.4B External asset sourcing | Complete and officially approved. Ten approved first-evaluation families and 24 research records. |
+| 7.2.4C Candidate selection | Next. Awaiting a separate implementation prompt. Actual visual comparisons are pending. |
 | 7.2.5 Custom furniture and accessories | Pending. |
 | 7.2.6 Asset optimization and collision setup | Pending. |
 | 7.2.7 Final asset library review | Pending. |
@@ -137,6 +138,8 @@ Future visual refinement should prioritize realistic quality for the intended de
 - The [Phase 7.2.3 approval record](HOSPITAL_V2_PHASE_7_2_3_PREFAB_PREPARATION.md#project-lead-approval) carries forward the separate L3 coffee table, the S1 table and chair trial, and the outstanding placement, collision, camera, IV transparency and curtain mounting checks. The approved coordinates, architecture, lighting, gameplay and scene content are preserved.
 
 - The [approved Phase 7.2.4A inventory](HOSPITAL_V2_PHASE_7_2_4A_MISSING_ASSET_INVENTORY.md) and [coverage overlay](HOSPITAL_V2_PHASE_7_2_4A_COVERAGE.svg) reconcile 128 scheduled requirements, 51 covered including conditional S1, and 77 remaining. There are 29 missing families, with ten external, 19 custom and zero undefined families. The diagnostic set is D10, formerly G01. Host fit, E16 support, the S1 placement trial, final signage artwork and performance checks remain pending. The recovered D5 quantities and all earlier approvals are preserved.
+
+- Phase 7.2.4B has [ten approved decisions](HOSPITAL_V2_PHASE_7_2_4B_ASSET_SOURCING.md#project-lead-approval), including zero-cost sourcing and first-evaluation candidates for D01–D10. The [linked candidate catalog](HOSPITAL_V2_PHASE_7_2_4B_CANDIDATE_GALLERY.html) defers image-based comparisons to Phase 7.2.4C. The [license register](HOSPITAL_V2_PHASE_7_2_4B_LICENSE_REGISTER.md) retains unresolved gates and excludes the CGTrader no-AI candidate from the current Codex-assisted workflow unless clarified. Physical measurements, host and mounting checks, optimization, acquisition and installation remain pending.
 
 ## Remaining game development
 
