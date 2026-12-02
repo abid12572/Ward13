@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3650" height="2800" viewBox="0 0 3650 2800" role="img" aria-label="Phase 6.15 labelled orthographic live Hospital V2 capture">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17343b}.label{font-size:30px;fill:#f9ffff;text-anchor:middle;paint-order:stroke;stroke:#17343b;stroke-width:7px;font-weight:700}.door{font-size:25px;paint-order:stroke;stroke:#fff;stroke-width:5px;font-weight:700;text-anchor:middle}.help{font-size:27px}.hdr{font-size:45px;font-weight:700}.small{font-size:23px}</style>
+<rect width="3650" height="2800" fill="#f3f5f4"/>
+<image href="01_Orthographic_Top.png" width="2800" height="2800"/>
+<text class="label" x="712.7272727272727" y="394.5454545454545" >Patient Room 1</text>
+<text class="label" x="646.5454545454545" y="862.9090909090909" >Patient Room 2</text>
+<text class="label" x="616" y="1290.5454545454545" >Patient Lounge</text>
+<text class="label" x="1109.8181818181818" y="1300.7272727272727" >Nurse Station</text>
+<text class="label" x="1425.4545454545455" y="394.5454545454545" >Treatment</text>
+<text class="label" x="1947.2727272727273" y="532" >Elevator Lobby</text>
+<text class="label" x="1947.2727272727273" y="277.4545454545455" >Elevator Cabin</text>
+<text class="label" x="2252.727272727273" y="218.909090909091" >Stairwell</text>
+<text class="label" x="2178.909090909091" y="1041.090909090909" >Consultation</text>
+<text class="label" x="2178.909090909091" y="1448.3636363636365" >Examination</text>
+<text class="label" x="712.7272727272727" y="1932" >Emergency</text>
+<text class="label" x="1461.090909090909" y="2130.545454545455" >Main Lobby</text>
+<text class="label" x="1237.090909090909" y="2038.909090909091" >Reception</text>
+<text class="label" x="1710.5454545454545" y="2145.8181818181815" >Waiting</text>
+<text class="label" x="748.3636363636364" y="2303.6363636363635" >Lobby Overflow</text>
+<text class="label" x="1998.181818181818" y="2166.181818181818" >Staff</text>
+<text class="label" x="2303.6363636363635" y="2166.181818181818" >Storage</text>
+<text class="label" x="904.1454545454545" y="1295.6363636363637" transform="rotate(-90 904.1454545454545 1295.6363636363637)">Service Chase</text>
+<text class="label" x="1450.909090909091" y="1463.6363636363637" >Main Spine</text>
+<text class="label" x="1450.909090909091" y="1056.3636363636365" >Central Junction</text>
+<text class="label" x="1654.5454545454545" y="750.9090909090909" >North Gallery</text>
+<text class="label" x="1165.8181818181818" y="1000.3636363636364" >Patient Approach</text>
+<text class="label" x="954.5454545454545" y="740.7272727272727" >Patient 1 Spur</text>
+<text class="label" x="728" y="1575.6363636363635" >West Cross-Corridor</text>
+<text class="label" x="1771.6363636363635" y="1158.1818181818182" >Clinical Concourse</text>
+<text class="label" x="2143.272727272727" y="1756.3636363636365" >South Clinical Cross-Corridor</text>
+<text class="label" x="1400" y="2558.181818181818" >South Entrance Apron</text>
+<circle cx="1400" cy="2451.272727272727" r="12" fill="#297fab" stroke="white" stroke-width="3"/><text class="door" x="1448" y="2459.272727272727">D01</text>
+<circle cx="957.0909090909092" cy="649.0909090909091" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="1005.0909090909092" y="657.0909090909091">D02</text>
+<circle cx="1043.6363636363635" cy="954.5454545454545" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="1091.6363636363635" y="962.5454545454545">D03</text>
+<circle cx="623.6363636363636" cy="1463.6363636363637" r="12" fill="#297fab" stroke="white" stroke-width="3"/><text class="door" x="671.6363636363636" y="1471.6363636363637">D04</text>
+<circle cx="1272.7272727272727" cy="1249.8181818181818" r="12" fill="#238770" stroke="white" stroke-width="3"/><text class="door" x="1320.7272727272727" y="1257.8181818181818">D05</text>
+<circle cx="1425.4545454545455" cy="649.0909090909091" r="12" fill="#297fab" stroke="white" stroke-width="3"/><text class="door" x="1473.4545454545455" y="657.0909090909091">D06</text>
+<circle cx="1947.2727272727273" cy="649.0909090909091" r="12" fill="#238770" stroke="white" stroke-width="3"/><text class="door" x="1995.2727272727273" y="657.0909090909091">D07</text>
+<circle cx="2252.727272727273" cy="649.0909090909091" r="12" fill="#297fab" stroke="white" stroke-width="3"/><text class="door" x="2300.727272727273" y="657.0909090909091">D08</text>
+<circle cx="1934.5454545454545" cy="1056.3636363636365" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="1982.5454545454545" y="1064.3636363636365">D09</text>
+<circle cx="1934.5454545454545" cy="1463.6363636363637" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="1982.5454545454545" y="1471.6363636363637">D10</text>
+<circle cx="712.7272727272727" cy="1667.2727272727273" r="12" fill="#297fab" stroke="white" stroke-width="3"/><text class="door" x="760.7272727272727" y="1675.2727272727273">D11</text>
+<circle cx="1998.181818181818" cy="1870.909090909091" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="2046.181818181818" y="1878.909090909091">D12</text>
+<circle cx="2303.6363636363635" cy="1870.909090909091" r="12" fill="#99472b" stroke="white" stroke-width="3"/><text class="door" x="2351.6363636363635" y="1878.909090909091">D13</text>
+<text class="door" x="636.3636363636364" y="155.96000000000004">W01</text>
+<text class="door" x="840" y="155.96000000000004">W02</text>
+<text class="door" x="1450.909090909091" y="155.96000000000004">W03</text>
+<text class="door" x="1654.5454545454545" y="155.96000000000004">W04</text>
+<text class="door" x="2413.6763636363635" y="1042.3636363636365">W05</text>
+<text class="door" x="2413.6763636363635" y="1449.6363636363637">W06</text>
+<text class="door" x="1272.7272727272727" y="1386">W07</text>
+<circle cx="1947.27" cy="407.27" r="12" fill="#7956a4" stroke="white" stroke-width="3"/>
+<text class="door" x="2000" y="416">Cabin entry</text>
+<text class="door" x="2335.45" y="430">Lower flight ↑</text>
+<text class="door" x="2170" y="430">Upper flight ↓</text>
+<g transform="translate(2860 110)">
+<text class="hdr" y="0">Hospital V2</text><text class="help" y="46">Phase 6.15 · verified live architecture</text>
+<text class="help" y="97">Orthographic top capture · North is +Z ↑</text>
+<text class="help" y="139">40 × 45 m enclosed · floor Y = 0</text>
+<text class="help" y="181">White and green are approved floor finishes.</text>
+<text class="help" y="223">Roof visibility was restored after capture.</text>
+<text class="hdr" y="315">Approved numbered bays</text>
+<text class="help" y="375">D01 Main Entrance — hospital double</text>
+<text class="help" y="429">D02 Patient Room 1 — wooden single</text>
+<text class="help" y="483">D03 Patient Room 2 — wooden single</text>
+<text class="help" y="537">D04 Patient Lounge — hospital double</text>
+<text class="help" y="591">D05 Nurse Station — open frame</text>
+<text class="help" y="645">D06 Treatment — hospital double</text>
+<text class="help" y="699">D07 Elevator Lobby — open frame</text>
+<text class="help" y="753">D08 Stairwell — hospital double</text>
+<text class="help" y="807">D09 Consultation — wooden single</text>
+<text class="help" y="861">D10 Examination — wooden single</text>
+<text class="help" y="915">D11 Emergency — hospital double</text>
+<text class="help" y="969">D12 Staff — wooden single</text>
+<text class="help" y="1023">D13 Storage — wooden single</text>
+<text class="hdr" y="1155">Separate cabin opening</text><text class="help" y="1212">Parked sliding leaves · no D-series ID</text>
+<text class="hdr" y="1330">Windows</text>
+<text class="help" y="1390">W01 Patient North</text>
+<text class="help" y="1438">W02 Patient North</text>
+<text class="help" y="1486">W03 Treatment North</text>
+<text class="help" y="1534">W04 Treatment North</text>
+<text class="help" y="1582">W05 Consultation East</text>
+<text class="help" y="1630">W06 Examination East</text>
+<text class="help" y="1678">W07 Nurse Observation</text>
+<path d="M0 1870 H254 M0 1858 V1882 M254 1858 V1882" stroke="#17343b" stroke-width="5" />
+<text class="help" y="1910">5 m scale</text>
+</g></svg>

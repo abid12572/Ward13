@@ -46,6 +46,12 @@ public class ThirdPersonMovement : MonoBehaviour
         {
             Vector3 forward = cameraTransform.forward;
             Vector3 right = cameraTransform.right;
+            if (cameraTransform.TryGetComponent(out ThirdPersonCamera orbitCamera))
+            {
+                // The collision camera can look sideways while the player's aim stays fixed.
+                forward = orbitCamera.AimHeading;
+                right = Vector3.Cross(Vector3.up, forward);
+            }
 
             forward.y = 0f;
             right.y = 0f;
@@ -77,16 +83,14 @@ public class ThirdPersonMovement : MonoBehaviour
 
         float currentSpeed = isSprinting ? sprintSpeed : walkSpeed;
 
-        controller.Move(move * currentSpeed * Time.deltaTime);
-
-        // Gravity
         if (controller.isGrounded && velocity.y < 0f)
         {
-            velocity.y = -2f;
+            // Keep contact on the hospital's 1:2 stair ramps even while sprinting downhill.
+            velocity.y = -Mathf.Max(2f, move.magnitude * currentSpeed * 0.55f);
         }
 
         velocity.y += gravity * Time.deltaTime;
 
-        controller.Move(velocity * Time.deltaTime);
+        controller.Move((move * currentSpeed + velocity) * Time.deltaTime);
     }
 }

@@ -21,3 +21,7 @@ Normal exploration is third-person, with first-person document reading and inspe
 The normal hospital should initially feel believable and operational. Reserve the stronger horror atmosphere for Ward 13. The approved layout includes a reception and waiting lobby, main lobby, central junction, patient and clinical wings, emergency department, nurse station, staff area, storage, treatment wing, patient rooms, stairwell, elevator, and connecting corridors.
 
 Reuse suitable assets, textures, materials, and architectural prefabs from the imported MadDuck Modular 3D Hospital Environment pack and the existing project. Use the approved design for construction. The handover supplies the department list and construction sequence. The audit did not locate a separate dimensioned floor plan in the workspace.
+
+Hospital V2 uses clean white tile in its approved public and clinical zones, green tile in the approved patient and staff zones, and separate finishes for the elevator and stairs. Keep normal-hospital grading and local reflection probes scoped to Hospital V2. Preserve the project’s shared development and gameplay quality options, and assess visual quality on the intended dedicated-GPU laptop.
+
+The south entrance and the Floor 02 stair door are permanent story closures in Hospital V2. Both retain solid double doors without an interaction component. The numbered D08 doorway at the bottom of the stairwell still works normally. Future Ward 13 locks and keys use their existing gameplay systems.

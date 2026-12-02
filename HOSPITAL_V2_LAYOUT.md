@@ -76,6 +76,8 @@ The public route runs from the entrance through the lobby and central junction, 
 
 ### Door and window schedule
 
+This is the Phase 6.4–6.6 schedule. The Phase 6.12 as-built schedule below supersedes its door types and retains the same centers.
+
 Centers are world (X, Z) at Y = 0. Bay axis identifies the direction of the opening along the wall. All door schedules use the 3 m nominal double bay with 1.90 m clear frame width and 2.5216 m clear height. The existing placeholder controllers have a 1.00 m diameter, so the 0.95 m single frame is unsuitable. Install linked assemblies with doors swinging into their served rooms, except the exterior entrance, which swings outward. Verify open leaf clearance and interaction from both sides. The entrance ends at the footprint edge. An exterior apron is outside this plan.
 
 | ID | Connection | Center (X, Z) | Bay axis | Assembly |
@@ -192,6 +194,243 @@ No lightmaps were baked. The scene uses realtime lights as saved. A build profil
 - [Ceiling fixtures](Captures/Hospital_V2_6911/12_Ceiling_Fixtures.png) · [Spawned-player third-person view](Captures/Hospital_V2_6911/13_Third_Person.png)
 
 Ceiling, cabin roof, and lighting visibility was restored after the Top capture. The scene was saved in Edit Mode.
+
+## Phase 6.12 compliance audit
+
+| Discrepancy | Recovered requirement and correction |
+|---|---|
+| Two visually inconspicuous lobby piers | Both live instances are active, use the prepared 0.50 × 3.2 × 0.50 m pillar, and have solid matching colliders. Add a second lobby bay and integrate two piers against junction wall faces without crossing the main route. |
+| One repeating floor finish | The original pack contains both surface colors in its floor atlas, and the inactive blockout contains both floor-module test objects. No room allocation schedule was found locally. The owner approved white for public circulation and clinical areas and green for patient, nurse, and staff spaces. |
+| Double doors installed for small rooms | Keep D01, D04, D06, D08, and D11 as doubles and D05/D07 as open frames. Use linked wooden singles at D02, D03, D09, D10, D12, and D13. The 0.95 m frame requires clearance for the 1.00 m placeholder controller diameter. The owner approved testing a 0.40 m controller radius and 0.05 m skin width with height and meshes retained. |
+| Dark fine lines at kit module junctions | Compare rendered seams with measured channels and collider coverage. Treat verified surface joints locally and retain the prepared wall and ceiling assets. |
+| 72 fixtures and diffuse grey lighting | The owner supplied an approximately 81-fixture intent and 4000–4500 K specification. No position-by-position lighting sheet was found locally. Tune actual fixture output, ambient fill, and directional shadows, and add fixtures to sparse areas only. |
+| Architectural services and wayfinding | The original pack has an exit-sign model. No dedicated ventilation, stair, or elevator model was found. Use compact kit-based ventilation and retain the existing wayfinding reserve. |
+| Elevator and stairs lacked distinct finishes | Apply metals and high-contrast elevator controls with a legible 13. Refine stair finish and nosing without changing flight geometry, safety, or clearance. |
+
+## Phase 6.12 as built
+
+### Structure, floor zones, and doors
+
+- The linked lobby piers are now in two rows at X = −5.50 and 6.80, Z = −20.95 and −13.20. Wall-integrated piers are at (−2.15, 3.35) by the nurse station and (10.15, 8.75) at the clinical concourse. All six reach Y = 3.2. The four added piers were tested with each character and the existing collision camera.
+- White tile covers the lobby, reception, waiting, circulation, Emergency, Treatment, Consultation, Examination, and elevator lobby. Green tile covers Patient Rooms 1 and 2, the Patient Lounge, Nurse Station, Staff, and Storage. The Patient Room 1 access spur is white. The cabin and stair surfaces have dedicated finishes. The plan shows this approved allocation.
+- Both floor finishes use samples from the original Hospital Pack floor atlas. The green finish retains the atlas color and has a subtle repeating grout detail matched to the approximately 0.45 m scale of the white tile. Twenty render sectors use consistent world-scale UVs, meet at Y = 0, and share the original slab collider. The measured surface areas are 1,311.80 m² white and 470.35 m² green, with 17.85 m² reserved for the dedicated cabin finish.
+
+| Assembly | Final bays |
+|---|---|
+| Linked single wooden door, 0.95 m clear frame | D02 Patient Room 1, D03 Patient Room 2, D09 Consultation, D10 Examination, D12 Staff, D13 Storage |
+| Linked hospital double door | D01 Main Entrance, D04 Patient Lounge, D06 Treatment, D08 Stairwell, D11 Emergency |
+| Open double frame | D05 Nurse Station, D07 Elevator Lobby |
+| Separate elevator cabin entrance | Parked metal sliding leaves and existing open cabin frame |
+
+The six former double assemblies were retained under an inactive archive. The active wooden doors retain the bay IDs and original centers. Linked wall returns close the unused portions of the 3 m assembly bays around the 2 m wooden assemblies. The current placeholder controllers use radius 0.40 m, skin width 0.05 m, and height 2.00 m. Previous values were 0.50 m, 0.08 m, and 2.00 m. Visible capsule meshes and the movement and interaction scripts are unchanged.
+
+### Finish joints, lighting, and ventilation
+
+- Wall endpoints and colliders meet. The fine dashed marks around modular bays persisted in a shadow-off comparison and with slightly widened render endpoints. Local, non-colliding finish covers were fitted at the wooden and glazing bay joints, with bands aligned to the green strip and trim. Fine lines at other kit junctions and ceiling grid joints remain a visual review item. The original wall and roof geometry was retained.
+- The normal hospital now has 81 fluorescent fixtures. Nine fill sparse portions of lobby overflow, the western connection, patient rooms, Emergency, Treatment, Storage, the cabin, and stairs. Forty-five existing or new fixtures were snapped to adjacent ceiling grid positions where room and grille clearances allowed it. Output and inner cone spread were increased from Phase 6.11. The final light color uses a nominal 4500 K setting with a white-point correction toward neutral. Downlights are realtime and unshadowed, the sun remains the only realtime shadow caster, and the sampled floor grid showed at most four fixture cones at a point.
+- Mixed and baked lighting were considered for the static shell. This pass retains realtime lighting so it can be reviewed without a bake dependency and leaves selected-fixture control available. A future static-fill bake would need lightmap UVs and target-device checks. No lightmaps were baked.
+- Fourteen ceiling grilles use one shared mesh and individual placements. Positions, grouped by area, are listed below. The south entrance uses the existing Hospital Pack exit-sign housing with readable EXIT text. Department wayfinding remains reserved at the central junction.
+
+| Area | Grille centers (X, Z) in metres |
+|---|---|
+| Lobby and junction | (1, −17.57), (1, 2.15) |
+| Patient Rooms 1 and 2, lounge, nurse station | (−13.73, 18.54), (−15, 8.07), (−15, 0.18), (−7, 2.15) |
+| Treatment, Consultation, Examination, Emergency | (−2.99, 18.54), (15, 4.13), (15, −3.76), (−15, −11.65) |
+| Staff, Storage, elevator lobby | (11, −17.57), (17, −21.51), (10.23, 16.03) |
+| Stairwell | (15.88, 18.54), at Y = 5.9 |
+
+### Elevator and stairs
+
+The elevator now has metal wall liners and handrails. The cabin panel and buttons were reoriented toward the cabin, with an amber **13** label sized separately for legibility. The cabin footprint, doorway clearance, local ceiling, and collision camera configuration were retained. The controls and doors remain visual. The staircase uses a dedicated landing and tread finish with contrasting nosings. Shadow-only backing closes the raised roof and its south and east headwall joints against directional light without adding collision or changing the stair silhouette.
+
+### Regression and performance results
+
+- Live selection-button callbacks spawned Abid, Areeba, and Haider with the expected controller dimensions and bound camera target. Virtual E opened all 11 interactive bays from each side using the existing interaction code and controlled aim positions. Direct controller tests passed every bay in each direction for all three characters, including cabin entry and exit, stair ascent and descent, the blocked upper landing, and the supported apron boundaries.
+- An open-door reachability scan at 0.10 m spacing reached all public department zones and circulation routes, including the actual stair-flight approach, cabin, and apron. The descriptive stairwell center lies between flights. The closed service chase remained unreachable. Floor transitions use the original collision surface with no raised thresholds.
+- The final static scan counted 491 active architecture box colliders with no unexpected penetration over 1 mm. The six existing designed rail joins were retained. The script scan found zero missing scripts or unresolved assigned component references.
+- Camera probes near the four added piers, the wooden doorway, elevator, and stairs found no geometry intersection in the sampled poses. The elevator center retained approximately 1.8 m horizontal follow offset at 15° pitch. Near its rear wall it falls below 1 m. The tests were automated virtual input, direct controller tests, and controlled camera probes. No manual gameplay playthrough was performed.
+- The Console retained two test-session diagnostics. Direct entry into Hospital_V2 without a prior selection produced the existing PlayerSpawner warning. The virtual-input experiment produced an Input System settings assertion on exit from Play Mode. The normal selection-button path subsequently passed for all three characters. Scene visibility was restored before saving.
+- Six warmed Editor camera render-and-readback samples per location at 800 × 450 gave median times of **28.6 → 27.5 ms** in the lobby, **35.6 → 32.4 ms** at the junction, and **35.6 → 42.7 ms** in the cabin. This includes readback and Editor overhead. The cabin regression warrants standalone profiling before deciding what to bake. Target-laptop performance is unmeasured.
+
+### Phase 6.12 capture index
+
+- [Labelled architecture](Captures/Hospital_V2_612/01_Annotated_Architecture.svg) · [Live orthographic Top](Captures/Hospital_V2_612/01_Actual_Top.png) · [Floor distribution](Captures/Hospital_V2_612/02_Floor_Material_Plan.svg)
+- [Lobby piers](Captures/Hospital_V2_612/03_Lobby_Piers.png) · [Central junction](Captures/Hospital_V2_612/04_Central_Junction.png) · [White tile](Captures/Hospital_V2_612/05_White_Tile.png) · [Green tile](Captures/Hospital_V2_612/06_Green_Tile.png)
+- [Wooden door closed](Captures/Hospital_V2_612/07_Wood_Door_Closed.png) · [Wooden door open](Captures/Hospital_V2_612/08_Wood_Door_Open.png) · [Hospital double door](Captures/Hospital_V2_612/09_Double_Door.png)
+- [Patient wing](Captures/Hospital_V2_612/10_Patient_Wing.png) · [Clinical wing](Captures/Hospital_V2_612/11_Clinical_Wing.png) · [Patient room](Captures/Hospital_V2_612/12_Patient_Room.png) · [Treatment](Captures/Hospital_V2_612/13_Treatment_Room.png) · [Fixtures and grille](Captures/Hospital_V2_612/14_Fixtures_And_Grille.png)
+- [Elevator lobby](Captures/Hospital_V2_612/15_Elevator_Lobby.png) · [Cabin](Captures/Hospital_V2_612/16_Elevator_Cabin.png) · [Floor 13 panel](Captures/Hospital_V2_612/16b_Floor_13_Panel.png) · [Stairwell](Captures/Hospital_V2_612/17_Stairwell.png)
+- [Third-person lobby](Captures/Hospital_V2_612/18a_Third_Person_Lobby.png) · [Third-person patient wing](Captures/Hospital_V2_612/18b_Third_Person_Patient_Wing.png)
+
+## Phase 6.13 final architectural polish
+
+- Inspected all six piers. The first two freestanding piers used a doorway atlas on box-shaped trim, which sampled unrelated atlas regions. The four freestanding piers now share a smooth metal head and graphite base with consistent alignment. The two wall-integrated piers retain the wall band's profile. Pier positions and collider dimensions are unchanged.
+- At the sampled door joint, wall and doorway bounds met exactly. A render comparison with the buried end faces removed changed the repeating black marks, confirming those faces contributed to the artifact. The new render-only mesh variants remove buried end caps at 230 verified straight joints and extend the adjacent surface edges slightly. Earlier finish covers remain inactive. The architectural mesh originals and collider geometry were retained. Some fine finish lines remain visible at close range.
+- All five hospital double doors have matte meeting and header seals attached to their existing pivots. The original leaf collider gap was 23.3 mm and the seals reduce the visible meeting gap to about 9 mm. Closed alignment and 90° opening were verified on all five. The existing hinges, doors, and interaction logic remain in use.
+- All 81 fixtures and 14 grilles retain their locations. The scene uses a more neutral fill and wider inner spotlight cones. The directional light still casts shadows. Fixtures, grilles, and selected enclosed cabin finishes were excluded from the directional caster pass. The nine cabin wall renderers share one combined renderer, while their linked instances and colliders are retained. The east handrail stops 0.30 m clear of the control panel. The 01, 02, and yellow 13 labels remain visible.
+- The Hospital V2 camera uses short, collision-tested alternative angles when a normal rear view is blocked and reframes toward the character at close range. The capsule obscured the previous view when the camera collapsed toward its pivot. At the same cabin-rear pose and 15° pitch, horizontal offset improved from about 0.83 m to 1.33 m. All 24 final sampled poses kept the sampled body point on screen without a geometry-sphere intersection, including near the pier, doorway, and stair landing. Other scenes retain their existing camera mode. A hands-on test should check side-view transitions and camera-relative steering.
+
+### Regression and performance
+
+The three Character Selection callbacks each spawned the matching placeholder with its existing 0.40 m radius and bound the camera. Automated virtual E input opened all 11 operable doors from both sides through the existing interaction path. Direct controller tests passed all 13 circulation bays in both directions for each character, including elevator entry and exit, stair ascent and descent, the upper barrier, and the apron boundaries. The reachability scan found routes to all intended public departments, the actual stair approach, and the apron. The service chase and the descriptive point between stair flights were outside the walking network.
+
+The final scene scan found 491 active architecture box colliders with no unexpected penetration above 1 mm. The six designed rail joins remain. Unity reported zero missing scripts, unresolved assigned references, or Console errors and warnings in the final check. The prior direct-entry warning is expected when the Editor starts Hospital V2 without a character selection. The prior Input System assertion came from the virtual-input harness replacing its settings object. This pass reused the temporary settings object and restored its flags, and the assertion did not recur. The Editor returned to Edit Mode with normal roof and lighting visibility and a clean saved scene.
+
+Seven warmed 800 × 450 Editor camera render-and-readback samples per view were taken before and after the pass. Medians in milliseconds:
+
+| View | Before | After | After, local spotlights off | After, sun shadows off |
+|---|---:|---:|---:|---:|
+| Lobby | 42.3 | 31.7 | 30.9 | 28.4 |
+| Junction | 34.2 | 30.9 | 29.0 | 26.8 |
+| Cabin | 39.7 | 33.7 | 30.1 | 28.5 |
+
+These samples include Editor and readback overhead. The available Editor-wide draw-call counter did not track the individual capture cameras, so it was excluded. The cabin view used two fewer frustum-candidate materials and a single shared liner renderer. Shadow and local-light toggles were diagnostic and were restored. Global static batching and baked lighting were left for standalone profiling. Target-laptop performance remains unmeasured.
+
+### Review captures
+
+- [Lobby piers](Captures/Hospital_V2_613/01_Lobby_Piers.png) · [Wall junctions](Captures/Hospital_V2_613/02_Wall_Junctions.png) · [Closed double door](Captures/Hospital_V2_613/03_Closed_Double_Door.png)
+- [Lobby lighting](Captures/Hospital_V2_613/04_Lobby_Lighting.png) · [Patient-wing lighting](Captures/Hospital_V2_613/05_Patient_Wing_Lighting.png) · [Elevator lobby](Captures/Hospital_V2_613/06_Elevator_Lobby.png) · [Elevator cabin](Captures/Hospital_V2_613/07_Elevator_Cabin.png) · [Control panel](Captures/Hospital_V2_613/07b_Control_Panel.png)
+- [Third-person single doorway](Captures/Hospital_V2_613/08_Third_Person_Single_Door.png) · [Third-person elevator](Captures/Hospital_V2_613/09_Third_Person_Elevator.png) · [Third-person wall corner](Captures/Hospital_V2_613/10_Third_Person_Corner.png) · [Third-person stair traversal](Captures/Hospital_V2_613/11_Third_Person_Stairs.png)
+
+### Manual playthrough checklist
+
+1. Start from Main Menu and enter the hospital once with each character. Confirm correct spawning and camera binding.
+2. Walk and sprint through both wings. Use E from each side of a wooden door and a hospital double. Check the view when approaching or turning away from the leaf.
+3. Sweep the mouse near a lobby pillar, a wall corner, a doorway, the cabin rear, and both stair landings. Check character visibility and steering as the camera changes angle.
+4. Walk the apron edges and climb and descend both flights. Push against the terminal barrier and check that the return route remains clear.
+5. In a standalone build on the target laptop, compare the lobby, junction, and cabin using the same resolution and quality level. Record frame timing and any lighting or seam artifacts.
+
+## Phase 6.15 architectural compliance audit
+
+The review used the recovered D3 coordinates, the approved dimensioned plan, the Phase 6.12 door and floor revisions, Git history, and the live Hospital V2 scene. A separate complete original D2–D8 drawing or door schedule was not found in the workspace or available Git history. The table distinguishes documented approvals from details that could only be checked against the later reviewed implementation. The older inactive blockout has its own geometry and eight placeholder door pivots. Those are reference geometry from a different layout, and its pivots cannot be counted as the current D-series schedule.
+
+The [labelled top view](Captures/Hospital_V2_615/02_Labelled_Architecture.svg) overlays the measured live positions on the [2,800 × 2,800 Unity capture](Captures/Hospital_V2_615/01_Orthographic_Top.png). The hospital slab is 40 × 45 m, with X [−20, 20], Z [−22.5, 22.5], and top Y = 0. The separate south apron extends to Z = −26 under its earlier approval.
+
+| Area | Approved or recovered basis | Live comparison |
+|---|---|---|
+| South entrance and apron | D01 at (0, −22.4), later approved apron | D01 is centered on the south wall. The 6 × 3.5 m apron and protective boundaries are retained. |
+| Main lobby | D3 center (1.25, −16.75), later approved 13.5 × 11.5 m core | Matching open lobby between the south façade and main spine. The overflow connects to the west. |
+| Reception and waiting | Later approved west reception 4 × 6 m and east waiting 3.25 × 8 m | Both are visibly open-use zones with matching reserve anchors, pending furniture and signage. |
+| Central junction and spine | Later approved 7 × 8 m junction and 7 m nominal spine | Matching open circulation with no new enclosures. The spine opens into the clinical concourse. |
+| Patient Room 1 | D3 center (−13.5, 17.75), 13 × 9.5 m nominal | Matching enclosure, 12.7 × 9.2 m clear between faces. D02 opens to the independent spur. |
+| Patient Room 2 | D3 center (−13.5, 8.75), 13 × 8.5 m nominal, with approved access notch | Matching L-shape with 12.7 m lower width, 9.3 m upper width, and 8.3 m overall clear length. D03 opens to the patient approach. |
+| Patient lounge | D3 center (−15.25, 0.75), 9.5 × 7.5 m nominal | Matching enclosure, 9.2 × 7.3 m clear, served by D04 off the west cross-corridor. |
+| Nurse station | D3 center (−5.75, 0), 6.5 × 6 m nominal | Matching enclosure, 6.3 × 5.8 m clear. Green floor, W07 observation glazing, and D05 open frame face the public spine. The service chase stays closed. |
+| Treatment | D3 center (0.5, 17.75), 15 × 9.5 m nominal | Matching enclosure, 14.8 × 9.2 m clear, with D06 off the north gallery and W03/W04 on the façade. |
+| Consultation | D3 center (15.25, 5), 9.5 × 8 m nominal | Matching 9.2 × 7.8 m clear enclosure with D09 and W05. |
+| Examination | D3 center (15.25, −3), 9.5 × 8 m nominal | Matching 9.2 × 7.8 m clear enclosure with D10 and W06. |
+| Emergency | D3 center (−13.5, −12), later approved 13 × 10 m nominal | Matching 12.7 × 9.8 m clear enclosure with D11 off the west cross-corridor. |
+| Staff and storage | Later approved 7.5 × 11.5 m staff and 4.5 × 11.5 m storage | Matching adjoining southeast rooms, clear widths 7.3 m and 4.2 m, clear depth 11.2 m, served by D12/D13. |
+| Elevator lobby and cabin | D3 lobby (10.75, 17.75), 5.5 × 9.5 m nominal, later approved cabin | Live lobby partition matches the reserve. The separately added cabin remains approximately 4.20 × 4.25 m clear with parked sliding leaves. |
+| Stairwell | D3 center (16.75, 17.75), 6.5 × 9.5 m nominal, later approved switchback | Matching 6.2 × 9.2 m clear enclosure, 2.55 m flights, Y = 1.6/3.2 m landings, and blocked upper access. Phase 6.15 alters the collision surface only. |
+| Corridors | Later approved north, west and south cross links, clinical concourse, and patient access spur | The enclosed cross-sections retain 3.8 m clear at the north gallery and both cross-corridors. The access spur retains about 3.3 m at its checked section. Open-route edges are nominal where no partition was planned. |
+| Pillars and finishes | Later approved six pier locations and two-color floor allocation | Six piers retained. White public and clinical floor zones and green patient, nurse, staff, and storage zones match the approved distribution. Cabin and stair finishes remain separate. |
+| Roof, lights, ventilation | 3.2 m standard ceiling and later approved local 5.9 m stair roof, 81 fixtures and 14 grilles | Heights, fixtures, and grilles retained. The original per-fixture D2–D8 placement sheet is unavailable. This comparison is against the reviewed 6.12–6.13 arrangement. |
+| Windows | Later approved W01–W07 schedule | All seven installed. W01–W06 retain the documented 11.5 mm exterior-face alignment offset. W07 remains internal nurse-station glazing at (−2.5, −1.75). |
+
+No new room boundary, bay location, door type, window location, ceiling height, or floor zone was changed in Phase 6.15. The reception and waiting areas remain unbuilt as furnished spaces by design. Early designs that conflict with the later approved notch, door mix, or extents are recorded above rather than inferred as current requirements.
+
+### Reconciled door schedule
+
+The Phase 6.4–6.6 plan numbered **13 circulation bays**, including two explicit open frames. The Phase 6.12 approval superseded the assembly types at six bays while retaining all centers and identifiers. The numbered bays contain **6 wooden singles, 5 hospital doubles, and 2 open frames**. Phase 6.17 makes D01 permanently closed and adds the separate, unnumbered Floor 02 closure. **Ten numbered doors remain operable.** Wooden singles use nominal 2 m assemblies and 0.95 m clear frames. The numbered doubles and open frames use nominal 3 m assemblies and 1.90 m clear frames. The Phase 6.15 collider measurements confirmed all thirteen gross and clear frame widths.
+
+| ID | Center (X, Z) | Connects | Approved type | Installed and functional status |
+|---|---|---|---|---|
+| D01 | (0, −22.4) | South apron ↔ Lobby | Hospital double | Linked double, permanently closed from both sides. The existing EXIT sign remains. |
+| D02 | (−8.7, 13) | Patient spur ↔ Patient Room 1 | Wooden single | Linked single, operable |
+| D03 | (−7, 7) | Patient approach ↔ Patient Room 2 | Wooden single | Linked single, operable |
+| D04 | (−15.25, −3) | West cross-corridor ↔ Patient Lounge | Hospital double | Linked double, operable |
+| D05 | (−2.5, 1.2) | Spine ↔ Nurse Station | Open double frame | Linked open frame, intentionally no leaf |
+| D06 | (0.5, 13) | North gallery ↔ Treatment | Hospital double | Linked double, operable |
+| D07 | (10.75, 13) | North gallery ↔ Elevator Lobby | Open double frame | Linked open frame, intentionally no leaf |
+| D08 | (16.75, 13) | North gallery ↔ Stairwell | Hospital double | Linked double, operable |
+| D09 | (10.5, 5) | Clinical concourse ↔ Consultation | Wooden single | Linked single, operable |
+| D10 | (10.5, −3) | Clinical concourse ↔ Examination | Wooden single | Linked single, operable |
+| D11 | (−13.5, −7) | West cross-corridor ↔ Emergency | Hospital double | Linked double, operable |
+| D12 | (11.75, −11) | South clinical cross-corridor ↔ Staff | Wooden single | Linked single, operable |
+| D13 | (17.75, −11) | South clinical cross-corridor ↔ Storage | Wooden single | Linked single, operable |
+| Unnumbered | (10.75, 17.75) | Elevator Lobby ↔ Cabin | Sliding metal leaves | Parked open. Elevator movement and button logic remain later work. |
+| Unnumbered Floor 02 | (15.025, 14.15), landing Y = 3.2 | Upper stair landing ↔ unbuilt Floor 02 | Fitted hospital double | Linked double with solid leaves and a Floor 02 sign. Permanently closed and independent of keys. |
+
+“Operable” records an installed door interaction component. The green room with the window and empty frame matches **D05 and W07 at the Nurse Station**. D05 and D07 are intentional open frames.
+
+### Gameplay refinements and verification
+
+- Door selection previously used a 0.35 m sphere cast from the camera with a 3 m range. A distant shoulder view or the confined-space camera reframing could miss the leaf while the player stood next to it. The door query now uses up to 2.1 m of player-relative reach, a broad facing check, a nearest-appropriate ranking, and direct line of sight. The query excludes the player layer. Other interactables retain camera aiming, and locked doors still use their existing unlock and inventory method.
+- Each flight previously presented eight 0.20 m collision risers. The controllers have 0.30 m step offset, 45° slope limit, and 0.05 m skin width. The stair collision now uses two continuous 26.6° solid wedges that meet the original landings at Y = 0, 1.6, and 3.2. The visible treads, landings, handrails, and barriers keep their existing geometry. The tread boxes are retained disabled. Movement combines the horizontal displacement and gravity into one controller move per frame and keeps downhill contact at running speed. Capsule dimensions and gravity remain unchanged.
+- The camera previously applied a newly selected collision arm and ceiling height immediately. Hospital V2 now eases arm changes and the recovery of pivot height when leaving a low ceiling. The interpolated arm is collision-tested, so an obstruction can still retract the camera immediately. Door targeting uses the intended aim heading separately from the visual collision framing.
+- Native Play Mode regression selected Abid, Areeba, and Haider through the existing buttons. Each spawned once with the correct camera target, remained grounded for five seconds before moving, walked and sprinted on both finishes, entered and exited the cabin, opened D08 with virtual E, and ascended and descended both flights. There were no camera intersections at the sampled frames and no measured sustained loss of stair support. Four static lateral capsule casts confirmed that both sides of each flight were blocked by the rail colliders. Direct Hospital start still spawned zero players.
+- Abid also used E at a deliberately off-center double-door approach, opened D02 from the corridor, closed and reopened it from inside Patient Room 1, and rejected an in-range E press through the Treatment partition. The harness checked that no other door changed state in those tests. No player position was assigned and gravity ran normally. The automated test steered with virtual keys and controlled camera heading. Locked-door and document interactions were code-reviewed in this pass. Their dedicated gameplay flows were outside the Hospital V2 run.
+- The intended gameplay run recorded zero Console warnings or errors. Any no-selection warning from the separate direct-entry check is expected. The post-test scene serialization matched the saved scene, and Unity returned to Edit Mode with ceiling and lighting visibility restored.
+
+### Review captures and manual checklist
+
+- [Labelled architectural top view](Captures/Hospital_V2_615/02_Labelled_Architecture.svg) · [Raw orthographic capture](Captures/Hospital_V2_615/01_Orthographic_Top.png)
+- [Wooden doorway gameplay](Captures/Hospital_V2_615/03_Wooden_Door_Gameplay.png) · [Cabin gameplay](Captures/Hospital_V2_615/04_Cabin_Gameplay.png) · [Intermediate landing](Captures/Hospital_V2_615/05_Stair_Landing_Gameplay.png) · [Upper landing](Captures/Hospital_V2_615/06_Upper_Stair_Gameplay.png)
+
+1. Start from Main Menu, select each character, and let them settle at the hospital spawn. Start Hospital directly in a separate session to confirm the scene waits for a selection.
+2. Walk toward a wooden door and a double door from both sides. Press E while looking generally toward the opening, then try E through the adjacent wall. Confirm the intended door responds and other doors stay put.
+3. Walk and sprint both stair flights in both directions. Turn on each landing, hug the rail, and check stair-to-floor transitions. Try the upper barrier.
+4. Free-look inside the elevator, near a pillar, at ceiling transitions, and on both flights. Confirm the camera returns to its normal distance in open areas and steering remains intuitive as the framing changes.
+5. In the relevant existing prototype route, check document inspection and locked-door behaviour with and without the key.
+
+Future visual work should use the intended dedicated-GPU laptop as the quality reference. This pass did not change the rendering pipeline, quality presets, or lighting arrangement.
+
+## Phase 6.17 architectural corrections and visual quality
+
+- The upper barrier was a primitive cube with generic UVs sampling the entire doorway atlas. The fitted **2.85 × 2.70 m** hospital double-door assembly uses the imported doorway and leaf meshes with their original UVs and materials. The original barrier is retained inactive. The new assembly sits on the original Y = 3.2 m landing. The existing flights, ramps, landings, guards, and camera setup remain in service.
+- D01 retains its original linked models, frame, and EXIT sign. D01 and Floor 02 have no interaction component and use their solid leaf and frame colliders. Two-sided player-width capsule casts contacted the leaves at both closures.
+- The previous white repeat sampled a different part of the atlas than the top UVs of the imported `floor_tile_2` model. The correct atlas region contains photographed wear of its own. A project-specific repeat uses the correct region with neutralized stains, subtle grout, and a restrained normal map. Tile pitch remains approximately 0.45 m, with trilinear mipmaps, 8× anisotropy, and smoothness 0.25. The floor remains at Y = 0 with the existing continuous collider. Green zones retain their material and the approved boundary layout.
+- Hospital V2 uses a scene-local neutral tonemapping profile with +0.20 EV, +1.5 contrast, and −2 saturation. The scene camera uses HDR and high SMAA. The existing 81 fixture positions were retained and the lights made more neutral with a 6.5% intensity increase. Existing PC SSAO and directional soft shadows provide contact and depth. Two local box-projected baked cubemaps support the lobby and elevator. Seven window instances use a scene-specific glass material with a lighter tint and controlled highlights. Shared URP assets and quality presets remain available for development and gameplay.
+- Added D01 jamb gaskets and a threshold sweep, plus recessed light seals inside the exterior wall joins around D01 and the six exterior glazing bays. The seals, and the Floor 02 landing-side handles, are render geometry without colliders.
+
+### Phase 6.17 verification
+
+- Each existing Character Selection button loaded Hospital V2 and spawned exactly one matching character with a bound camera. Abid, Areeba, and Haider each remained grounded for at least 15 seconds under normal gravity, then walked and sprinted on both floor finishes, traversed the elevator, and climbed and descended both stair flights. Abid opened all ten operable doors with E. Areeba and Haider also opened D08 with E.
+- All three pressed E at both permanent doors and deliberately walked against their leaves. D01 held them on the interior side at Z ≈ −21.92. Floor 02 held them on the upper landing at Z ≈ 14.60 and controller Y = 4.25. Neither press toggled an adjacent door. The separate capsule casts covered both approach directions.
+- The harness used native virtual keyboard input and controlled camera heading to steer. No test assigned player position or adjusted gravity. Sampled camera positions intersected no solid colliders, and the runs measured no sustained loss of stair support. The intended gameplay flow produced zero gameplay errors or warnings. A direct Hospital run produced zero players and the expected no-selection warning. During a repeat run, an editor mesh inspection logged that the imported `Door_swing` mesh is not CPU-readable. That diagnostic came from inspecting the mesh, and the import setting was preserved.
+- Final static checks passed **20 capsule casts** across the two closures, including both sides and five horizontal offsets per door. Unity found zero missing scripts, one spawner, zero placed player controllers, a solid slab, and the inactive original blockout.
+- Abid repeated the closure, elevator, camera, and stair route after the final cosmetic adjustments. The smoke test logged zero warnings or errors. Unity returned to Edit Mode with normal architecture and ceiling visibility, and the scene matched the saved version.
+- Some fine seams remain visible under glancing light on imported modular edges and at the D01 threshold. The lighting pass reused the existing soft-shadow and SSAO settings. Dedicated-GPU standalone performance and manual free-look remain open.
+- For hands-on review, use keyboard and mouse to approach both permanent doors, try E at several angles, and push against the leaves. Exercise single and double interior doors from both sides, then turn and free-look in the elevator and on the stair landings. Check white-to-green transitions and highlights at the shipped quality settings on the dedicated-GPU laptop.
+
+### Phase 6.17 review captures
+
+- White floor comparison · [Side by side](Captures/Hospital_V2_617/21_White_Floor_Comparison.png) · [Original imported model](Captures/Hospital_V2_617/01_Original_Imported_White.png) · [Previous white repeat](Captures/Hospital_V2_617/02_White_Before.png) · [Corrected white repeat](Captures/Hospital_V2_617/03_White_Corrected.png) · [Green-to-white transition](Captures/Hospital_V2_617/14_Green_Transition.png)
+- Closures · [Upper barrier before](Captures/Hospital_V2_617/04_Upper_Before.png) · [Floor 02 door after](Captures/Hospital_V2_617/05_Upper_Floor_02.png) · [Closed main entrance from the lobby](Captures/Hospital_V2_617/08_Entrance_Closed.png) · [Apron side](Captures/Hospital_V2_617/20_Entrance_Exterior.png)
+- Interior · [Lobby before](Captures/Hospital_V2_617/06_Lobby_Before.png) · [Lobby after](Captures/Hospital_V2_617/07_Lobby_After.png) · [Patient corridor](Captures/Hospital_V2_617/09_Patient_Corridor.png) · [Clinical corridor](Captures/Hospital_V2_617/10_Clinical_Corridor.png) · [Treatment](Captures/Hospital_V2_617/11_Treatment.png) · [Consultation](Captures/Hospital_V2_617/12_Consultation.png) · [Elevator lobby](Captures/Hospital_V2_617/19_Elevator_Lobby.png) · [Elevator cabin and panel](Captures/Hospital_V2_617/13_Elevator.png)
+- Gameplay · [Elevator cabin](Captures/Hospital_V2_617/15_Cabin_Gameplay.png) · [Intermediate landing](Captures/Hospital_V2_617/16_Stair_Landing_Gameplay.png) · [Upper landing](Captures/Hospital_V2_617/17_Upper_Gameplay.png)
+
+## Phase 6.18 architectural cleanup and D08 entrance
+
+### Confirmed causes and corrections
+
+- The four freestanding lobby piers used `MAT_Hospital_Graphite` on their lower base trim. The color reproduced with the imported pillar mesh and light settings held fixed. Only `Base_Trim` under West and East Lobby Pier and `Column_Base` under Lobby West and East Inner Pier received the existing green joint material. The two wall-integrated piers already used their native green skirting. Unity reported zero baked lightmaps in the scene.
+- D08's doors hinge into the stairwell at ±90°. Its three frame colliders leave a 1.90 m opening. The floor stays flat through the threshold and the first stair flight starts farther inside. All three controllers retain height 2.00 m, radius 0.40 m, skin 0.05 m, step offset 0.30 m, and slope limit 45°. The instrumented baseline showed a constant input yaw while collision reframing turned the visible camera sideways. Movement used that visible forward vector, so keeping W held walked the capsule into the opposite leaf. The previous waypoint-based test steered around the collision with additional keys.
+- `ThirdPersonMovement` now uses the orbit camera’s mouse-controlled heading for its horizontal basis. `ThirdPersonCamera` eases the pivot toward an approaching lintel, checks the full camera sphere against it, and waits to raise the pivot if that would obstruct the current arm. It also retains a usable close orbit, follows the orbit arc through a turn, and begins retracting when the player is about to bring the arm into an obstruction. Final collision clearance still comes from the current pose. Hospital V2’s near clip plane is 0.12 m to fit inside its 0.25 m collision probe. The D08 leaves, pivot, collision layers, opening direction, and opening dimensions remain as approved.
+- The apparent upper-landing hover was a presentation offset. At the Y = 3.20 m landing the controller was grounded at Y = 4.25 m, and the visible capsule ended at Y = 3.25 m. The middle landing had the same 0.05 m gap. All three placeholder prefabs now share a copy of the same capsule mesh with its vertices 0.05 m lower. The existing upper landing downlight adds a soft contact shadow. Collider dimensions, player root and camera target transforms, stair meshes, and the collision ramps retain their existing settings.
+- Directional-light comparisons isolated the diagonal spill near Consultation and the D08 gallery corner. Hospital V2’s directional light now uses local depth bias 0.016 and normal bias 0.055. The thin vertical marks behaved separately. A triangle probe at seven modular interfaces found solid render coverage in all 12,096 sampled rays and no near-coplanar front faces in that sampling grid. A single render-only mesh finishes 19 confirmed bay and trim joints and the seven glazing perimeters. The original wall and trim geometry, collisions, footprint, and aperture sizes are preserved. Small profile transitions remain visible at close range.
+
+### Files and scene objects
+
+- `Hospital_V2.unity` records the material assignments on `West_Lobby_Pier/Base_Trim`, `East_Lobby_Pier/Base_Trim`, `Lobby_West_Inner_Pier/Column_Base`, and `Lobby_East_Inner_Pier/Column_Base`. Scene changes also cover `Local_Bay_Seals`, both D01 jamb gaskets, `Main Camera`, `Directional Light`, and the upper stair `Fluorescent_03/Downlight`.
+- `ThirdPersonMovement.cs` and `ThirdPersonCamera.cs` handle steering and collision framing. `AbidPlaceholder.prefab`, `AreebaPlaceholder.prefab`, and `HaiderPlaceholder.prefab` reference the new `PlaceholderCapsulePresentation.asset`. `Hospital_V2_Local_Bay_Seals.asset` contains the render-only joint profiles and glazing gaskets.
+
+### Regression and review evidence
+
+The automated run started from the existing Character Selection buttons and drove the game with Unity Input System keyboard and mouse events. The player’s position and gravity were never overridden. Each D08 trial logged the actual W, Shift, and E state alongside player coordinates, displacement, controller collision flags, input yaw, view yaw, and camera arm length. The harness steered between trial starts. During each crossing W stayed down, with Shift or a scripted mouse movement where the case called for it. [D08 baseline telemetry](Captures/Hospital_V2_618/Before_D08.csv) · [Legacy stall reproduction](Captures/Hospital_V2_618/Legacy_Reproduction_D08.csv) · [Final crossing telemetry](Captures/Hospital_V2_618/After_D08.csv) · [Continuous-W comparison](Captures/Hospital_V2_618/D08_Continuous_W_Comparison.svg)
+
+- Direct entry started with zero players. All three Character Selection runs spawned one correct prefab, bound the camera, and held normal grounding for 15 seconds. Each walked and sprinted on both floor finishes, entered and exited the cabin, and ascended and descended the stairs. Abid operated all ten doors with E. Each character tested E and pushed against both permanent closures. Twenty static capsule casts verified the closures from both sides.
+- All 27 D08 crossings passed. Cases included straight and off-centre walking and sprinting, opening and immediately pressing forward from both sides, changing mouse angle at the threshold, and repeated entry and exit within the same Play Mode session. The existing leaves can make brief side contact while they swing. No sampled camera position intersected a solid collider. The intended gameplay flow logged zero errors or warnings.
+- The legacy off-centre run stopped short of the far side after 2.31 s with W held and up to 105° between aim and rendered view. The corrected off-centre runs cleared in 0.66–0.68 s with up to 0.27° between aim and view. Reopening on the stair side and holding W cleared in 0.86–0.88 s. The lowest sampled boom length across all 27 cases was 1.24 m. Its largest frame-to-frame length change was 0.42 m during an exit with mouse rotation. The live Console retained only the expected no-selection warning from the direct-entry case.
+- The controller was grounded at all sampled positions on both flights and at all landings. At the level landings, visible mesh minima matched the measured support at Y = 0.00, 1.60, and 3.20 m. On the sloped flights, the lowest mesh point was about 4.7 cm above the ray to the ramp directly beneath the capsule centre. The controller makes contact up-slope of that ray. [Landing measurements](Captures/Hospital_V2_618/After_Landings.csv)
+- Manual acceptance should repeat the off-centre approach from the gallery, hold W as E opens D08, sprint through the same opening, then turn and reopen it from inside the stairs. Rotate the physical mouse while crossing in both directions. Check settled framing and visible grounding on the upper landing and in the elevator. Camera clearance depends on the angle and nearby geometry.
+- The saved Hospital V2 scene was clean in Edit Mode after regression. Normal architecture and ceiling visibility were restored. The original blockout remained inactive. Unity found one spawner, zero placed playable characters, and zero missing scripts.
+
+### Phase 6.18 screenshots
+
+- [All four lobby pier bases before and after](Captures/Hospital_V2_618/Lobby_Pillar_Base_Comparison.png) · [Integrated junction pier](Captures/Hospital_V2_618/06_Central_Junction_After.png) · [Integrated clinical pier](Captures/Hospital_V2_618/13_Integrated_Clinical_Pier_After.png)
+- [Entrance seams before](Captures/Hospital_V2_618/03_Entrance_Joints_Before.png) · [Entrance seams after](Captures/Hospital_V2_618/03_Entrance_Joints_After.png) · [Consultation window before](Captures/Hospital_V2_618/05_Consultation_Window_Before.png) · [Consultation window after](Captures/Hospital_V2_618/05_Consultation_Window_After.png) · [Treatment window](Captures/Hospital_V2_618/04_Treatment_Window_After.png) · [D08 gallery finish](Captures/Hospital_V2_618/10_Stair_Entrance_After.png)
+- [D08 crossing during gameplay](Captures/Hospital_V2_618/After_D08_Crossing.png) · [Intermediate landing](Captures/Hospital_V2_618/16_Stair_Landing_Gameplay.png) · [Grounded at Floor 02](Captures/Hospital_V2_618/17_Upper_Gameplay.png) · [Elevator gameplay](Captures/Hospital_V2_618/15_Cabin_Gameplay.png)
 
 ## Pre-construction live measurements
 

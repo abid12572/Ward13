@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1200" viewBox="0 0 1340 1200" role="img" aria-label="Hospital V2 floor material zones">
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#203337}.roomLabel{text-anchor:middle;font-size:14px;font-weight:650}.roomLabel tspan{font-size:12px;font-weight:400}.W{fill:#f1eee5;stroke:#31474e;stroke-width:2}.G{fill:#99b9a3;stroke:#31474e;stroke-width:2}.S{fill:#b7bdc6;stroke:#31474e;stroke-width:2}.back{fill:#f1eee5;stroke:#31474e;stroke-width:4}.pillar{fill:#495662}.reserve{fill:none;stroke:#627f78;stroke-dasharray:6 4}.door{stroke-width:5;fill:none}.id{text-anchor:middle;font-size:10px;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:3px}
+</style><rect width="1340" height="1200" fill="#fafbf8"/>
+<text x="109" y="48" font-size="30" font-weight="700">Hospital V2 · floor material distribution</text>
+<text x="110" y="74" font-size="15">Phase 6.12 · 40 × 45 m enclosed footprint · +Z north · +X east</text>
+<rect class="back" x="110" y="95" width="880" height="990"/><rect class="S" x="484" y="1085" width="132" height="77"/>
+<rect class="G" x="110" y="95" width="286" height="209"/><text class="roomLabel" x="253" y="194">Patient Room 1<tspan x="253" dy="17">13 × 9.5</tspan></text>
+<polygon class="G" points="110,491 396,491 396,381 321.2,381 321.2,304 110,304"/><text class="roomLabel" x="220" y="411.8">Patient Room 2<tspan x="220" dy="17">L-shaped · 98.6 m² nominal</tspan></text>
+<rect class="G" x="110" y="491" width="209" height="165"/><text class="roomLabel" x="214.5" y="583.4">Patient lounge<tspan x="214.5" dy="17">9.5 × 7.5</tspan></text>
+<rect class="G" x="352" y="524" width="143" height="132"/><text class="roomLabel" x="423.5" y="587.8">Nurse station<tspan x="423.5" dy="17">6.5 × 6</tspan></text>
+<rect class="W" x="396" y="95" width="330" height="209"/><text class="roomLabel" x="561" y="194">Treatment<tspan x="561" dy="17">15 × 9.5</tspan></text>
+<rect class="W" x="726" y="95" width="121" height="209"/><text class="roomLabel" x="786.5" y="246.8">Elevator lobby<tspan x="786.5" dy="17">5.5 × 9.5</tspan></text>
+<rect class="S" x="847" y="95" width="143" height="209"/><text class="roomLabel" x="918.5" y="180.79999999999995">Stairwell<tspan x="918.5" dy="17">6.5 × 9.5</tspan></text>
+<rect class="W" x="781" y="392" width="209" height="176"/><text class="roomLabel" x="885.5" y="475.6">Consultation<tspan x="885.5" dy="17">9.5 × 8</tspan></text>
+<rect class="W" x="781" y="568" width="209" height="176"/><text class="roomLabel" x="885.5" y="651.6">Examination<tspan x="885.5" dy="17">9.5 × 8</tspan></text>
+<rect class="W" x="110" y="744" width="286" height="220"/><text class="roomLabel" x="253" y="856.2">Emergency<tspan x="253" dy="17">13 × 10</tspan></text>
+<rect class="G" x="726" y="832" width="165" height="253"/><text class="roomLabel" x="808.5" y="957.4">Staff<tspan x="808.5" dy="17">7.5 × 11.5</tspan></text>
+<rect class="G" x="891" y="832" width="99" height="253"/><text class="roomLabel" x="940.5" y="957.4">Storage<tspan x="940.5" dy="17">4.5 × 11.5</tspan></text>
+<rect class="S" x="740.3" y="103.79999999999995" width="92.39999999999998" height="93.5"/><text class="roomLabel" x="786.5" y="140.10000000000002">Cabin</text>
+<rect class="reserve" x="429" y="832" width="297" height="253"/><text class="roomLabel" x="583" y="950.8">Main lobby<tspan x="583" dy="17">Reception west · waiting east</tspan></text>
+<text class="roomLabel" x="264" y="1019">Lobby overflow</text><text class="roomLabel" x="550" y="1129">Entrance apron</text>
+<text class="roomLabel" x="572" y="481.1">Central junction</text><text class="roomLabel" x="572" y="669.2">Main spine</text><text class="roomLabel" x="646.8" y="345.8">North gallery</text><text class="roomLabel" x="858" y="779.2">South clinical corridor</text><text class="roomLabel" x="242" y="701.1">West cross-corridor</text>
+<rect class="pillar" x="423.5" y="1045.4" width="11" height="11"/><rect class="pillar" x="694.1" y="1045.4" width="11" height="11"/><rect class="pillar" x="423.5" y="874.9" width="11" height="11"/><rect class="pillar" x="694.1" y="874.9" width="11" height="11"/><rect class="pillar" x="497.2" y="510.8" width="11" height="11"/><rect class="pillar" x="767.8" y="392" width="11" height="11"/>
+
+<g transform="translate(1030 146)"><path d="M0 39 V0 L-6 11 M0 0 L6 11" fill="none" stroke="#203337" stroke-width="2"/>
+<text x="14" y="15" font-weight="700">North</text>
+<rect class="W" y="85" width="23" height="17"/><text x="34" y="99">White tile</text><rect class="G" y="115" width="23" height="17"/><text x="34" y="129">Green tile</text><rect class="S" y="145" width="23" height="17"/><text x="34" y="159">Dedicated finish or exterior slab</text>
+<text y="210" font-size="14">Patient 1 and 2, lounge, nurse,</text><text y="232" font-size="14">staff and storage use green.</text><text y="262" font-size="14">The Room 1 access spur is white.</text>
+<text y="312" font-size="14">Dimensions shown are nominal.</text><path d="M0 352 H110 M0 346 V358 M110 346 V358" stroke="#203337" stroke-width="2"/><text y="377" font-size="14">5 m</text></g></svg>

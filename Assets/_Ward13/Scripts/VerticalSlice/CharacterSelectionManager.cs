@@ -5,6 +5,12 @@ public class CharacterSelectionManager : MonoBehaviour
 {
     public static string SelectedCharacter = "";
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSelection()
+    {
+        SelectedCharacter = "";
+    }
+
     public void SelectHaider()
     {
         SelectedCharacter = "Haider";
