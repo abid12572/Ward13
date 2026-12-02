@@ -1,5 +1,9 @@
 # Hospital V2 — Phase 7.2.4C proposed selection register
 
+**Final Phase 7.2.4 approval.** The nine prepared candidates and all 14 prefabs are accepted. D04-C02 is the selected production trolley and no custom replacement is required. The monitor's off graphic represents standby. D10 minor refinements transfer to 7.2.5. See the [approved production record](HOSPITAL_V2_PHASE_7_2_4_ACCELERATED_PREPARATION_REPORT.md).
+
+**Later implementation record.** The [accelerated preparation report](HOSPITAL_V2_PHASE_7_2_4_ACCELERATED_PREPARATION_REPORT.md) records the nine prepared candidates and isolated validation. The C02 adaptation awaits lead review, and its custom fallback stays available. The original selection history and approved exclusions below remain authoritative.
+
 **Later D01 decision.** Phase 7.2.4D.2 approved a custom modular workstation in Phase 7.2.5 after D01-C02 acquisition proved unavailable through Sketchfab’s account workflow. D01-C01 remains a documented reserve. The [Batch 2 approval record](HOSPITAL_V2_PHASE_7_2_4D2_COMPATIBILITY_REVIEW.md#d01-custom-workstation-requirements) contains the design requirements. The original selection evidence below is preserved.
 
 2 December 2026 · Officially approved by the project lead. Phase 7.2.4D.1 awaits a separate implementation prompt.

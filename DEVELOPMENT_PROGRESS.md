@@ -51,7 +51,7 @@ Phase 6.12 corrected the reviewed design deviations. The hospital now has six li
 
 Phase 6.13 is implemented, verified, and saved. It unified freestanding pier finishes, corrected straight wall joints, fitted double-door seals, tuned existing lighting, cleared the elevator panel from its handrail, and improved close-camera framing. All three controller regressions and 24 final camera probes passed. The final Console check was clear. See the [Phase 6.13 report and captures](HOSPITAL_V2_LAYOUT.md#phase-613-final-architectural-polish) for the before-and-after Editor measurements and manual checklist.
 
-Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is approved at `7b93398`. Phase 7.2.4B research, Phase 7.2.4C selection and both Phase 7.2.4D acquisition reviews are complete and approved. The Phase 7.2.4D.3.1 production preparation audit is prepared for project-lead review.
+Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is approved at `7b93398`. Phase 7.2.4B research, Phase 7.2.4C selection and both Phase 7.2.4D acquisition reviews are complete and approved. The approved Phase 7.2.4D.3.1 audit is published at `d8b756d`. Phase 7.2.4D.3.2A awaits review of the source baselines and tooling blocker.
 
 | Step | Planned work |
 |---|---|
@@ -126,8 +126,8 @@ Future visual refinement should prioritize realistic quality for the intended de
 | 7.2.4D.1 Limited acquisition and technical trials | Completed and approved by project lead. Seven GLBs verified and backed up. Batch 2 awaits independent authorization. |
 | 7.2.4D.2 Batch 2 technical trials | Completed and approved. Four assets approved with refinements. Approved custom D01 transfers to Phase 7.2.5. |
 | 7.2.4D.3.1 Production preparation audit | Approved by project lead. Eleven sources verified and planning budgets approved. |
-| 7.2.4D.3.2A Mesh workflow verification | Authorized as the next geometry gate. D.3.2B–F each await separate authorization and review. |
-| 7.2.4D.3.2–D.3.6 External asset preparation | Geometry, materials, assembly, prefabs and validation await their own authorization. |
+| 7.2.4D.3.2A Mesh workflow verification | Source baselines and neutral previews complete. Production export and reimport blocked by the installed tool inventory. Awaiting lead review. D.3.2B–F await separate authorization. |
+| 7.2.4 accelerated external asset preparation | Complete and approved. Nine candidates and 14 reusable prefabs accepted. C02 accepted, Unity glTFast workflow approved, placement and runtime validation pending. D10 minor refinements move to 7.2.5. |
 | 7.2.4D.4 Final external library review | Pending separate authorization and final library approval. |
 | 7.2.5 Custom furniture and accessories | Pending. |
 | 7.2.6 Asset optimization and collision setup | Pending. |
@@ -156,6 +156,10 @@ Future visual refinement should prioritize realistic quality for the intended de
 - Phase 7.2.4D.2 [approval](HOSPITAL_V2_PHASE_7_2_4D2_COMPATIBILITY_REVIEW.md#project-lead-approval) covers the four acquired assets and the custom D01 fallback. The [acquisition register](HOSPITAL_V2_PHASE_7_2_4D2_ACQUISITION_REGISTER.md), [measurements](HOSPITAL_V2_PHASE_7_2_4D2_TECHNICAL_TRIALS.md) and [visual evidence](HOSPITAL_V2_PHASE_7_2_4D2_VISUAL_REVIEW.html) preserve hashes, licenses and trial history. Workstation host fit, production preparation and placement verification remain pending. Batch 1 decisions and unresolved requirements carry forward.
 
 - Phase 7.2.4D.3.1 verified the eleven archived sources and prepared the [source audit](HOSPITAL_V2_PHASE_7_2_4D3_1_PRODUCTION_AUDIT.md), [geometry plan](HOSPITAL_V2_PHASE_7_2_4D3_1_GEOMETRY_PLAN.md), [material plan](HOSPITAL_V2_PHASE_7_2_4D3_1_MATERIAL_PLAN.md) and [prefab, sequence and issue register](HOSPITAL_V2_PHASE_7_2_4D3_1_PREFAB_AND_IMPLEMENTATION_PLAN.md). No preparation was executed. Old D01-C02 download instructions are superseded by the approved custom D01 workstation in 7.2.5. Batch decisions, placement coordinates, licensing and open technical checks remain in force.
+
+- The approved D.3.1 audit checkpoint is `d8b756d`, verified on origin. D.3.2A measured the unchanged stretcher, patient monitor and conditional cart using isolated copies. The [workflow result](HOSPITAL_V2_PHASE_7_2_4D3_2A_WORKFLOW_VERIFICATION.md), [technical comparison](HOSPITAL_V2_PHASE_7_2_4D3_2A_TECHNICAL_COMPARISON.md) and [source-only gallery](HOSPITAL_V2_PHASE_7_2_4D3_2A_VISUAL_REVIEW.html) document why production export/reimport remains blocked. Review a portable mesh-authoring and verified Unity output route before another round-trip test. D.3.2B has not begun.
+
+- The project lead superseded the Blender-based round trip with the accelerated direct GLB Editor workflow. [Consolidated preparation results](HOSPITAL_V2_PHASE_7_2_4_ACCELERATED_PREPARATION_REPORT.md) and [visual gallery](HOSPITAL_V2_PHASE_7_2_4_ACCELERATED_VISUAL_REVIEW.html) record glTFast 6.21.0 compatibility, nine prepared candidates, 14 reloaded prefabs, added artist-authored markings and isolated fits. Approved architecture, gameplay, existing furnishing assets and positions remain unchanged. Final collisions, player/camera and NavMesh clearance, runtime profiling, E16, S1, D08, IV sorting, X4 fit and the 4K atlas hold carry forward. No Phase 7.2.5 or permanent placement work has begun.
 
 ## Remaining game development
 

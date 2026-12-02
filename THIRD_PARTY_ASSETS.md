@@ -19,6 +19,8 @@ This record tracks third-party source rights and attribution for Hospital V2. St
 
 ## Future acquisition entries
 
+The approved accelerated Phase 7.2.4 cycle created nine prepared Unity model derivatives under `Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/External/`. The [consolidated attribution and change record](HOSPITAL_V2_PHASE_7_2_4_ACCELERATED_PREPARATION_REPORT.md#attribution) lists each official source and modified work. Original archives remain external and immutable. Unresolved stock artwork was removed from prepared model payloads and original fictional displays and labels were authored for Ward 13. These are reusable prefab assets. Permanent placement remains pending.
+
 Phase 7.2.4D.2 is complete and approved. Four GLBs acquired for USD 0 are approved for later reuse with refinements. Vinish’s Hospital Stretcher, Crash Cart and Powder Fire Extinguisher embed CC BY 4.0 credits. Innerscene Corp’s E-size oxygen cylinder and cart embeds a CC0 1.0 dedication. Preserve originals and notices. D01-C02 remains unacquired, and Phase 7.2.5 owns the approved custom workstation. Stock artwork remains under review. [Official sources, archive hashes and academic/team sharing terms](HOSPITAL_V2_PHASE_7_2_4D2_ACQUISITION_REGISTER.md)
 
 **Phase 7.2.4D.1 — Completed and approved by project lead.** The [selection and placement decisions](HOSPITAL_V2_PHASE_7_2_4D1_COMPATIBILITY_REVIEW.md#project-lead-approval) preserve all seven archived originals, including the rejected C01 trolley and reference-only D03 couch. Approval covers the investigation and asset selection. Production preparation and installation remain pending.
