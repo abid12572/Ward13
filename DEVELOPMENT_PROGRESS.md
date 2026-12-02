@@ -51,7 +51,7 @@ Phase 6.12 corrected the reviewed design deviations. The hospital now has six li
 
 Phase 6.13 is implemented, verified, and saved. It unified freestanding pier finishes, corrected straight wall joints, fitted double-door seals, tuned existing lighting, cleared the elevator panel from its handrail, and improved close-camera framing. All three controller regressions and 24 final camera probes passed. The final Console check was clear. See the [Phase 6.13 report and captures](HOSPITAL_V2_LAYOUT.md#phase-613-final-architectural-polish) for the before-and-after Editor measurements and manual checklist.
 
-Phase 6.18 gameplay has manual approval. The current checkpoint contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7 awaits explicit project lead approval.
+Phase 6.18 gameplay has manual approval. The pushed checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. The Phase 7.1 D5 revision and Phase 7.2.1 inspection are approved. Phase 7.2.2 is complete and awaits review before prefab work begins.
 
 | Step | Planned work |
 |---|---|
@@ -105,7 +105,33 @@ Future visual refinement should prioritize realistic quality for the intended de
 - On 2 December 2026, the project lead confirmed that door interactions, staircase entry and traversal, player movement, and camera behaviour worked correctly in manual gameplay and approved the Phase 6.18 gameplay corrections. This is the pre-Phase 7 checkpoint on `ward13_ai_development`. Phase 7 requires a separate approval.
 - A clean script compilation in Unity 6000.6.2f1 rebuilt the gameplay and Editor assemblies with zero errors. Four existing obsolete API warnings remain in `HorrorAtmosphere.cs` and `Ward13HaleTestSetup.cs`. The Hospital V2 scene is saved in Edit Mode.
 
-After architecture, add furniture, medical equipment, signage, functional lighting, environmental details, and story integration.
+## Phase 7.1 asset inventory and furnishing planning
+
+- The project lead supplied the approved Patient Room 1, reception and Emergency quantities from the 26 November 2026 design discussion and approved the full Phase 7.1 revision on 2 December 2026. The approval covers all 78 footprints, the companion bay, the single-bed Patient Room 2, two Treatment beds, two Emergency stretchers, the two-station reception counter, four straight-track curtains subject to mounting verification, fictional branding, wayfinding and environmental details. The [recovered D5 record](HOSPITAL_V2_D5_RECOVERED_REQUIREMENTS.md) preserves the original requirements.
+- The revised [furnishing plan](HOSPITAL_V2_FURNISHING_PLAN.md) retains every recovered quantity and specifies a two-station reception counter, four waiting and overflow benches, three required privacy curtains and the complete two-bay Emergency set. It records the missing equipment, sourcing order and licenses. Twelve existing MadDuck furnishing, detail and sign models are available with unassigned base texture slots.
+- The [annotated top view](HOSPITAL_V2_FURNISHING_LAYOUT.svg) covers 78 floor-footprint furnishings, one clear companion bay and four curtain assemblies including the proposed Treatment curtain. Read-only Unity checks found no intersections in 91 object and curtain envelope samples. Separate checks cleared all four new aisle or turning reservations, all ten wall backing probes and all twelve hanger envelopes. The east Emergency curtain rail passes below a fluorescent fixture. Its final support and in-game clearance need verification after asset selection.
+- On 2 December 2026, GitHub’s authenticated API confirmed that the Ward13 repository is private. The plan records MadDuck’s private team-sharing permission and the editable-asset redistribution considerations for academic review and future acquisitions.
+- Hospital V2 remained in Edit Mode with a clean scene. The approved architecture and gameplay remain at the Phase 6.18 checkpoint. Design approval and implementation checkpoints are tracked separately.
+
+## Phase 7.2 furniture asset preparation
+
+| Checkpoint | Status |
+|---|---|
+| 7.2.1 Existing asset and texture recovery | Approved. Local source, maps, FBX identity, UV fit, import proposals and rights recorded. |
+| 7.2.2 Furniture materials and visual quality | Final refinement complete, awaiting explicit approval. Nineteen textures, eight URP/Lit materials and isolated visual checks. |
+| 7.2.3 Reusable furniture prefab preparation | Awaits explicit approval after the material review. |
+| 7.2.4 Missing asset acquisition | Pending. |
+| 7.2.5 Custom furniture and accessories | Pending. |
+| 7.2.6 Asset optimization and collision setup | Pending. |
+| 7.2.7 Final asset library review | Pending. |
+
+- The authorized local directory contained the unpacked Blender 4.00 project and both publisher texture sets. All 25 source FBXs are byte-identical to the project models. The [Phase 7.2.1 report](HOSPITAL_V2_PHASE_7_2_1_ASSET_RECOVERY.md) verifies seven texture families for all twelve relevant models, including packed AO and the IV bag’s opacity. It records exact proposed Unity destinations and the URP channel conversion.
+- The [Phase 7.2.2 material review](HOSPITAL_V2_PHASE_7_2_2_MATERIAL_REVIEW.md) records the imported subset, seven separate materials, model assignments, finish decisions, before-and-after views and close-ups. **The Quiet Garden** is the project-authored magazine. The [third-party asset record](THIRD_PARTY_ASSETS.md) identifies MadDuck texture derivatives and future intake fields.
+- The shared furniture atlas remains at 4K. The 2K preview was nearly identical at 4 m but reduced close-up upholstery detail. The full compressed mip payload estimates are 122 MiB for the library and 64 MiB for the shared atlas at 4K. The prefab, placement and dedicated-GPU checks remain later work.
+- A clean Unity script compilation and domain reload completed with zero errors. The four existing obsolete API warnings remain in `HorrorAtmosphere.cs` and `Ward13HaleTestSetup.cs`. The final import and material checks reported no issues.
+- E16’s 0.77 m rail overhang and mounting below the existing fluorescent fixture remain pending. Hospital V2 stayed clean in Edit Mode. The approved scene, gameplay, shared URP configuration, source FBXs and earlier furnishing layout match their starting state.
+
+- The final Phase 7.2.2 refinement retains warm laminate and adds a shared clinical cabinet finish. The saline bag, visitor chair and EXIT housing were refined and reviewed in isolation. [Final material review and galleries](HOSPITAL_V2_PHASE_7_2_2_MATERIAL_REVIEW.md#final-material-refinement-after-review)
 
 ## Remaining game development
 
