@@ -51,7 +51,7 @@ Phase 6.12 corrected the reviewed design deviations. The hospital now has six li
 
 Phase 6.13 is implemented, verified, and saved. It unified freestanding pier finishes, corrected straight wall joints, fitted double-door seals, tuned existing lighting, cleared the elevator panel from its handrail, and improved close-camera framing. All three controller regressions and 24 final camera probes passed. The final Console check was clear. See the [Phase 6.13 report and captures](HOSPITAL_V2_LAYOUT.md#phase-613-final-architectural-polish) for the before-and-after Editor measurements and manual checklist.
 
-Phase 6.18 gameplay has manual approval. The pushed checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. The Phase 7.1 D5 revision and Phase 7.2.1 inspection are approved. Phase 7.2.2 is complete and awaits review before prefab work begins.
+Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is complete and approved, including the final visual review and verification. Phase 7.2.4 is next and awaits implementation authorization.
 
 | Step | Planned work |
 |---|---|
@@ -118,9 +118,9 @@ Future visual refinement should prioritize realistic quality for the intended de
 | Checkpoint | Status |
 |---|---|
 | 7.2.1 Existing asset and texture recovery | Approved. Local source, maps, FBX identity, UV fit, import proposals and rights recorded. |
-| 7.2.2 Furniture materials and visual quality | Final refinement complete, awaiting explicit approval. Nineteen textures, eight URP/Lit materials and isolated visual checks. |
-| 7.2.3 Reusable furniture prefab preparation | Awaits explicit approval after the material review. |
-| 7.2.4 Missing asset acquisition | Pending. |
+| 7.2.2 Furniture materials and visual quality | Officially approved. Local checkpoint `9ce2d24` contains the nineteen textures and eight URP/Lit materials. |
+| 7.2.3 Reusable furniture prefab preparation | Complete and approved. All 16 prefabs and the final visual review are approved. The eight materials and 19 textures are retained. |
+| 7.2.4 Missing asset acquisition | Next phase. Implementation authorization pending. |
 | 7.2.5 Custom furniture and accessories | Pending. |
 | 7.2.6 Asset optimization and collision setup | Pending. |
 | 7.2.7 Final asset library review | Pending. |
@@ -132,6 +132,8 @@ Future visual refinement should prioritize realistic quality for the intended de
 - E16’s 0.77 m rail overhang and mounting below the existing fluorescent fixture remain pending. Hospital V2 stayed clean in Edit Mode. The approved scene, gameplay, shared URP configuration, source FBXs and earlier furnishing layout match their starting state.
 
 - The final Phase 7.2.2 refinement retains warm laminate and adds a shared clinical cabinet finish. The saline bag, visitor chair and EXIT housing were refined and reviewed in isolation. [Final material review and galleries](HOSPITAL_V2_PHASE_7_2_2_MATERIAL_REVIEW.md#final-material-refinement-after-review)
+
+- The [Phase 7.2.3 approval record](HOSPITAL_V2_PHASE_7_2_3_PREFAB_PREPARATION.md#project-lead-approval) carries forward the separate L3 coffee table, the S1 table and chair trial, and the outstanding placement, collision, camera, IV transparency and curtain mounting checks. The approved coordinates, architecture, lighting, gameplay and scene content are preserved.
 
 ## Remaining game development
 

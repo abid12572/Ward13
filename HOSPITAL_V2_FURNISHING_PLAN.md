@@ -22,6 +22,8 @@ On 2 December 2026 the project lead approved the revised design, including all 7
 
 ## Local asset inventory
 
+The [approved Phase 7.2.3 prefab inventory](HOSPITAL_V2_PHASE_7_2_3_PREFAB_PREPARATION.md) records all 16 approved prefabs and their measured fit. Preserve the eight approved materials and 19 textures. Carry minor footprint and wall standoff checks into placement, collision and camera checks into placement and collider validation, IV transparency checks into furnished-scene review, and E16 curtain rail support and clearance checks into mounting verification. The approved Hospital V2 architecture, lighting, gameplay and existing scene content govern this work.
+
 Scanned the Unity AssetDatabase, project files and current scene. The audit found 25 MadDuck FBXs, including 12 models relevant to furnishings, medical details or signs. The other 13 are architecture, openings, floors, ceiling parts or lighting. The wider scan found 79 model, prefab and standalone mesh paths including animation FBXs, character assets and the prepared Hospital V2 architecture. There is no dedicated furniture prefab in the project.
 
 **Model condition.** Every row below is an imported FBX model prefab. Unity reports **URP/Lit** material slots with empty base texture assignments. Prepared furnishing prefabs and colliders await later checkpoints. The installed hospital textures cover architecture. The publisher’s loose furniture textures and Blender project were located outside Unity in Phase 7.2.1. The [recovery report](HOSPITAL_V2_PHASE_7_2_1_ASSET_RECOVERY.md) documents the exact model-to-map assignments and import plan. [MadDuck source and license](https://madduck.itch.io/modular-3d-hospital-environment)
@@ -133,7 +135,7 @@ Rows marked **D5** include recovered quantities. The project lead approved the a
 | P25 | Patient Room 2 | Low cabinet | (-16.60, 12.12) | 1.80 × 0.62 | south | Kit mesh |
 | L1 | Patient Lounge | Bench A | (-19.06, 0.20) | 0.63 × 2.12 | east | Kit mesh |
 | L2 | Patient Lounge | Bench B | (-19.06, 2.92) | 0.63 × 2.12 | east | Kit mesh |
-| L3 | Patient Lounge | Low table | (-16.42, 1.22) | 0.76 × 1.45 | long axis north–south | Kit mesh |
+| L3 | Patient Lounge | Separate low coffee table | (-16.42, 1.22) | 0.76 × 1.45 | long axis north–south | Acquire or create after authorization. Target 1.20–1.40 m wide, 0.55–0.70 m deep, 0.40–0.45 m high. |
 | L4 | Patient Lounge | Chair | (-16.90, 3.68) | 0.56 × 0.58 | south | Kit mesh |
 | L5 | Patient Lounge | Potted plant | (-17.95, -2.12) | 0.46 × 0.46 | interior corner | Source or make |
 | N1 | Nurse Station | Two-position observation desk | (-3.47, -1.72) | 0.72 × 1.90 | faces east glazing | Source or make |
@@ -171,7 +173,7 @@ Rows marked **D5** include recovered quantities. The project lead approved the a
 | E13 | Emergency | Secured oxygen cylinder B | (-8.39, -14.35) | 0.45 × 0.45 | upright, south bay | Source or make |
 | E14 | Emergency | Waste bin A | (-19.30, -15.45) | 0.38 × 0.38 | north | Source or make |
 | E15 | Emergency | Waste bin B | (-7.61, -15.45) | 0.38 × 0.38 | north | Source or make |
-| S1 | Staff | Break table | (11.77, -18.70) | 1.57 × 0.84 | long axis east–west | Kit mesh |
+| S1 | Staff | Break table | (11.77, -18.70) | 1.57 × 0.84 | long axis east–west | Existing table is the first candidate. Test 0.10–0.15 m outward chair adjustments during placement. Validate clearance and obtain approval for final coordinates. Use a smaller table if the trial fails. |
 | S2 | Staff | Chair A | (11.20, -17.91) | 0.54 × 0.55 | south | Kit mesh |
 | S3 | Staff | Chair B | (12.34, -17.91) | 0.54 × 0.55 | south | Kit mesh |
 | S4 | Staff | Chair C | (11.20, -19.49) | 0.54 × 0.55 | north | Kit mesh |
@@ -281,8 +283,8 @@ Model a functioning normal hospital with warm-white solids, muted green, limited
 |---|---|
 | 7.2.1 | Existing asset and texture recovery. Verify maps and source rights, document the assignments and proposed folders. |
 | 7.2.2 | Furniture materials and visual quality. Import the approved map subset and validate clean URP materials in isolation after approval. |
-| 7.2.3 | Reusable furniture prefab preparation. Normalize presentation, pivot and scale on separate project variants. |
-| 7.2.4 | Missing asset acquisition. Review and approve sources individually. |
+| 7.2.3 | Reusable furniture prefab preparation. Complete and approved, including the final review. |
+| 7.2.4 | Missing Asset Acquisition. Next checkpoint, pending implementation authorization. |
 | 7.2.5 | Custom furniture and accessories. Build the reception counter, signs and other approved in-house pieces. |
 | 7.2.6 | Asset optimization and collision setup. Check shared materials, appropriate LODs and conservative prop collision. |
 | 7.2.7 | Final asset library review before furnishing scene placement. |
