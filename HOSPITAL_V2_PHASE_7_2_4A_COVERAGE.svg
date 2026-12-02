@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="1255" viewBox="0 0 1530 1255" role="img" aria-labelledby="title desc">
+<title id="title">Hospital V2 approved furnishing plan</title>
+<desc id="desc">North-up diagram showing the approved hospital architecture and furnishing locations, including recovered D5 equipment, privacy curtains, signage and circulation. Refer to HOSPITAL_V2_FURNISHING_PLAN.md for placement and mounting verification.</desc>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#18313a} .header{font-size:42px;font-weight:700;letter-spacing:-.7px} .subtitle{font-size:18px;fill:#52646b} .dim{font-size:12px;fill:#586872;text-anchor:middle} .tick{stroke:#a5b3b6;stroke-width:1} .base{fill:#fafbf9} .white{fill:#f8f8f4} .green{fill:#e9f2e8} .stair{fill:#e7ebef} .chase{fill:#dededb} .room{stroke:#3c545c;stroke-width:3.2;stroke-linejoin:round} .shell{fill:none;stroke:#203a43;stroke-width:5} .guide{fill:none;stroke:#879a9e;stroke-width:1.5;stroke-dasharray:5 4} .routeband{fill:#dceaf1;fill-opacity:.46} .aisle{fill:#e0f0fa;fill-opacity:.32;stroke:#a4c5d6;stroke-width:1;stroke-dasharray:3 3} .pad{fill:#f8e8cd;fill-opacity:.72;stroke:#c3a174;stroke-width:1;stroke-dasharray:3 3} .cabin{fill:#dbe5ec;stroke:#3c545c;stroke-width:2} .apron{fill:#e9edeb;stroke:#8e9fa4;stroke-width:1.5} .existing{fill:#9fd0d5;stroke:#296875;stroke-width:1.3} .proposed{fill:#e5d8f0;stroke:#7d598e;stroke-width:1.3} .reserve{fill:#fff7dc;stroke:#a58131;stroke-dasharray:4 3;stroke-width:1.4} .wayfinding{fill:#b2d3aa;stroke:#537c51;stroke-width:1.2} .tick-blue{fill:#296875}.tick-purple{fill:#7d598e}.prop-label,.sign-label,.bay,.clear-label,.label,.window-id{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;font-weight:700}.prop-label,.bay,.clear-label,.label,.window-id{text-anchor:middle}.prop-label,.sign-label,.bay{font-size:10.8px}.sign-label{fill:#426c47}.label{font-size:13.5px}.window-id,.clear-label{font-size:10px;fill:#4f6a7a}.door-clear{stroke:#fff;stroke-width:8}.door{stroke:#a96437;stroke-width:4}.open{stroke:#47798f;stroke-width:4;stroke-dasharray:4 3}.closed{stroke:#6a4950;stroke-width:5}.window{stroke:#3b9cad;stroke-width:3.5}.stair-ink{stroke:#7e949c;stroke-width:1.4}.key-title{font-size:16px;font-weight:700}.key-copy{font-size:13.5px;fill:#435b62}.section{font-size:21px;font-weight:700}.footer{font-size:13px;fill:#52646b}
+.near{text-anchor:start}.curtain{fill:#e2c875;fill-opacity:.76;stroke:#8f713e;stroke-width:1;stroke-dasharray:3 2}.cloth{fill:#bc9853;stroke:#725831;stroke-width:1}.detail{fill:#dbcca1;stroke:#8b713e;stroke-width:1}.detail-label{fill:#725628}.safety{fill:#d79281;stroke:#8f5143;stroke-width:1}.safety-label{fill:#87493c}
+.cov-A :is(rect,path,circle){fill:#a8d4aa;stroke:#406d46}.cov-A text{fill:#18313a}
+.cov-B :is(rect,path,circle){fill:#a7cdea;stroke:#385d81}.cov-B text{fill:#18313a}
+.cov-D :is(rect,path,circle){fill:#f2bf87;stroke:#93561e}.cov-D text{fill:#18313a}
+.cov-E :is(rect,path,circle){fill:#d8beed;stroke:#745492}.cov-E text{fill:#18313a}
+.cov-G :is(rect,path,circle){fill:#d8dbdb;stroke:#636e70}.cov-G text{fill:#18313a}
+</style>
+<rect width="1530" height="1255" fill="#fff"/>
+<text x="90" y="60" class="header">Hospital V2 furnishing coverage</text>
+<text x="92" y="94" class="subtitle">Phase 7.2.4A approved · 128 scheduled · 51 covered · 77 remaining</text>
+<rect x="90" y="144" width="880" height="990" class="base" />
+<rect x="464" y="1134" width="132" height="77" class="apron" />
+<rect x="90" y="144" width="286" height="209" class="room green" />
+<rect x="90" y="540" width="209" height="165" class="room green" />
+<rect x="332" y="573" width="143" height="132" class="room green" />
+<rect x="376" y="144" width="330" height="209" class="room white" />
+<rect x="706" y="144" width="121" height="209" class="room white" />
+<rect x="827" y="144" width="143" height="209" class="room stair" />
+<rect x="761" y="441" width="209" height="176" class="room white" />
+<rect x="761" y="617" width="209" height="176" class="room white" />
+<rect x="90" y="793" width="286" height="220" class="room white" />
+<rect x="706" y="881" width="165" height="253" class="room green" />
+<rect x="871" y="881" width="99" height="253" class="room green" />
+<rect x="299" y="573" width="33" height="132" class="room chase" />
+<polygon points="90,353 301.2,353 301.2,430 376,430 376,540 90,540" class="room green"/>
+<rect x="720.3" y="154.12" width="92.4" height="94.38" class="cabin" />
+<rect x="409" y="881" width="297" height="253" class="guide" />
+<rect x="90" y="1013" width="319" height="121" class="guide" />
+<rect x="414.5" y="903" width="88" height="132" class="guide" />
+<rect x="629" y="903" width="71.5" height="176" class="guide" />
+<rect x="475" y="441" width="154" height="440" class="routeband" />
+<rect x="475" y="441" width="154" height="176" class="routeband" />
+<rect x="376" y="353" width="594" height="88" class="routeband" />
+<rect x="376" y="430" width="99" height="143" class="routeband" />
+<rect x="301.2" y="353" width="74.8" height="77" class="routeband" />
+<rect x="90" y="705" width="385" height="88" class="routeband" />
+<rect x="629" y="441" width="132" height="352" class="routeband" />
+<rect x="629" y="793" width="341" height="88" class="routeband" />
+<rect x="464" y="940.4" width="46.2" height="77" class="aisle" />
+<rect x="519" y="881" width="91.3" height="235.4" class="aisle" />
+<rect x="629" y="903" width="40.7" height="176" class="aisle" />
+<rect x="101" y="1018.72" width="301.4" height="62.48" class="aisle" />
+<rect x="312.2" y="161.6" width="52.8" height="156.2" class="aisle" />
+<rect x="189" y="457.5" width="159.5" height="57.2" class="aisle" />
+<rect x="194.5" y="555.4" width="75.9" height="116.6" class="aisle" />
+<rect x="343" y="587.3" width="129.8" height="46.2" class="aisle" />
+<rect x="505.8" y="157.2" width="71.5" height="160.6" class="aisle" />
+<rect x="799.5" y="449.8" width="41.8" height="145.2" class="aisle" />
+<rect x="797.3" y="624.7" width="44" height="159.5" class="aisle" />
+<rect x="196.7" y="828.2" width="72.6" height="158.4" class="aisle" />
+<rect x="717" y="917.3" width="37.4" height="183.7" class="aisle" />
+<rect x="889.7" y="916.2" width="61.6" height="189.2" class="aisle" />
+<g><title>Reception staff route. 1.72 m clear.</title><rect x="380.62" y="937.1" width="37.84" height="86.9" class="aisle"/></g>
+<g><title>PR1 bay turning. 2 m clear.</title><rect x="191.2" y="213.3" width="44" height="44" class="aisle"/></g>
+<g><title>Emergency west bay turning. 2 m clear.</title><rect x="126.3" y="832.6" width="44" height="44" class="aisle"/></g>
+<g><title>Emergency east bay turning. 2 m clear.</title><rect x="285.14" y="832.6" width="44" height="44" class="aisle"/></g>
+<rect x="495.9" y="1098.8" width="68.2" height="66" class="pad" />
+<rect x="160.4" y="672" width="68.2" height="66" class="pad" />
+<rect x="442" y="578.5" width="66" height="68.2" class="pad" />
+<rect x="506.9" y="320" width="68.2" height="66" class="pad" />
+<rect x="732.4" y="320" width="68.2" height="66" class="pad" />
+<rect x="864.4" y="320" width="68.2" height="66" class="pad" />
+<rect x="198.9" y="760" width="68.2" height="66" class="pad" />
+<rect x="313.3" y="320" width="50.6" height="66" class="pad" />
+<rect x="343" y="459.7" width="66" height="50.6" class="pad" />
+<rect x="728" y="503.7" width="66" height="50.6" class="pad" />
+<rect x="728" y="679.7" width="66" height="50.6" class="pad" />
+<rect x="763.2" y="848" width="50.6" height="66" class="pad" />
+<rect x="895.2" y="848" width="50.6" height="66" class="pad" />
+<rect x="90" y="144" width="880" height="990" class="shell" />
+<line x1="745.6" y1="248.5" x2="787.4" y2="248.5" class="door-clear"/>
+<line x1="745.6" y1="248.5" x2="787.4" y2="248.5" class="open"/>
+<line x1="840.64" y1="327.7" x2="880.46" y2="327.7" class="closed"/>
+<line x1="834.7" y1="284.8" x2="890.8" y2="284.8" class="stair-ink"/><line x1="906.2" y1="284.8" x2="961.2" y2="284.8" class="stair-ink"/><line x1="834.7" y1="276" x2="890.8" y2="276" class="stair-ink"/><line x1="906.2" y1="276" x2="961.2" y2="276" class="stair-ink"/><line x1="834.7" y1="267.2" x2="890.8" y2="267.2" class="stair-ink"/><line x1="906.2" y1="267.2" x2="961.2" y2="267.2" class="stair-ink"/><line x1="834.7" y1="258.4" x2="890.8" y2="258.4" class="stair-ink"/><line x1="906.2" y1="258.4" x2="961.2" y2="258.4" class="stair-ink"/><line x1="834.7" y1="249.6" x2="890.8" y2="249.6" class="stair-ink"/><line x1="906.2" y1="249.6" x2="961.2" y2="249.6" class="stair-ink"/><line x1="834.7" y1="240.8" x2="890.8" y2="240.8" class="stair-ink"/><line x1="906.2" y1="240.8" x2="961.2" y2="240.8" class="stair-ink"/><line x1="834.7" y1="232" x2="890.8" y2="232" class="stair-ink"/><line x1="906.2" y1="232" x2="961.2" y2="232" class="stair-ink"/><line x1="834.7" y1="223.2" x2="890.8" y2="223.2" class="stair-ink"/><line x1="906.2" y1="223.2" x2="961.2" y2="223.2" class="stair-ink"/><line x1="834.7" y1="214.4" x2="890.8" y2="214.4" class="stair-ink"/><line x1="906.2" y1="214.4" x2="961.2" y2="214.4" class="stair-ink"/>
+<line x1="834.7" y1="213.3" x2="961.2" y2="213.3" class="stair-ink"/>
+<text x="860" y="317.8" class="bay">Floor 02 above</text>
+<rect x="403.06" y="1093.96" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<rect x="673.66" y="1093.96" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<rect x="403.06" y="923.46" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<rect x="673.66" y="923.46" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<rect x="476.76" y="559.36" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<rect x="747.36" y="440.56" width="11.88" height="11.88" class="" fill="#536b72" rx="1"/>
+<line x1="509.1" y1="1131.8" x2="550.9" y2="1131.8" class="door-clear"/><line x1="509.1" y1="1131.8" x2="550.9" y2="1131.8" class="closed"/><text x="530" y="1143.8" class="bay">D01</text>
+<line x1="173.6" y1="705" x2="215.4" y2="705" class="door-clear"/><line x1="173.6" y1="705" x2="215.4" y2="705" class="door"/><text x="194.5" y="717" class="bay">D04</text>
+<line x1="475" y1="633.5" x2="475" y2="591.7" class="door-clear"/><line x1="475" y1="633.5" x2="475" y2="591.7" class="open"/><text x="493" y="616.6" class="bay">D05</text>
+<line x1="520.1" y1="353" x2="561.9" y2="353" class="door-clear"/><line x1="520.1" y1="353" x2="561.9" y2="353" class="door"/><text x="541" y="365" class="bay">D06</text>
+<line x1="745.6" y1="353" x2="787.4" y2="353" class="door-clear"/><line x1="745.6" y1="353" x2="787.4" y2="353" class="open"/><text x="766.5" y="365" class="bay">D07</text>
+<line x1="877.6" y1="353" x2="919.4" y2="353" class="door-clear"/><line x1="877.6" y1="353" x2="919.4" y2="353" class="door"/><text x="898.5" y="365" class="bay">D08</text>
+<line x1="212.1" y1="793" x2="253.9" y2="793" class="door-clear"/><line x1="212.1" y1="793" x2="253.9" y2="793" class="door"/><text x="233" y="805" class="bay">D11</text>
+<line x1="328.15" y1="353" x2="349.05" y2="353" class="door-clear"/><line x1="328.15" y1="353" x2="349.05" y2="353" class="door"/><text x="338.6" y="365" class="bay">D02</text>
+<line x1="376" y1="495.45" x2="376" y2="474.55" class="door-clear"/><line x1="376" y1="495.45" x2="376" y2="474.55" class="door"/><text x="394" y="489" class="bay">D03</text>
+<line x1="761" y1="539.45" x2="761" y2="518.55" class="door-clear"/><line x1="761" y1="539.45" x2="761" y2="518.55" class="door"/><text x="779" y="533" class="bay">D09</text>
+<line x1="761" y1="715.45" x2="761" y2="694.55" class="door-clear"/><line x1="761" y1="715.45" x2="761" y2="694.55" class="door"/><text x="779" y="709" class="bay">D10</text>
+<line x1="778.05" y1="881" x2="798.95" y2="881" class="door-clear"/><line x1="778.05" y1="881" x2="798.95" y2="881" class="door"/><text x="788.5" y="893" class="bay">D12</text>
+<line x1="910.05" y1="881" x2="930.95" y2="881" class="door-clear"/><line x1="910.05" y1="881" x2="930.95" y2="881" class="door"/><text x="920.5" y="893" class="bay">D13</text>
+<line x1="178" y1="146.2" x2="222" y2="146.2" class="window"/><text x="200" y="159.2" class="window-id">W01</text>
+<line x1="266" y1="146.2" x2="310" y2="146.2" class="window"/><text x="288" y="159.2" class="window-id">W02</text>
+<line x1="530" y1="146.2" x2="574" y2="146.2" class="window"/><text x="552" y="159.2" class="window-id">W03</text>
+<line x1="618" y1="146.2" x2="662" y2="146.2" class="window"/><text x="640" y="159.2" class="window-id">W04</text>
+<line x1="967.8" y1="551" x2="967.8" y2="507" class="window"/><text x="950.8" y="533" class="window-id">W05</text>
+<line x1="967.8" y1="727" x2="967.8" y2="683" class="window"/><text x="950.8" y="709" class="window-id">W06</text>
+<line x1="475" y1="699.5" x2="475" y2="655.5" class="window"/><text x="493" y="681.5" class="window-id">W07</text>
+<text x="231.9" y="177" class="label">Patient Room 1</text>
+<text x="231.9" y="444.96" class="label">Patient Room 2</text>
+<text x="234.1" y="573.88" class="label">Patient lounge</text>
+<text x="376.88" y="581.8" class="label">Nurse station</text>
+<text x="542.1" y="179.2" class="label">Treatment</text>
+<text x="766.94" y="293.16" class="label">Elevator lobby</text>
+<text x="766.5" y="184.7" class="label">Cabin</text>
+<text x="898.5" y="174.8" class="label">Stairwell</text>
+<text x="862.2" y="565.3" class="label">Consultation</text>
+<text x="860" y="703.9" class="label">Examination</text>
+<text x="232.56" y="864.5" class="label">Emergency</text>
+<text x="789.6" y="955.36" class="label">Staff</text>
+<text x="921.16" y="954.7" class="label">Storage</text>
+<text x="578.4" y="1041.6" class="label">Main lobby</text>
+<text x="459.6" y="921.7" class="label">Reception</text>
+<text x="645" y="914" class="label">Waiting</text>
+<text x="241.8" y="1050.84" class="label">Lobby overflow</text>
+<text x="549.8" y="660.34" class="label">Main spine</text>
+<text x="552" y="490.5" class="label">Central junction</text>
+<text x="620.2" y="406.9" class="label">North gallery</text>
+<text x="422.86" y="470" class="label">Patient approach</text>
+<text x="337.94" y="409.76" class="label">PR1 spur</text>
+<text x="207.7" y="744.16" class="label">West cross-corridor</text>
+<text x="694.12" y="578.72" class="label">Clinical concourse</text>
+<text x="846.8" y="833.48" class="label">South clinical cross-corridor</text>
+<text x="530" y="1193.4" class="label">Apron · D01 remains closed</text>
+<g class="cov-E"><title>R1 Two-station reception counter. (-3.65, -15.5) m. Envelope 0.9 × 3.2 m. east. · Custom construction route</title><rect x="439.8" y="944.8" width="19.8" height="70.4" class="proposed" rx="2"/><circle cx="457.6" cy="980" r="1.6" class="tick-purple"/><text x="449.7" y="983.5" class="prop-label">R1</text></g>
+<g class="cov-A"><title>R2 Staff chair A. (-4.8, -16.25) m. Envelope 0.54 × 0.55 m. east. · Approved prefab</title><rect x="418.46" y="990.45" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="428.34" cy="996.5" r="1.6" class="tick-blue"/><text x="424.4" y="1000" class="prop-label">R2</text></g>
+<g class="cov-A"><title>R3 Staff chair B. (-4.8, -14.75) m. Envelope 0.54 × 0.55 m. east. · Approved prefab</title><rect x="418.46" y="957.45" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="428.34" cy="963.5" r="1.6" class="tick-blue"/><text x="424.4" y="967" class="prop-label">R3</text></g>
+<g class="cov-E"><title>R4 Waste bin. (-4.88, -17.12) m. Envelope 0.34 × 0.34 m. staff side. · Custom construction route</title><rect x="418.9" y="1011.9" width="7.48" height="7.48" class="proposed" rx="2"/><text x="422.64" y="1019.14" class="prop-label">R4</text></g>
+<g class="cov-A"><title>W1 Bench A. (6.85, -17.65) m. Envelope 0.63 × 2.12 m. west. · Approved prefab</title><rect x="673.77" y="1003.98" width="13.86" height="46.64" class="existing" rx="2"/><circle cx="675.77" cy="1027.3" r="1.6" class="tick-blue"/><text x="680.7" y="1030.8" class="prop-label">W1</text></g>
+<g class="cov-A"><title>W2 Bench B. (6.85, -15.1) m. Envelope 0.63 × 2.12 m. west. · Approved prefab</title><rect x="673.77" y="947.88" width="13.86" height="46.64" class="existing" rx="2"/><circle cx="675.77" cy="971.2" r="1.6" class="tick-blue"/><text x="680.7" y="974.7" class="prop-label">W2</text></g>
+<g class="cov-G"><title>W3 Wheelchair companion bay. (6.92, -19.55) m. Envelope 1 × 1.35 m. west. · Clear reserve</title><rect x="671.24" y="1054.25" width="22" height="29.7" class="reserve" rx="2"/><circle cx="673.24" cy="1069.1" r="1.6" class="tick-purple"/><text x="682.24" y="1072.6" class="prop-label">W3</text></g>
+<g class="cov-A"><title>O1 Bench A. (-16.35, -21.4) m. Envelope 2.12 × 0.63 m. north. · Approved prefab</title><rect x="146.98" y="1102.87" width="46.64" height="13.86" class="existing" rx="2"/><circle cx="170.3" cy="1104.87" r="1.6" class="tick-blue"/><text x="170.3" y="1113.3" class="prop-label">O1</text></g>
+<g class="cov-A"><title>O2 Bench B. (-12.55, -21.4) m. Envelope 2.12 × 0.63 m. north. · Approved prefab</title><rect x="230.58" y="1102.87" width="46.64" height="13.86" class="existing" rx="2"/><circle cx="253.9" cy="1104.87" r="1.6" class="tick-blue"/><text x="253.9" y="1113.3" class="prop-label">O2</text></g>
+<g class="cov-E"><title>O3 Potted plant. (-18.48, -21.4) m. Envelope 0.5 × 0.5 m. public corner. · Custom construction route</title><rect x="117.94" y="1104.3" width="11" height="11" class="proposed" rx="2"/><text x="123.44" y="1113.3" class="prop-label">O3</text></g>
+<g class="cov-A"><title>P1A Storage cabinet. (-11.9, 13.49) m. Envelope 1.8 × 0.6 m. north. · Approved prefab</title><rect x="248.4" y="335.62" width="39.6" height="13.2" class="existing" rx="2"/><circle cx="268.2" cy="337.62" r="1.6" class="tick-blue"/><text x="268.2" y="345.72" class="prop-label">P1A</text></g>
+<g class="cov-E"><title>P1B Washbasin. (-13.72, 13.37) m. Envelope 0.66 × 0.52 m. north. · Custom construction route</title><rect x="220.9" y="339.14" width="14.52" height="11.44" class="proposed" rx="2"/><circle cx="228.16" cy="341.14" r="1.6" class="tick-purple"/><text x="228.16" y="348.36" class="prop-label">P1B</text></g>
+<g class="cov-E"><title>P1C Waste bin. (-14.56, 13.55) m. Envelope 0.35 × 0.35 m. north. · Custom construction route</title><rect x="205.83" y="337.05" width="7.7" height="7.7" class="proposed" rx="2"/><circle cx="209.68" cy="339.05" r="1.6" class="tick-purple"/><text x="209.68" y="331" class="prop-label">P1C</text></g>
+<g class="cov-A"><title>P11 Bed A. (-18.35, 20.15) m. Envelope 2.3 × 1.02 m. head west. · Approved prefab</title><rect x="101" y="184.48" width="50.6" height="22.44" class="existing" rx="2"/><circle cx="103" cy="195.7" r="1.6" class="tick-blue"/><text x="126.3" y="199.2" class="prop-label">P11</text></g>
+<g class="cov-A"><title>P12 Bed B. (-18.35, 16.4) m. Envelope 2.3 × 1.02 m. head west. · Approved prefab</title><rect x="101" y="266.98" width="50.6" height="22.44" class="existing" rx="2"/><circle cx="103" cy="278.2" r="1.6" class="tick-blue"/><text x="126.3" y="281.7" class="prop-label">P12</text></g>
+<g class="cov-A"><title>P13 Bedside cabinet A. (-19.1, 21.3) m. Envelope 0.52 × 0.5 m. east. · Approved prefab</title><rect x="104.08" y="164.9" width="11.44" height="11" class="existing" rx="2"/><circle cx="113.52" cy="170.4" r="1.6" class="tick-blue"/><text x="109.8" y="173.9" class="prop-label">P13</text></g>
+<g class="cov-A"><title>P14 Bedside cabinet B. (-19.1, 17.56) m. Envelope 0.52 × 0.5 m. east. · Approved prefab</title><rect x="104.08" y="247.18" width="11.44" height="11" class="existing" rx="2"/><circle cx="113.52" cy="252.68" r="1.6" class="tick-blue"/><text x="109.8" y="256.18" class="prop-label">P14</text></g>
+<g class="cov-A"><title>P15 IV pole and bag A. (-17.15, 19.18) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="145.55" y="209.89" width="14.3" height="14.3" class="existing" rx="2"/><text x="152.7" y="220.54" class="prop-label">P15</text></g>
+<g class="cov-A"><title>P16 IV pole and bag B. (-17.15, 15.43) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="145.55" y="292.39" width="14.3" height="14.3" class="existing" rx="2"/><text x="152.7" y="303.04" class="prop-label">P16</text></g>
+<g class="cov-A"><title>P17 Visitor chair A. (-12.5, 19.7) m. Envelope 0.56 × 0.58 m. west. · Approved prefab</title><rect x="248.84" y="199.22" width="12.32" height="12.76" class="existing" rx="2"/><circle cx="250.84" cy="205.6" r="1.6" class="tick-blue"/><text x="255" y="209.1" class="prop-label">P17</text></g>
+<g class="cov-A"><title>P19 Visitor chair B. (-12.5, 16.25) m. Envelope 0.56 × 0.58 m. west. · Approved prefab</title><rect x="248.84" y="275.12" width="12.32" height="12.76" class="existing" rx="2"/><circle cx="250.84" cy="281.5" r="1.6" class="tick-blue"/><text x="255" y="285" class="prop-label">P19</text></g>
+<g class="cov-A"><title>P21 Bed. (-18.35, 7.55) m. Envelope 2.3 × 1.02 m. head west. · Approved prefab</title><rect x="101" y="461.68" width="50.6" height="22.44" class="existing" rx="2"/><circle cx="103" cy="472.9" r="1.6" class="tick-blue"/><text x="126.3" y="476.4" class="prop-label">P21</text></g>
+<g class="cov-A"><title>P22 Bedside cabinet. (-19.05, 8.68) m. Envelope 0.52 × 0.5 m. east. · Approved prefab</title><rect x="105.18" y="442.54" width="11.44" height="11" class="existing" rx="2"/><circle cx="114.62" cy="448.04" r="1.6" class="tick-blue"/><text x="110.9" y="451.54" class="prop-label">P22</text></g>
+<g class="cov-A"><title>P23 IV pole and bag. (-17.13, 6.62) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="145.99" y="486.21" width="14.3" height="14.3" class="existing" rx="2"/><text x="153.14" y="496.86" class="prop-label">P23</text></g>
+<g class="cov-A"><title>P24 Visitor chair. (-13.75, 10.85) m. Envelope 0.56 × 0.58 m. west. · Approved prefab</title><rect x="221.34" y="393.92" width="12.32" height="12.76" class="existing" rx="2"/><circle cx="223.34" cy="400.3" r="1.6" class="tick-blue"/><text x="227.5" y="403.8" class="prop-label">P24</text></g>
+<g class="cov-A"><title>P25 Low cabinet. (-16.6, 12.12) m. Envelope 1.8 × 0.62 m. south. · Approved prefab</title><rect x="145" y="365.54" width="39.6" height="13.64" class="existing" rx="2"/><circle cx="164.8" cy="377.18" r="1.6" class="tick-blue"/><text x="164.8" y="375.86" class="prop-label">P25</text></g>
+<g class="cov-A"><title>L1 Bench A. (-19.06, 0.2) m. Envelope 0.63 × 2.12 m. east. · Approved prefab</title><rect x="103.75" y="611.28" width="13.86" height="46.64" class="existing" rx="2"/><circle cx="115.61" cy="634.6" r="1.6" class="tick-blue"/><text x="110.68" y="638.1" class="prop-label">L1</text></g>
+<g class="cov-A"><title>L2 Bench B. (-19.06, 2.92) m. Envelope 0.63 × 2.12 m. east. · Approved prefab</title><rect x="103.75" y="551.44" width="13.86" height="46.64" class="existing" rx="2"/><circle cx="115.61" cy="574.76" r="1.6" class="tick-blue"/><text x="110.68" y="578.26" class="prop-label">L2</text></g>
+<g class="cov-E"><title>L3 Low table. (-16.42, 1.22) m. Envelope 0.76 × 1.45 m. long axis north–south. · Custom construction route</title><rect x="160.4" y="596.21" width="16.72" height="31.9" class="existing" rx="2"/><text x="168.76" y="615.66" class="prop-label">L3</text></g>
+<g class="cov-A"><title>L4 Chair. (-16.9, 3.68) m. Envelope 0.56 × 0.58 m. south. · Approved prefab</title><rect x="152.04" y="551.66" width="12.32" height="12.76" class="existing" rx="2"/><circle cx="158.2" cy="562.42" r="1.6" class="tick-blue"/><text x="158.2" y="561.54" class="prop-label">L4</text></g>
+<g class="cov-E"><title>L5 Potted plant. (-17.95, -2.12) m. Envelope 0.46 × 0.46 m. interior corner. · Custom construction route</title><rect x="130.04" y="680.58" width="10.12" height="10.12" class="proposed" rx="2"/><text x="135.1" y="689.14" class="prop-label">L5</text></g>
+<g class="cov-E"><title>N1 Two-position observation desk. (-3.47, -1.72) m. Envelope 0.72 × 1.9 m. faces east glazing. · Custom construction route</title><rect x="445.74" y="655.94" width="15.84" height="41.8" class="proposed" rx="2"/><circle cx="459.58" cy="676.84" r="1.6" class="tick-purple"/><text x="453.66" y="680.34" class="prop-label">N1</text></g>
+<g class="cov-A"><title>N2 Staff chair A. (-4.46, -2.17) m. Envelope 0.54 × 0.55 m. east. · Approved prefab</title><rect x="425.94" y="680.69" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="435.82" cy="686.74" r="1.6" class="tick-blue"/><text x="431.88" y="690.24" class="prop-label">N2</text></g>
+<g class="cov-A"><title>N3 Staff chair B. (-4.46, -1.27) m. Envelope 0.54 × 0.55 m. east. · Approved prefab</title><rect x="425.94" y="660.89" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="435.82" cy="666.94" r="1.6" class="tick-blue"/><text x="431.88" y="670.44" class="prop-label">N3</text></g>
+<g class="cov-A"><title>N4 Supply base cabinet. (-7.37, -2.45) m. Envelope 1.85 × 0.65 m. north. · Approved prefab</title><rect x="347.51" y="685.75" width="40.7" height="14.3" class="existing" rx="2"/><circle cx="367.86" cy="687.75" r="1.6" class="tick-blue"/><text x="367.86" y="696.4" class="prop-label">N4</text></g>
+<g class="cov-A"><title>T1 Bed A. (-3.85, 19.1) m. Envelope 1.02 × 2.3 m. head north. · Approved prefab</title><rect x="434.08" y="193.5" width="22.44" height="50.6" class="existing" rx="2"/><circle cx="445.3" cy="195.5" r="1.6" class="tick-blue"/><text x="445.3" y="222.3" class="prop-label">T1</text></g>
+<g class="cov-A"><title>T2 Bed B. (5.35, 19.1) m. Envelope 1.02 × 2.3 m. head north. · Approved prefab</title><rect x="636.48" y="193.5" width="22.44" height="50.6" class="existing" rx="2"/><circle cx="647.7" cy="195.5" r="1.6" class="tick-blue"/><text x="647.7" y="222.3" class="prop-label">T2</text></g>
+<g class="cov-D"><title>T3 Clinical cart A. (-2.72, 20.2) m. Envelope 0.68 × 0.55 m. south. · External acquisition route</title><rect x="462.68" y="188.55" width="14.96" height="12.1" class="proposed" rx="2"/><circle cx="470.16" cy="198.65" r="1.6" class="tick-purple"/><text x="470.16" y="198.1" class="prop-label">T3</text></g>
+<g class="cov-D"><title>T4 Clinical cart B. (6.47, 20.2) m. Envelope 0.68 × 0.55 m. south. · External acquisition route</title><rect x="664.86" y="188.55" width="14.96" height="12.1" class="proposed" rx="2"/><circle cx="672.34" cy="198.65" r="1.6" class="tick-purple"/><text x="672.34" y="198.1" class="prop-label">T4</text></g>
+<g class="cov-A"><title>T5 Supply casework. (-5.63, 21.65) m. Envelope 1.85 × 0.65 m. south. · Approved prefab</title><rect x="385.79" y="155.55" width="40.7" height="14.3" class="existing" rx="2"/><circle cx="406.14" cy="167.85" r="1.6" class="tick-blue"/><text x="406.14" y="166.2" class="prop-label">T5</text></g>
+<g class="cov-A"><title>T6 IV pole and bag A. (-4.85, 18.36) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="416.15" y="227.93" width="14.3" height="14.3" class="existing" rx="2"/><text x="423.3" y="238.58" class="prop-label">T6</text></g>
+<g class="cov-A"><title>T7 IV pole and bag B. (4.29, 18.36) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="617.23" y="227.93" width="14.3" height="14.3" class="existing" rx="2"/><text x="624.38" y="238.58" class="prop-label">T7</text></g>
+<g class="cov-E"><title>C1 Consultation desk. (15.65, 7.1) m. Envelope 1.7 × 0.82 m. clinician on north. · Custom construction route</title><rect x="855.6" y="473.78" width="37.4" height="18.04" class="proposed" rx="2"/><text x="874.3" y="486.3" class="prop-label">C1</text></g>
+<g class="cov-A"><title>C2 Clinician chair. (15.65, 8.21) m. Envelope 0.55 × 0.55 m. south. · Approved prefab</title><rect x="868.25" y="452.33" width="12.1" height="12.1" class="existing" rx="2"/><circle cx="874.3" cy="462.43" r="1.6" class="tick-blue"/><text x="874.3" y="461.88" class="prop-label">C2</text></g>
+<g class="cov-A"><title>C3 Visitor chair A. (15.14, 5.99) m. Envelope 0.55 × 0.55 m. north. · Approved prefab</title><rect x="857.03" y="501.17" width="12.1" height="12.1" class="existing" rx="2"/><circle cx="863.08" cy="503.17" r="1.6" class="tick-blue"/><text x="863.08" y="510.72" class="prop-label">C3</text></g>
+<g class="cov-A"><title>C4 Visitor chair B. (16.14, 5.99) m. Envelope 0.55 × 0.55 m. north. · Approved prefab</title><rect x="879.03" y="501.17" width="12.1" height="12.1" class="existing" rx="2"/><circle cx="885.08" cy="503.17" r="1.6" class="tick-blue"/><text x="885.08" y="510.72" class="prop-label">C4</text></g>
+<g class="cov-A"><title>C5 Low storage cabinet. (18.55, 1.98) m. Envelope 1.75 × 0.64 m. north. · Approved prefab</title><rect x="918.85" y="588.4" width="38.5" height="14.08" class="existing" rx="2"/><circle cx="938.1" cy="590.4" r="1.6" class="tick-blue"/><text x="938.1" y="598.94" class="prop-label">C5</text></g>
+<g class="cov-D"><title>X1 Exam couch. (16.65, -0.86) m. Envelope 2.05 × 0.78 m. head east. · External acquisition route</title><rect x="873.75" y="649.34" width="45.1" height="17.16" class="proposed" rx="2"/><text x="896.3" y="661.42" class="prop-label">X1</text></g>
+<g class="cov-E"><title>X2 Clinical desk. (15.7, -5.86) m. Envelope 1.5 × 0.7 m. staff side north. · Custom construction route</title><rect x="858.9" y="760.22" width="33" height="15.4" class="proposed" rx="2"/><text x="875.4" y="771.42" class="prop-label">X2</text></g>
+<g class="cov-A"><title>X3 Chair or clinician stool. (15.7, -4.72) m. Envelope 0.54 × 0.55 m. south. · Approved prefab</title><rect x="869.46" y="736.79" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="875.4" cy="746.89" r="1.6" class="tick-blue"/><text x="875.4" y="746.34" class="prop-label">X3</text></g>
+<g class="cov-A"><title>X4 Low casework. (18.56, -6.2) m. Envelope 1.75 × 0.64 m. north. · Approved prefab</title><rect x="919.07" y="768.36" width="38.5" height="14.08" class="existing" rx="2"/><circle cx="938.32" cy="770.36" r="1.6" class="tick-blue"/><text x="938.32" y="778.9" class="prop-label">X4</text></g>
+<g class="cov-D"><title>X5 Instrument trolley. (18.86, -1.66) m. Envelope 0.63 × 0.55 m. west. · External acquisition route</title><rect x="937.99" y="669.47" width="13.86" height="12.1" class="proposed" rx="2"/><circle cx="939.99" cy="675.52" r="1.6" class="tick-purple"/><text x="944.92" y="679.02" class="prop-label">X5</text></g>
+<g class="cov-D"><title>E1 Stretcher A. (-17.24, -12.73) m. Envelope 0.9 × 2.2 m. head south. · External acquisition route</title><rect x="140.82" y="894.86" width="19.8" height="48.4" class="proposed" rx="2"/><circle cx="150.72" cy="941.26" r="1.6" class="tick-purple"/><text x="150.72" y="922.56" class="prop-label">E1</text></g>
+<g class="cov-D"><title>E2 Stretcher B. (-10.12, -12.73) m. Envelope 0.9 × 2.2 m. head south. · External acquisition route</title><rect x="297.46" y="894.86" width="19.8" height="48.4" class="proposed" rx="2"/><circle cx="307.36" cy="941.26" r="1.6" class="tick-purple"/><text x="307.36" y="922.56" class="prop-label">E2</text></g>
+<g class="cov-D"><title>E3 Crash cart and defibrillator. (-16.4, -15.1) m. Envelope 0.9 × 0.57 m. north. · External acquisition route</title><rect x="159.3" y="964.93" width="19.8" height="12.54" class="proposed" rx="2"/><circle cx="169.2" cy="966.93" r="1.6" class="tick-purple"/><text x="169.2" y="974.7" class="prop-label">E3</text></g>
+<g class="cov-D"><title>E4 Medical trolley A. (-11.05, -14.73) m. Envelope 0.72 × 0.57 m. north. · External acquisition route</title><rect x="278.98" y="956.79" width="15.84" height="12.54" class="proposed" rx="2"/><circle cx="286.9" cy="958.79" r="1.6" class="tick-purple"/><text x="286.9" y="966.56" class="prop-label">E4</text></g>
+<g class="cov-A"><title>E5 Cabinet A. (-17.24, -16.35) m. Envelope 1.85 × 0.65 m. north. · Approved prefab</title><rect x="130.37" y="991.55" width="40.7" height="14.3" class="existing" rx="2"/><circle cx="150.72" cy="993.55" r="1.6" class="tick-blue"/><text x="150.72" y="1002.2" class="prop-label">E5</text></g>
+<g class="cov-A"><title>E6 Cabinet B. (-10.12, -16.35) m. Envelope 1.85 × 0.65 m. north. · Approved prefab</title><rect x="287.01" y="991.55" width="40.7" height="14.3" class="existing" rx="2"/><circle cx="307.36" cy="993.55" r="1.6" class="tick-blue"/><text x="307.36" y="1002.2" class="prop-label">E6</text></g>
+<g class="cov-A"><title>E7 Parked wheelchair. (-18.78, -8.91) m. Envelope 0.73 × 1.08 m. south. · Approved prefab</title><rect x="108.81" y="823.14" width="16.06" height="23.76" class="existing" rx="2"/><circle cx="116.84" cy="844.9" r="1.6" class="tick-blue"/><text x="116.84" y="838.52" class="prop-label">E7</text></g>
+<g class="cov-D"><title>E9 Medical trolley B. (-17.42, -14.6) m. Envelope 0.72 × 0.57 m. north. · External acquisition route</title><rect x="138.84" y="953.93" width="15.84" height="12.54" class="proposed" rx="2"/><circle cx="146.76" cy="955.93" r="1.6" class="tick-purple"/><text x="146.76" y="963.7" class="prop-label">E9</text></g>
+<g class="cov-A"><title>E10 IV stand A. (-18.07, -12.68) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="125.31" y="910.81" width="14.3" height="14.3" class="existing" rx="2"/><text x="132.46" y="906" class="prop-label">E10</text></g>
+<g class="cov-A"><title>E11 IV stand B. (-9.22, -12.68) m. Envelope 0.65 × 0.65 m. hook over bay. · Approved prefab</title><rect x="320.01" y="910.81" width="14.3" height="14.3" class="existing" rx="2"/><text x="327.16" y="921.46" class="prop-label">E11</text></g>
+<g class="cov-D"><title>E12 Secured oxygen cylinder A. (-18.55, -14.35) m. Envelope 0.45 × 0.45 m. upright, south bay. · External acquisition route</title><rect x="116.95" y="949.75" width="9.9" height="9.9" class="proposed" rx="2"/><text x="121.9" y="958.2" class="prop-label">E12</text></g>
+<g class="cov-D"><title>E13 Secured oxygen cylinder B. (-8.39, -14.35) m. Envelope 0.45 × 0.45 m. upright, south bay. · External acquisition route</title><rect x="340.47" y="949.75" width="9.9" height="9.9" class="proposed" rx="2"/><text x="345.42" y="958.2" class="prop-label">E13</text></g>
+<g class="cov-E"><title>E14 Waste bin A. (-19.3, -15.45) m. Envelope 0.38 × 0.38 m. north. · Custom construction route</title><rect x="101.22" y="974.72" width="8.36" height="8.36" class="proposed" rx="2"/><circle cx="105.4" cy="976.72" r="1.6" class="tick-purple"/><text x="105.4" y="982.4" class="prop-label">E14</text></g>
+<g class="cov-E"><title>E15 Waste bin B. (-7.61, -15.45) m. Envelope 0.38 × 0.38 m. north. · Custom construction route</title><rect x="358.4" y="974.72" width="8.36" height="8.36" class="proposed" rx="2"/><circle cx="362.58" cy="976.72" r="1.6" class="tick-purple"/><text x="362.58" y="982.4" class="prop-label">E15</text></g>
+<g class="cov-A"><title>S1 Break table. (11.77, -18.7) m. Envelope 1.57 × 0.84 m. long axis east–west. · Approved prefab</title><rect x="771.67" y="1041.16" width="34.54" height="18.48" class="existing" rx="2"/><text x="788.94" y="1053.9" class="prop-label">S1</text></g>
+<g class="cov-A"><title>S2 Chair A. (11.2, -17.91) m. Envelope 0.54 × 0.55 m. south. · Approved prefab</title><rect x="770.46" y="1026.97" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="776.4" cy="1037.07" r="1.6" class="tick-blue"/><text x="776.4" y="1036.52" class="prop-label">S2</text></g>
+<g class="cov-A"><title>S3 Chair B. (12.34, -17.91) m. Envelope 0.54 × 0.55 m. south. · Approved prefab</title><rect x="795.54" y="1026.97" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="801.48" cy="1037.07" r="1.6" class="tick-blue"/><text x="801.48" y="1036.52" class="prop-label">S3</text></g>
+<g class="cov-A"><title>S4 Chair C. (11.2, -19.49) m. Envelope 0.54 × 0.55 m. north. · Approved prefab</title><rect x="770.46" y="1061.73" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="776.4" cy="1063.73" r="1.6" class="tick-blue"/><text x="776.4" y="1071.28" class="prop-label">S4</text></g>
+<g class="cov-A"><title>S5 Chair D. (12.34, -19.49) m. Envelope 0.54 × 0.55 m. north. · Approved prefab</title><rect x="795.54" y="1061.73" width="11.88" height="12.1" class="existing" rx="2"/><circle cx="801.48" cy="1063.73" r="1.6" class="tick-blue"/><text x="801.48" y="1071.28" class="prop-label">S5</text></g>
+<g class="cov-E"><title>S6 Locker bank. (15, -18.87) m. Envelope 0.56 × 2.42 m. west. · Custom construction route</title><rect x="853.84" y="1027.52" width="12.32" height="53.24" class="proposed" rx="2"/><circle cx="855.84" cy="1054.14" r="1.6" class="tick-purple"/><text x="860" y="1057.64" class="prop-label">S6</text></g>
+<g class="cov-A"><title>S7 Break cabinet. (11.77, -21.54) m. Envelope 1.85 × 0.65 m. north. · Approved prefab</title><rect x="768.59" y="1105.73" width="40.7" height="14.3" class="existing" rx="2"/><circle cx="788.94" cy="1107.73" r="1.6" class="tick-blue"/><text x="788.94" y="1116.38" class="prop-label">S7</text></g>
+<g class="cov-E"><title>S8 Water dispenser. (14.6, -21.51) m. Envelope 0.42 × 0.45 m. north. · Custom construction route</title><rect x="846.58" y="1107.27" width="9.24" height="9.9" class="proposed" rx="2"/><circle cx="851.2" cy="1109.27" r="1.6" class="tick-purple"/><text x="851.2" y="1115.72" class="prop-label">S8</text></g>
+<g class="cov-E"><title>K1 West shelving A. (16.02, -16.09) m. Envelope 0.45 × 2.3 m. east. · Custom construction route</title><rect x="877.49" y="967.68" width="9.9" height="50.6" class="proposed" rx="2"/><circle cx="885.39" cy="992.98" r="1.6" class="tick-purple"/><text x="882.44" y="996.48" class="prop-label">K1</text></g>
+<g class="cov-E"><title>K2 West shelving B. (16.02, -19.48) m. Envelope 0.45 × 2.3 m. east. · Custom construction route</title><rect x="877.49" y="1042.26" width="9.9" height="50.6" class="proposed" rx="2"/><circle cx="885.39" cy="1067.56" r="1.6" class="tick-purple"/><text x="882.44" y="1071.06" class="prop-label">K2</text></g>
+<g class="cov-E"><title>K3 East shelving A. (19.47, -16.09) m. Envelope 0.45 × 2.3 m. west. · Custom construction route</title><rect x="953.39" y="967.68" width="9.9" height="50.6" class="proposed" rx="2"/><circle cx="955.39" cy="992.98" r="1.6" class="tick-purple"/><text x="958.34" y="996.48" class="prop-label">K3</text></g>
+<g class="cov-E"><title>K4 East shelving B. (19.47, -19.48) m. Envelope 0.45 × 2.3 m. west. · Custom construction route</title><rect x="953.39" y="1042.26" width="9.9" height="50.6" class="proposed" rx="2"/><circle cx="955.39" cy="1067.56" r="1.6" class="tick-purple"/><text x="958.34" y="1071.06" class="prop-label">K4</text></g>
+<g class="cov-A"><title>K5 Low staging cabinet. (17.75, -21.85) m. Envelope 1 × 0.49 m. north. · Approved prefab</title><rect x="909.5" y="1114.31" width="22" height="10.78" class="existing" rx="2"/><circle cx="920.5" cy="1116.31" r="1.6" class="tick-blue"/><text x="920.5" y="1123.2" class="prop-label">K5</text></g>
+<g class="cov-D"><title>P18 Privacy curtain. Deployed 4.15 × 0.12 m. Gathered to the west. · External acquisition route</title><rect x="97.7" y="231.78" width="91.3" height="2.64" class="curtain"/><rect x="98.25" y="230.35" width="8.14" height="5.5" class="cloth" rx="2"/><text x="143.35" y="246" class="prop-label">P18</text></g>
+<g class="cov-D"><title>E8 Privacy curtain A. Deployed 0.12 × 3.04 m. Gathered to the south. · External acquisition route</title><rect x="175.36" y="879.02" width="2.64" height="66.88" class="curtain"/><rect x="173.93" y="938.42" width="5.5" height="7.92" class="cloth" rx="2"/><text x="176.68" y="873" class="prop-label">E8</text></g>
+<g class="cov-D"><title>E16 Privacy curtain B. Deployed 0.12 × 3.04 m. Gathered to the south. · External acquisition route</title><rect x="278.98" y="879.02" width="2.64" height="66.88" class="curtain"/><rect x="277.55" y="938.42" width="5.5" height="7.92" class="cloth" rx="2"/><text x="280.3" y="873" class="prop-label">E16</text></g>
+<g class="cov-D"><title>T8 Privacy curtain. Deployed 0.12 × 3.25 m. Gathered to the north. · External acquisition route</title><rect x="605.24" y="183.27" width="2.64" height="71.5" class="curtain"/><rect x="603.81" y="183.16" width="5.5" height="7.92" class="cloth" rx="2"/><text x="615.56" y="223.02" class="prop-label near">T8</text></g>
+<g class="cov-E"><title>G1 Lobby directory (7.86, -14.1) m, Y 2.2, facing west · Custom construction route</title><circle cx="702.92" cy="949.2" r="5" class="wayfinding"/><text x="713.92" y="943.2" class="sign-label">G1</text></g>
+<g class="cov-E"><title>G2 Reception fascia (-3.15, -15.5) m, Y 0.92, facing east · Custom construction route</title><circle cx="460.7" cy="980" r="5" class="wayfinding"/><text x="471.7" y="974" class="sign-label">G2</text></g>
+<g class="cov-E"><title>G3 Waiting marker (7.86, -16.72) m, Y 2.2, facing west · Custom construction route</title><circle cx="702.92" cy="1006.84" r="5" class="wayfinding"/><text x="713.92" y="1000.84" class="sign-label">G3</text></g>
+<g class="cov-E"><title>G4 Central junction map (-4.2, 3.13) m, Y 2.25, facing north · Custom construction route</title><circle cx="437.6" cy="570.14" r="5" class="wayfinding"/><text x="448.6" y="564.14" class="sign-label">G4</text></g>
+<g class="cov-E"><title>G5 North gallery directions (4.65, 12.87) m, Y 2.3, facing south · Custom construction route</title><circle cx="632.3" cy="355.86" r="5" class="wayfinding"/><text x="643.3" y="349.86" class="sign-label">G5</text></g>
+<g class="cov-E"><title>G6 Patient wing marker (-10.05, 12.87) m, Y 2.3, facing south · Custom construction route</title><circle cx="308.9" cy="355.86" r="5" class="wayfinding"/><text x="319.9" y="349.86" class="sign-label">G6</text></g>
+<g class="cov-E"><title>G7 Emergency direction (-9.65, -6.87) m, Y 2.3, facing north · Custom construction route</title><circle cx="317.7" cy="790.14" r="5" class="wayfinding"/><text x="328.7" y="784.14" class="sign-label">G7</text></g>
+<g class="cov-E"><title>G8 Clinical direction (10.37, 1.72) m, Y 2.3, facing west · Custom construction route</title><circle cx="758.14" cy="601.16" r="5" class="wayfinding"/><text x="769.14" y="595.16" class="sign-label">G8</text></g>
+<g class="cov-E"><title>G9 Staff / Storage direction (14.56, -10.87) m, Y 2.3, facing north · Custom construction route</title><circle cx="850.32" cy="878.14" r="5" class="wayfinding"/><text x="861.32" y="872.14" class="sign-label">G9</text></g>
+<g class="cov-E"><title>G10 Overflow noticeboard. (-14.4, -22.26) m, 1.90 m. · Custom construction route</title><circle cx="213.2" cy="1128.72" r="4" class="wayfinding"/><text x="221.2" y="1120.72" class="sign-label wayfinding-label">G10</text></g>
+<g class="cov-D"><title>A1 Patient Room 1 headwall monitor. (-19.76, 20.15) m, 1.55 m. · External acquisition route</title><path d="M 95.28 192.2 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="103.28" y="213.7" class="sign-label detail-label">A1</text></g>
+<g class="cov-E"><title>A2 Patient file on P13. (-18.93, 21.49) m, on cabinet. · Custom construction route</title><path d="M 113.54 162.72 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="124.54" y="163.4" class="sign-label detail-label">A2</text></g>
+<g class="cov-E"><title>A3 Patient Room 1 wall clock. (-16.6, 13.18) m, 2.32 m. · Custom construction route</title><path d="M 164.8 345.54 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="155.8" y="340.04" class="sign-label detail-label">A3</text></g>
+<g class="cov-E"><title>A4 Patient Room 1 dispenser. (-15.15, 13.18) m, 1.36 m. · Custom construction route</title><path d="M 196.7 345.54 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="182.7" y="339" class="sign-label detail-label">A4</text></g>
+<g class="cov-E"><title>A5 Patient Room 2 room notice. (-19.76, 9.7) m, 1.95 m. · Custom construction route</title><path d="M 95.28 422.1 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="103.28" y="418.6" class="sign-label detail-label">A5</text></g>
+<g class="cov-D"><title>A6 Emergency monitor on E9. (-17.42, -14.6) m, on trolley. · External acquisition route</title><path d="M 146.76 956.7 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="134.8" y="950.5" class="sign-label detail-label">A6</text></g>
+<g class="cov-D"><title>A7 Emergency monitor on E4. (-11.05, -14.73) m, on trolley. · External acquisition route</title><path d="M 286.9 959.56 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="296.9" y="954.06" class="sign-label detail-label">A7</text></g>
+<g class="cov-E"><title>A8 Staff noticeboard. (13.18, -22.26) m, 1.82 m. · Custom construction route</title><path d="M 819.96 1125.22 l3.5 3.5 -3.5 3.5 -3.5 -3.5 Z" class="detail"/><text x="827.96" y="1121.72" class="sign-label detail-label">A8</text></g>
+<g class="cov-D"><title>F1 Lobby extinguisher. (-3.7, -22.22) m, 1.15 m. · External acquisition route</title><rect x="445.1" y="1124.34" width="7" height="7" class="safety" rx="1"/><text x="456.6" y="1121.84" class="sign-label safety-label">F1</text></g>
+<g class="cov-D"><title>F2 Emergency extinguisher. (-9.65, -7.16) m, 1.15 m. · External acquisition route</title><rect x="314.2" y="793.02" width="7" height="7" class="safety" rx="1"/><text x="326.7" y="813.52" class="sign-label safety-label">F2</text></g>
+<g class="cov-D"><title>F3 Treatment extinguisher. (-5.95, 13.16) m, 1.15 m. · External acquisition route</title><rect x="395.6" y="345.98" width="7" height="7" class="safety" rx="1"/><text x="408.1" y="339.48" class="sign-label safety-label">F3</text></g>
+<text x="649.35" y="1047.1" class="clear-label">1.85 m clear</text>
+<text x="541.55" y="280.4" class="clear-label">3.25 m clear</text>
+<text x="233" y="912.9" class="clear-label">3.30 m clear</text>
+<text x="920.5" y="1035" class="clear-label">2.80 m clear</text>
+<circle cx="530" cy="727" r="5" fill="#2e6678"/><title>Player spawn at (0, 1.1, −4)</title>
+<text x="549.8" y="739.1" class="bay">Spawn</text>
+<path d="M 90 136 V 141" class="tick"/><text x="90" y="131" class="dim">-20</text><path d="M 310 136 V 141" class="tick"/><text x="310" y="131" class="dim">-10</text><path d="M 530 136 V 141" class="tick"/><text x="530" y="131" class="dim">0</text><path d="M 750 136 V 141" class="tick"/><text x="750" y="131" class="dim">10</text><path d="M 970 136 V 141" class="tick"/><text x="970" y="131" class="dim">20</text>
+<path d="M 81 1079 H 86" class="tick"/><text x="64" y="1083" class="dim">-20</text><path d="M 81 859 H 86" class="tick"/><text x="64" y="863" class="dim">-10</text><path d="M 81 639 H 86" class="tick"/><text x="64" y="643" class="dim">0</text><path d="M 81 419 H 86" class="tick"/><text x="64" y="423" class="dim">10</text><path d="M 81 199 H 86" class="tick"/><text x="64" y="203" class="dim">20</text>
+<rect x="1011" y="141" width="466" height="1071" rx="12" fill="#f5f8f7" stroke="#d9e3e1"/>
+<path d="M1041 202V162L1034 175M1041 162L1048 175" fill="none" stroke="#294750" stroke-width="2"/>
+<text x="1067" y="177" class="key-title">North (+Z)</text><text x="1067" y="198" class="key-copy">East is +X</text>
+<text x="1035" y="239" class="section">Plan key</text>
+<rect x="1036" y="253" width="22" height="13" rx="2" fill="#a8d4aa" stroke="#406d46"/><text x="1069" y="265" class="key-copy">Approved prefab available</text>
+<rect x="1036" y="277" width="22" height="13" rx="2" fill="#a7cdea" stroke="#385d81"/><text x="1069" y="289" class="key-copy">Existing or recoverable, needs preparation</text>
+<rect x="1036" y="301" width="22" height="13" rx="2" fill="#f2bf87" stroke="#93561e"/><text x="1069" y="313" class="key-copy">External acquisition recommended</text>
+<rect x="1036" y="325" width="22" height="13" rx="2" fill="#d8beed" stroke="#745492"/><text x="1069" y="337" class="key-copy">Custom construction recommended</text>
+<rect x="1036" y="349" width="22" height="13" rx="2" fill="#d8dbdb" stroke="#636e70"/><text x="1069" y="361" class="key-copy">Optional, unresolved or clear reserve</text>
+<text x="1035" y="392" class="key-copy">29 missing families · 10 external · 19 custom</text>
+<text x="1035" y="414" class="key-copy">See the register for mounted and tabletop dependencies.</text>
+<g transform="translate(1035 459)"><text x="0" y="0" class="key-title">Reception and waiting · D5</text><text x="0" y="22" class="key-copy">Two staffed computer stations at one counter</text><text x="0" y="42" class="key-copy">Four benches across waiting and overflow</text></g>
+<g transform="translate(1035 534)"><text x="0" y="0" class="key-title">Main lobby and overflow</text><text x="0" y="22" class="key-copy">Open lobby through lane and wheelchair companion bay</text><text x="0" y="42" class="key-copy">Directory, noticeboard and plant</text></g>
+<g transform="translate(1035 609)"><text x="0" y="0" class="key-title">Patient rooms and lounge</text><text x="0" y="22" class="key-copy">PR1 · D5 twin beds, curtain, monitor and washbasin</text><text x="0" y="42" class="key-copy">PR2 · single bed and different arrangement</text></g>
+<g transform="translate(1035 684)"><text x="0" y="0" class="key-title">Nurse station</text><text x="0" y="22" class="key-copy">Observation desk and two work positions</text><text x="0" y="42" class="key-copy">Keep W07 glazing and D05 clear</text></g>
+<g transform="translate(1035 759)"><text x="0" y="0" class="key-title">Treatment and clinical rooms</text><text x="0" y="22" class="key-copy">Exam couch, workstations and clinical carts</text><text x="0" y="42" class="key-copy" style="fill:#93561e">D10 diagnostic set (formerly G01): X5 preferred, X4 fallback</text></g>
+<g transform="translate(1035 834)"><text x="0" y="0" class="key-title">Emergency · D5</text><text x="0" y="22" class="key-copy">Two stretcher bays with IV, oxygen, monitors and curtains</text><text x="0" y="42" class="key-copy">One crash cart, two trolleys and a parked wheelchair</text></g>
+<g transform="translate(1035 909)"><text x="0" y="0" class="key-title">Staff and storage</text><text x="0" y="22" class="key-copy">Break table, chairs, lockers and water dispenser</text><text x="0" y="42" class="key-copy">Four shelf envelopes with a 2.80 m aisle</text></g>
+<g transform="translate(1035 984)"><text x="0" y="0" class="key-title">Elevator, stair and corridors</text><text x="0" y="22" class="key-copy">Keep current floor footprints clear</text><text x="0" y="42" class="key-copy">Wayfinding and safety fixtures outside travel routes</text></g>
+<path d="M1037 1072h110 M1037 1066v12 M1147 1066v12" stroke="#294750" stroke-width="1.7"/>
+<text x="1037" y="1097" class="key-copy">5 m</text>
+<text x="1037" y="1131" class="key-copy">Floor Y = 0 · Standard ceiling underside Y = 3.2 m</text>
+<text x="1037" y="1154" class="key-copy">Door and floor geometry follow the Phase 6 checkpoint.</text>
+<text x="1037" y="1177" class="key-copy">E16 full route retained · support and fixture clearance pending.</text>
+<text x="90" y="1232" class="footer">Coverage overlay · Approved positions and boundaries retained · W3 is a clear companion bay</text>
+</svg>
