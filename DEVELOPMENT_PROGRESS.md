@@ -51,7 +51,7 @@ Phase 6.12 corrected the reviewed design deviations. The hospital now has six li
 
 Phase 6.13 is implemented, verified, and saved. It unified freestanding pier finishes, corrected straight wall joints, fitted double-door seals, tuned existing lighting, cleared the elevator panel from its handrail, and improved close-camera framing. All three controller regressions and 24 final camera probes passed. The final Console check was clear. See the [Phase 6.13 report and captures](HOSPITAL_V2_LAYOUT.md#phase-613-final-architectural-polish) for the before-and-after Editor measurements and manual checklist.
 
-Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is approved at `7b93398`. Phase 7.2.4B research, Phase 7.2.4C selection and Phase 7.2.4D.1 Batch 1 technical review are complete and approved. Phase 7.2.4D.2 awaits separate authorization.
+Phase 6.18 gameplay has manual approval. Checkpoint `483abbf` contains the Hospital V2 architecture through Phase 6.18 and the approved gameplay corrections. Standalone target-hardware profiling remains open. Phase 7.2.3 is approved and published at `7fab98c`. Phase 7.2.4A is approved at `7b93398`. Phase 7.2.4B research, Phase 7.2.4C selection and both Phase 7.2.4D acquisition reviews are complete and approved. Phase 7.2.4D.3 External Asset Preparation awaits separate authorization.
 
 | Step | Planned work |
 |---|---|
@@ -124,7 +124,7 @@ Future visual refinement should prioritize realistic quality for the intended de
 | 7.2.4B External asset sourcing | Complete and officially approved. Ten approved first-evaluation families and 24 research records. |
 | 7.2.4C Candidate selection | Complete and officially approved. 24 records, ten families and 30 placements. |
 | 7.2.4D.1 Limited acquisition and technical trials | Completed and approved by project lead. Seven GLBs verified and backed up. Batch 2 awaits independent authorization. |
-| 7.2.4D.2 Remaining acquisition | Five models after Batch 1 review and separate authorization. |
+| 7.2.4D.2 Batch 2 technical trials | Completed and approved. Four assets approved with refinements. Approved custom D01 transfers to Phase 7.2.5. |
 | 7.2.4D.3 External asset preparation | Pending separate authorization and review. |
 | 7.2.4D.4 Final external library review | Pending separate authorization and final library approval. |
 | 7.2.5 Custom furniture and accessories | Pending. |
@@ -150,6 +150,8 @@ Future visual refinement should prioritize realistic quality for the intended de
 - Phase 7.2.4D.1 verified all seven GLBs for USD 0 after the manual kernelCAD handoff and confirmed permanent SHA-256 backups. The [acquisition register](HOSPITAL_V2_PHASE_7_2_4D1_ACQUISITION_REGISTER.md), [technical measurements](HOSPITAL_V2_PHASE_7_2_4D1_TECHNICAL_TRIALS.md), [fit review](HOSPITAL_V2_PHASE_7_2_4D1_COMPATIBILITY_REVIEW.md) and [visual evidence](HOSPITAL_V2_PHASE_7_2_4D1_VISUAL_REVIEW.html) record the conditional C02 trolley and monitor, recommended X4 diagnostic host, and fitted custom couch recommendation. Batch 2 remains gated. E16, S1, D08 custom curtains, the 4K atlas hold, source-material fidelity and runtime performance carry forward.
 
 - Phase 7.2.4D.1 [approval](HOSPITAL_V2_PHASE_7_2_4D1_COMPATIBILITY_REVIEW.md#project-lead-approval) rejects C01, conditionally approves C02 adaptation and D06 reuse, prefers a custom X1 couch, and approves X4 for the three independently reusable D10 instruments. Preserve X5 for the trolley. E16 mounting, S1 chair clearance, D08 static states, the 4K atlas hold, texture fidelity, monitor retention, diagnostic contact, couch access and step use, door sweeps, player and camera clearances, collisions and runtime profiling remain open. No production preparation or placement is authorized by this checkpoint.
+
+- Phase 7.2.4D.2 [approval](HOSPITAL_V2_PHASE_7_2_4D2_COMPATIBILITY_REVIEW.md#project-lead-approval) covers the four acquired assets and the custom D01 fallback. The [acquisition register](HOSPITAL_V2_PHASE_7_2_4D2_ACQUISITION_REGISTER.md), [measurements](HOSPITAL_V2_PHASE_7_2_4D2_TECHNICAL_TRIALS.md) and [visual evidence](HOSPITAL_V2_PHASE_7_2_4D2_VISUAL_REVIEW.html) preserve hashes, licenses and trial history. Workstation host fit, production preparation and placement verification remain pending. Batch 1 decisions and unresolved requirements carry forward.
 
 ## Remaining game development
 

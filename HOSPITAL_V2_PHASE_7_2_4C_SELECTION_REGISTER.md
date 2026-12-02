@@ -1,5 +1,7 @@
 # Hospital V2 — Phase 7.2.4C proposed selection register
 
+**Later D01 decision.** Phase 7.2.4D.2 approved a custom modular workstation in Phase 7.2.5 after D01-C02 acquisition proved unavailable through Sketchfab’s account workflow. D01-C01 remains a documented reserve. The [Batch 2 approval record](HOSPITAL_V2_PHASE_7_2_4D2_COMPATIBILITY_REVIEW.md#d01-custom-workstation-requirements) contains the design requirements. The original selection evidence below is preserved.
+
 2 December 2026 · Officially approved by the project lead. Phase 7.2.4D.1 awaits a separate implementation prompt.
 
 ## Project lead approval

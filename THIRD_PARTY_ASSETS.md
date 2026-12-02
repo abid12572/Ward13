@@ -19,6 +19,8 @@ This record tracks third-party source rights and attribution for Hospital V2. St
 
 ## Future acquisition entries
 
+Phase 7.2.4D.2 is complete and approved. Four GLBs acquired for USD 0 are approved for later reuse with refinements. Vinish’s Hospital Stretcher, Crash Cart and Powder Fire Extinguisher embed CC BY 4.0 credits. Innerscene Corp’s E-size oxygen cylinder and cart embeds a CC0 1.0 dedication. Preserve originals and notices. D01-C02 remains unacquired, and Phase 7.2.5 owns the approved custom workstation. Stock artwork remains under review. [Official sources, archive hashes and academic/team sharing terms](HOSPITAL_V2_PHASE_7_2_4D2_ACQUISITION_REGISTER.md)
+
 **Phase 7.2.4D.1 — Completed and approved by project lead.** The [selection and placement decisions](HOSPITAL_V2_PHASE_7_2_4D1_COMPATIBILITY_REVIEW.md#project-lead-approval) preserve all seven archived originals, including the rejected C01 trolley and reference-only D03 couch. Approval covers the investigation and asset selection. Production preparation and installation remain pending.
 
 Phase 7.2.4D.1 acquired seven evaluation-only GLBs. All remain outside Unity Assets. The five kernelCAD files were supplied through the publisher's official workflow and are CC0 1.0 per their official listings. Their GLBs contain generator metadata and no embedded license notices. Preserve the publisher links alongside the archived files. [Provenance, notices, storage paths and hashes](HOSPITAL_V2_PHASE_7_2_4D1_ACQUISITION_REGISTER.md)

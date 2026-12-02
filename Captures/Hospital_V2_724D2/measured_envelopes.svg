@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 330" role="img" aria-labelledby="title">
+<title id="title">Measured Batch 2 plans and wall projection</title>
+<rect width="850" height="330" fill="#f1f6f2"/>
+<g font-family="sans-serif" fill="#193b30"><text x="20" y="28" font-weight="700">Hospital V2 · measured plans and wall projection</text>
+<text x="20" y="52">Dashed outlines are approved limits. Solid fills are complete measured bounding rectangles, centered for comparison.</text>
+<text x="30" y="76">D02-C02 · E1 / E2</text><rect x="49.949999999999996" y="83" width="80.10000000000001" height="195.8" fill="white" stroke="#2b574a" stroke-dasharray="4 3"/><rect x="56.650988" y="88.050839" width="66.698024" height="185.69832200000002" fill="#9bc5ab" stroke="#2b574a"/><text x="31" y="299.8" font-size="12">0.749 × 2.086 m</text>
+<text x="206" y="76">D05-C01 · E3</text><rect x="225.95" y="83" width="80.10000000000001" height="50.73" fill="white" stroke="#2b574a" stroke-dasharray="4 3"/><rect x="227.3777825" y="83.90513" width="77.244435" height="48.919740000000004" fill="#9bc5ab" stroke="#2b574a"/><text x="207" y="154.73" font-size="12">0.868 × 0.550 m</text>
+<text x="382" y="76">D07-C01 · E12 / E13</text><rect x="421.975" y="83" width="40.050000000000004" height="40.050000000000004" fill="white" stroke="#2b574a" stroke-dasharray="4 3"/><rect x="433.189" y="93.413" width="17.622" height="19.224000000000004" fill="#9bc5ab" stroke="#2b574a"/><text x="383" y="144.05" font-size="12">0.198 × 0.216 m</text>
+<text x="552" y="76">D09-C01 · F1 / F2 / F3</text>
+<rect x="555" y="92" width="220" height="40" fill="white" stroke="#2b574a" stroke-dasharray="4 3"/>
+<rect x="555" y="92" width="15" height="40" fill="#657f72"/>
+<rect x="570" y="92" width="199" height="40" fill="#9bc5ab"/>
+<text x="555" y="154" font-size="12">Wall → 15 mm standoff + 199 mm full model</text>
+<text x="555" y="174" font-size="12">214 mm total · 220 mm cap · 6 mm reserve</text>
+<text x="555" y="196" font-size="12">Projection detail uses a separate scale.</text>
+<text x="20" y="312" font-size="12">Static envelope check. Door sweeps, clinical access, attachment and occupied-room traversal remain pending.</text></g></svg>
