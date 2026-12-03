@@ -8,6 +8,10 @@ Ward 13 is an existing single-player survival horror semester project in Unity 6
 | Areeba Zeb | UI design and development |
 | Syed Zill e Haider Abbas | AI, audio, and assigned gameplay development |
 
+## Active development hardware
+
+The project lead upgraded the development laptop to 16 GB RAM. The target remains eighth-generation Intel Core i5 with Intel UHD Graphics 620 and nominal 256 GB SSD, assuming storage is unchanged. Use 16 GB for future development benchmarks and preserve original hardware records for historical measurements. Continue profiling CPU, GPU, render submissions and texture memory on integrated graphics.
+
 ## Story and progression
 
 The player chooses Abid, Areeba, or Haider. After an accident, the selected character is admitted to a hospital and hears rumours about Ward 13. A security guard warns them against selecting floor 13. At night they select it in the elevator, the lights go out, and they become trapped. They must uncover what happened, survive encounters with Dr. Hale, and escape. Preserve the ward's isolation and avoid introducing friendly NPCs inside it.
