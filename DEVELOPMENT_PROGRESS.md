@@ -1,5 +1,13 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.3.1
+
+- Completed and published Phase 7.2 at `872e6026ba64d3ba01961a19b5706c8ae08b2921` on `ward13_ai_development`. The direct remote query matched and the starting placement tree was clean. All four approved shared atlas imports are 2048². Their 4K PNG sources were preserved.
+- Installed 23 connected scene instances for 22 approved public-area requirements. W3 remains clear. No private departments were furnished. F1 measures 216.4 mm from the installed mounting plane.
+- Tested 418 door-leaf poses with zero new-furnishing overlaps. Abid completed the automated public route through 12 checkpoints. Areeba and Haider passed separate spawn and movement checks. Full manual door, stairs, elevator and camera review remains pending.
+- The project lead approved Phase 7.3.1, including all 23 instances, F1 mounting, both reception computer states, documented corrections and waste-bin facing. Keep W3 clear. Defer public visual enrichment, contact shadows, signage readability, manual door/stair/elevator/camera checks, NavMesh and 8 GB standalone profiling to Phase 7.3.6. Phase 7.3.2 is authorized after publication.
+- [Technical report](HOSPITAL_V2_PHASE_7_3_1_PUBLIC_FURNISHING.md) · [Review gallery](HOSPITAL_V2_PHASE_7_3_1_VISUAL_REVIEW.html) · [Placement register](HOSPITAL_V2_PHASE_7_3_PLACEMENT_MAPPING.md)
+
 ## Current checkpoint · Hospital V2 Phase 7.2.6 and 7.2.7
 
 - Phase 7.2.5 was approved and published as `cefcb8a7b01babbe570f538797b5c609d771382b`. Local HEAD and the actual GitHub branch matched before combined preparation began.
