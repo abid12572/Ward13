@@ -1,5 +1,7 @@
 # Hospital V2 Phase 7.3 placement mapping
 
+**Phase 7.3.4 installation.** E1–E16, A6, A7, and both F2 components are installed and linked. E8 and E16 are permanently gathered. The approved E16 offset brace is installed. The approved anchors below are unchanged. See the [Emergency installation record](HOSPITAL_V2_PHASE_7_3_4_EMERGENCY_FURNISHING.md) for mounted and hosted transforms and validation. Staff and Storage remain deferred.
+
 **Phase 7.3.3 installation.** N1–N4 and two N1 workstations, T1–T8 and two trolley monitors, F3 and its plaque, C1–C5 and C1.PC, X1–X5 and X2.PC, and all three X4.D10 pieces are connected. The project lead approved all 33 clinical instances and permanent gathered T8, the installed screens, F3, trolley monitors and diagnostics. See the [installation and validation record](HOSPITAL_V2_PHASE_7_3_3_CLINICAL_FURNISHING.md) for actual transforms, backing and support. The approved design anchors in this register are unchanged. Emergency, Staff and Storage remain deferred.
 
 **Phase 7.3.2 installation status.** P1A–P1C, P11–P19 where scheduled, P21–P25, A1–A5, L1–L5 and both L3 magazines are installed and linked. P18 gathered is the permanently approved default. The published anchors remain below. See the [installed transforms and validation](HOSPITAL_V2_PHASE_7_3_2_PATIENT_WING_FURNISHING.md) for the five mount-axis corrections, A2's tabletop correction and outstanding checks. The 23 public instances remain approved. All later placements remain deferred.

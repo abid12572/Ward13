@@ -1,5 +1,12 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.3.4
+
+- Phase 7.3.3 passed the recovered Unity preflight and was published at `1d60e0809339c858b1c36871f7ec48f2c7117b4c`. Local HEAD and the direct GitHub ref matched before Emergency placement.
+- Installed 20 linked Emergency instances for 105 cumulative. E8 and E16 permanently gathered are approved. The installed E16 offset brace leaves 220 mm overhang.
+- D11 was exercised using actual Character Selection and live input. The report covers both bays, tight equipment shortcuts, camera samples and Editor performance replays on the 16 GB development target.
+- Emergency is approved for publication. Staff and Storage, Phase 7.3.5 and Phase 7.3.6 have not started. [Technical report](HOSPITAL_V2_PHASE_7_3_4_EMERGENCY_FURNISHING.md) · [Visual gallery](HOSPITAL_V2_PHASE_7_3_4_VISUAL_REVIEW.html)
+
 ## Current checkpoint · Hospital V2 Phase 7.3.3
 
 - Published approved Phase 7.3.2 at `ee716c47406ea5de30c96bf31b38210758d52b6f`. The verified GitHub branch matched before new scene work. Gathered P18 is approved. P25 wall alignment remains a Phase 7.3.6 trial.
