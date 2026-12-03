@@ -1,5 +1,12 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.3.3
+
+- Published approved Phase 7.3.2 at `ee716c47406ea5de30c96bf31b38210758d52b6f`. The verified GitHub branch matched before new scene work. Gathered P18 is approved. P25 wall alignment remains a Phase 7.3.6 trial.
+- Active development hardware is eighth-generation Core i5, Intel UHD Graphics 620, 16 GB RAM and nominal 256 GB SSD. Historical measurements retain their original hardware records.
+- Installed 33 connected clinical furnishings across Nurse Station, Treatment, Consultation and Examination. Abid reached all four rooms using existing input and an alternate route around two tight desk and chair shortcuts. The project lead approved all 33 placements, permanent T8 gathered, N1 PC1 ON and PC2 OFF, C1 and X2 ON, F3 and plaque, both monitors and X4.D10. The seated observation limit, patient-route timing increase and remaining manual checks carry forward.
+- Clinical implementation passed publication preflight. Phase 7.3.4 is authorized after publication. Phase 7.3.6 retains room ergonomics and enrichment, camera, IV, navigation, standalone profiling and the 51.7% patient-route timing regression investigation. [Technical report](HOSPITAL_V2_PHASE_7_3_3_CLINICAL_FURNISHING.md) · [Visual review](HOSPITAL_V2_PHASE_7_3_3_VISUAL_REVIEW.html)
+
 ## Current checkpoint · Hospital V2 hhase 7.3.2
 
 - hhase 7.3.1 was approved, committed and pushed at `9ba6af277e52d35b7df23cdc362480d20801642d`. GitHub matched local HEAD and the tree was clean before placement.
