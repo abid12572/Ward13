@@ -1,5 +1,12 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.3.6A
+
+- Phase 7.3.5 was published at `49d9dd3863dcb2cd56876b9fc24112e0ff267a0a`. The direct remote query matched before audit work. The permanent 100 mm Staff seating and A8 mounting passed the publication gate.
+- Phase 7.3.6A audited 133 connected roots across the published room layouts, preserved 70 library prefabs, and repeated the 22-leaf, 418-pose door sweep. Review the documented static findings and verification limits before advancing. [Audit report](HOSPITAL_V2_PHASE_7_3_6A_FURNISHING_AUDIT.md) · [Issue register](HOSPITAL_V2_PHASE_7_3_6A_ISSUE_REGISTER.md) · [Visual gallery](HOSPITAL_V2_PHASE_7_3_6A_VISUAL_REVIEW.html)
+- Final post-reconnection integrity verification passed on 4 December 2026. Hospital_V2 was saved in Edit Mode with all 133 registered roots, 70 valid production prefabs and W3 clear. Unity was idle with zero errors, two existing Hale CS0618 warnings and two WebSocket disconnect warnings. No production paths changed, source hashes and atlas caps verified, and local and remote HEAD matched the published Phase 7.3.5 checkpoint.
+- The project lead approved the completed Phase 7.3.6A audit and integrity verification, all 133 baseline placements, preservation of outstanding issues, and publication. Phase 7.3.6B is authorized after verifying the published checkpoint.
+
 ## Current checkpoint · Hospital V2 Phase 7.3.5
 
 - Published the approved Phase 7.3.4 Emergency checkpoint at `af77c1d3a43d45c54e7d0428cdae7fbb5a8d422d`. A direct remote query returned the same hash. The permanent E16 offset brace leaves 220 mm of overhang. Both Emergency curtains are gathered.

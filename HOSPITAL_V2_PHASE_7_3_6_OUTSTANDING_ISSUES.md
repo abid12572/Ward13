@@ -1,5 +1,13 @@
 # Hospital V2 Phase 7.3.6 outstanding issues
 
+Phase 7.3.6A measured the current installation. The [issue register](HOSPITAL_V2_PHASE_7_3_6A_ISSUE_REGISTER.md) identifies confirmed geometry and the limits of static verification. Phase 7.3.6B has not started.
+
+- **B — Traversal, doors and camera.** Verify continuous paths at Consultation, Examination and Emergency, the 651.7 mm E3/E5 throat, D12 latch closure and remaining door cycles, clearance around retained equipment, and moving-camera IV sorting. The original corridor waypoint intersects the lobby pier. The revised Staff/Storage route passed for all three characters.
+- **C — Stairs, elevator and NavMesh.** Verify actual traversal, transitions and navigation with the furnished scene.
+- **D — Visual quality.** Review P25, C5 and X4 cabinet alignment, N4 backing and seated sightlines, X1 step access, X2 equipment clearance, signage readability, contact shadows and environmental richness. Any permanent placement change requires approval.
+- **E — Controlled optimization and standalone profiling.** Preserve current texture caps, profile representative routes on the 16 GB target, and investigate the patient-route timing regression and high public triangle counts. Compare occlusion and shadows under controlled conditions.
+- **F — Final regression and approval.** Revalidate progression and the complete scene against approved fixes and carry forward any remaining exceptions.
+
 Phase 7.3.6 remains pending. The approved roadmap is A furnishing and mounting audit, B traversal, doors and camera, C stairs, elevator and NavMesh, D visual refinement, E controlled optimization and standalone profiling, and F final regression and approval. Each subphase has a separate review gate. Closed findings and provisional measurements are recorded in the linked phase reports.
 
 | Area | Outstanding work and required evidence |
