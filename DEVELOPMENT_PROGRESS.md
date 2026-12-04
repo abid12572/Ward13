@@ -1,5 +1,11 @@
 # Ward 13 development progress
 
+## Current checkpoint · Hospital V2 Phase 7.3.5
+
+- Published the approved Phase 7.3.4 Emergency checkpoint at `af77c1d3a43d45c54e7d0428cdae7fbb5a8d422d`. A direct remote query returned the same hash. The permanent E16 offset brace leaves 220 mm of overhang. Both Emergency curtains are gathered.
+- Installed 11 Staff and 17 Storage furnishings for 133 connected roots. The approved permanent 100 mm outward chair arrangement is installed. W3 remains clear.
+- Phase 7.3.5 is approved. Final Unity verification passed after refresh and compilation. The next authorized work is the Phase 7.3.6A furnishing and mounting audit after publication. [Technical report](HOSPITAL_V2_PHASE_7_3_5_STAFF_STORAGE_FURNISHING.md) · [Visual gallery](HOSPITAL_V2_PHASE_7_3_5_VISUAL_REVIEW.html) · [Outstanding issues](HOSPITAL_V2_PHASE_7_3_6_OUTSTANDING_ISSUES.md)
+
 ## Current checkpoint · Hospital V2 Phase 7.3.4
 
 - Phase 7.3.3 passed the recovered Unity preflight and was published at `1d60e0809339c858b1c36871f7ec48f2c7117b4c`. Local HEAD and the direct GitHub ref matched before Emergency placement.

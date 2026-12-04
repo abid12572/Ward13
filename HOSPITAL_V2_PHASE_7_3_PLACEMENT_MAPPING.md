@@ -1,10 +1,45 @@
 # Hospital V2 Phase 7.3 placement mapping
 
-**Phase 7.3.4 installation.** E1–E16, A6, A7, and both F2 components are installed and linked. E8 and E16 are permanently gathered. The approved E16 offset brace is installed. The approved anchors below are unchanged. See the [Emergency installation record](HOSPITAL_V2_PHASE_7_3_4_EMERGENCY_FURNISHING.md) for mounted and hosted transforms and validation. Staff and Storage remain deferred.
+## Phase 7.3.5 installation record
 
-**Phase 7.3.3 installation.** N1–N4 and two N1 workstations, T1–T8 and two trolley monitors, F3 and its plaque, C1–C5 and C1.PC, X1–X5 and X2.PC, and all three X4.D10 pieces are connected. The project lead approved all 33 clinical instances and permanent gathered T8, the installed screens, F3, trolley monitors and diagnostics. See the [installation and validation record](HOSPITAL_V2_PHASE_7_3_3_CLINICAL_FURNISHING.md) for actual transforms, backing and support. The approved design anchors in this register are unchanged. Emergency, Staff and Storage remain deferred.
+Staff and Storage are installed at 11 and 17 connected roots. The approved permanent chair arrangement moves S2–S5 outward by 100 mm. The entries below record actual world transforms and physical host relationships separately from the approved schedule that follows. The project lead approved A8's 39 mm mount-normal correction. [Supporting measurements and validation](HOSPITAL_V2_PHASE_7_3_5_STAFF_STORAGE_FURNISHING.md)
 
-**Phase 7.3.2 installation status.** P1A–P1C, P11–P19 where scheduled, P21–P25, A1–A5, L1–L5 and both L3 magazines are installed and linked. P18 gathered is the permanently approved default. The published anchors remain below. See the [installed transforms and validation](HOSPITAL_V2_PHASE_7_3_2_PATIENT_WING_FURNISHING.md) for the five mount-axis corrections, A2's tabletop correction and outstanding checks. The 23 public instances remain approved. All later placements remain deferred.
+| Placement | Installed XYZ (m) | Unity yaw | Support |
+|---|---|---:|---|
+| S1 | (11.7700, 0.0000, -18.7000) | 0° | Hospital_Floor_40x45 |
+| S2 | (11.2000, 0.0000, -17.8100) | 180° | Hospital_Floor_40x45 |
+| S3 | (12.3400, 0.0000, -17.8100) | 180° | Hospital_Floor_40x45 |
+| S4 | (11.2000, 0.0000, -19.5900) | 0° | Hospital_Floor_40x45 |
+| S5 | (12.3400, 0.0000, -19.5900) | 0° | Hospital_Floor_40x45 |
+| S6 | (15.0000, 0.0000, -18.8700) | -90° | Hospital_Floor_40x45 |
+| S7 | (11.7700, 0.0000, -21.5400) | 0° | Hospital_Floor_40x45 |
+| S8 | (14.6000, 0.0000, -21.5100) | 0° | Hospital_Floor_40x45 |
+| K1 | (16.0200, 0.0000, -16.0900) | 90° | Hospital_Floor_40x45 |
+| K2 | (16.0200, 0.0000, -19.4800) | 90° | Hospital_Floor_40x45 |
+| K3 | (19.4700, 0.0000, -16.0900) | -90° | Hospital_Floor_40x45 |
+| K4 | (19.4700, 0.0000, -19.4800) | -90° | Hospital_Floor_40x45 |
+| K5 | (17.7500, 0.0000, -21.8500) | 0° | Hospital_Floor_40x45 |
+| A8 | (13.1800, 1.8200, -22.2990) | 0° | (13.1800, 1.8200, -22.3000) |
+| S7.mugs.1 | (11.5300, 0.7116, -21.5050) | 18° | S7 local (-0.2400, 0.7116, 0.0350) yaw 18 |
+| S7.mugs.2 | (11.9700, 0.7116, -21.5650) | -24° | S7 local (0.2000, 0.7116, -0.0250) yaw -24 |
+| K1.cartons.1 | (16.0260, 0.9520, -15.5000) | 90° | K1 local (-0.5900, 0.9520, 0.0060) yaw 0 |
+| K1.cartons.2 | (16.0070, 0.9520, -16.5500) | 90° | K1 local (0.4600, 0.9520, -0.0130) yaw 0 |
+| K1.linen.1 | (16.0380, 0.5740, -16.1100) | 92° | K1 local (0.0200, 0.5740, 0.0180) yaw 2 |
+| K2.cartons.1 | (16.0260, 0.9520, -18.8900) | 90° | K2 local (-0.5900, 0.9520, 0.0060) yaw 0 |
+| K2.cartons.2 | (16.0070, 0.5740, -19.9400) | 90° | K2 local (0.4600, 0.5740, -0.0130) yaw 0 |
+| K2.linen.1 | (16.0380, 1.3300, -19.5000) | 87° | K2 local (0.0200, 1.3300, 0.0180) yaw -3 |
+| K3.cartons.1 | (19.4640, 0.9520, -16.6800) | 270° | K3 local (-0.5900, 0.9520, 0.0060) yaw 0 |
+| K3.cartons.2 | (19.4830, 0.9520, -15.6300) | 274° | K3 local (0.4600, 0.9520, -0.0130) yaw 4 |
+| K3.linen.1 | (19.4520, 1.3300, -16.0700) | 272° | K3 local (0.0200, 1.3300, 0.0180) yaw 2 |
+| K4.cartons.1 | (19.4640, 0.9520, -20.0700) | 270° | K4 local (-0.5900, 0.9520, 0.0060) yaw 0 |
+| K4.cartons.2 | (19.4830, 0.5740, -19.0200) | 270° | K4 local (0.4600, 0.5740, -0.0130) yaw 0 |
+| K4.linen.1 | (19.4520, 0.5740, -19.4600) | 272° | K4 local (0.0200, 0.5740, 0.0180) yaw 2 |
+
+**Phase 7.3.4 installation.** E1–E16, A6, A7, and both F2 components are installed and linked. E8 and E16 are permanently gathered. The approved E16 offset brace is installed. The approved anchors below are unchanged. See the [Emergency installation record](HOSPITAL_V2_PHASE_7_3_4_EMERGENCY_FURNISHING.md) for mounted and hosted transforms and validation. Staff and Storage are documented in the Phase 7.3.5 installation record above.
+
+**Phase 7.3.3 installation.** N1–N4 and two N1 workstations, T1–T8 and two trolley monitors, F3 and its plaque, C1–C5 and C1.PC, X1–X5 and X2.PC, and all three X4.D10 pieces are connected. The project lead approved all 33 clinical instances and permanent gathered T8, the installed screens, F3, trolley monitors and diagnostics. See the [installation and validation record](HOSPITAL_V2_PHASE_7_3_3_CLINICAL_FURNISHING.md) for actual transforms, backing and support. The approved design anchors in this register are unchanged. Emergency, Staff and Storage now have separate installation records above.
+
+**Phase 7.3.2 installation status.** P1A–P1C, P11–P19 where scheduled, P21–P25, A1–A5, L1–L5 and both L3 magazines are installed and linked. P18 gathered is the permanently approved default. The published anchors remain below. See the [installed transforms and validation](HOSPITAL_V2_PHASE_7_3_2_PATIENT_WING_FURNISHING.md) for the five mount-axis corrections, A2's tabletop correction and outstanding checks. The 23 public instances remain approved. Later placements are documented in their respective installation records.
 
 **Phase 7.3.1 installation status.** R1–R4, R1.PC1–R1.PC2, W1–W2, O1–O3, G1–G10 and F1 are placed and verified for prefab connection and geometric support. The project lead approved these public placements. W3 is verified clear and continues as a reserve. All other rows are deferred to their scheduled subphases. Approved anchor values remain below. The [installed transform and validation record](HOSPITAL_V2_PHASE_7_3_1_PUBLIC_FURNISHING.md) records actual mount corrections and open gameplay checks.
 
@@ -83,10 +118,10 @@ The visitor-chair model is the existing first-fit solution for scheduled generic
 | E14 | Emergency | [PF_HV2_WasteBin](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Custom/Prefabs/PF_HV2_WasteBin.prefab) | (-19.30, -15.45) X/Z | north | 1 | Envelope 0.38 × 0.38. Verify in-room footprint and player/camera clearance. |
 | E15 | Emergency | [PF_HV2_WasteBin](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Custom/Prefabs/PF_HV2_WasteBin.prefab) | (-7.61, -15.45) X/Z | north | 1 | Envelope 0.38 × 0.38. Verify in-room footprint and player/camera clearance. |
 | S1 | Staff | [PF_Table](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Tables/PF_Table.prefab) | (11.77, -18.70) X/Z | long axis east–west | 1 | Envelope 1.57 × 0.84. Conditional. Test 0.10–0.15 m outward chair trials. No permanent adjustment without approval. |
-| S2 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (11.20, -17.91) X/Z | south | 1 | Envelope 0.54 × 0.55. Retain coordinate until shared S1 trial is reviewed. |
-| S3 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (12.34, -17.91) X/Z | south | 1 | Envelope 0.54 × 0.55. Retain coordinate until shared S1 trial is reviewed. |
-| S4 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (11.20, -19.49) X/Z | north | 1 | Envelope 0.54 × 0.55. Retain coordinate until shared S1 trial is reviewed. |
-| S5 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (12.34, -19.49) X/Z | north | 1 | Envelope 0.54 × 0.55. Retain coordinate until shared S1 trial is reviewed. |
+| S2 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (11.20, -17.91) X/Z | south | 1 | Envelope 0.54 × 0.55. Original design anchor. See the approved 100 mm outward adjustment in the installation record. |
+| S3 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (12.34, -17.91) X/Z | south | 1 | Envelope 0.54 × 0.55. Original design anchor. See the approved 100 mm outward adjustment in the installation record. |
+| S4 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (11.20, -19.49) X/Z | north | 1 | Envelope 0.54 × 0.55. Original design anchor. See the approved 100 mm outward adjustment in the installation record. |
+| S5 | Staff | [PF_Visitor_Chair](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Seating/PF_Visitor_Chair.prefab) | (12.34, -19.49) X/Z | north | 1 | Envelope 0.54 × 0.55. Original design anchor. See the approved 100 mm outward adjustment in the installation record. |
 | S6 | Staff | [PF_HV2_StaffLockers](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Custom/Prefabs/PF_HV2_StaffLockers.prefab) | (15.00, -18.87) X/Z | west | 1 | Envelope 0.56 × 2.42. Verify in-room footprint and player/camera clearance. |
 | S7 | Staff | [PF_Cabinet_01_Warm](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Prefabs/Cabinets/PF_Cabinet_01_Warm.prefab) | (11.77, -21.54) X/Z | north | 1 | Envelope 1.85 × 0.65. Verify in-room footprint and player/camera clearance. |
 | S8 | Staff | [PF_HV2_WaterDispenser](Assets/_Ward13/Hospital_Assets/Hospital_V2/Furnishing/Custom/Prefabs/PF_HV2_WaterDispenser.prefab) | (14.60, -21.51) X/Z | north | 1 | Envelope 0.42 × 0.45. Verify in-room footprint and player/camera clearance. |
