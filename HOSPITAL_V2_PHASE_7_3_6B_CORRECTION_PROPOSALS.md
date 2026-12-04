@@ -1,0 +1,15 @@
+# Hospital V2 Phase 7.3.6B correction proposals
+
+The published furnishing baseline remains the reference. No production correction was applied. Review the linked evidence before authorizing any transform, collision, interaction or camera change.
+
+| Proposal | Evidence and current direction | Approval and acceptance |
+|---|---|---|
+| B-P01 · Staff approach | The former test destination (6.60, −13.10) intersects the solid inner lobby pier. The verified alternative uses X/Z (5.90, −13.10) before heading north and across to D12 and D13. Use the alternate route in testing. | No production change. Ensure the player can traverse the approach in both directions. |
+| B-P02 · Emergency E3/E5 | The renderer projection is 651.7 mm. The facing E3 and E5 collider faces are about 652.5 mm apart at cabinet height, with overlapping X intervals. The nominal player diameter is 800 mm. Test the wider bay-end routes and preserve the cart and cabinet anchors. | Require evidence that a normal interaction is blocked before proposing a move. A minimum 147.5 mm geometric increase would only match the capsule diameter and would provide no practical margin. No transform is proposed. |
+| B-P03 · Clinical shortcuts | Preserve approved Consultation and Examination desk and chair placements. Test the Consultation south and east desk approaches and the aisle east of X3. The historical direct shortcuts do not establish a required gameplay route. | If a required approach fails, document position, collider, direction and reproducible input before proposing a change. |
+| B-P04 · Cabinet alignment | The measured rear gaps at P25, C5, X4 and N4 are 456.5, 556.5, 376.5 and 126.5 mm respectively. Retain the approved anchors and X4 diagnostic support pending a controlled visual review. | Phase 7.3.6D may compare temporary wall alignment against drawer access, support and circulation. No permanent shift is authorized. |
+| B-P05 · Nurse Station observation | The sill and glazing constrain the seated view. Collider rays alone cannot establish optical visibility through the window. Check the seated view, standing view and D05 approach before proposing a change. | Preserve the glazing, sill and desk. Treat as a visual credibility concern unless intended player access is affected. |
+| B-P06 · Navigation | Hospital V2 has no assigned NavMeshData and the live spine path query returned invalid. Existing gameplay uses the production player controller. | In 7.3.6C define intended AI areas and door policies first, then compare isolated agent paths around furnishing and stairs before any production bake. |
+| B-P07 · Camera, doors and IV | Preserve the current camera and door behavior. Reproduce reported problems with physical mouse input, closed-position settling and moving-camera views before proposing a correction. | Require a reproducible failure, capture and risk assessment. No camera, door, material or equipment changes were authorized. |
+
+[Gameplay validation](HOSPITAL_V2_PHASE_7_3_6B_GAMEPLAY_VALIDATION.md) · [Static issue register](HOSPITAL_V2_PHASE_7_3_6A_ISSUE_REGISTER.md)

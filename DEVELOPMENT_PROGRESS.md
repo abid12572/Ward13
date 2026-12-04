@@ -1,5 +1,13 @@
 # Ward 13 development progress
 
+The project lead approved publication of Phase 7.3.6B, its automated results and the preserved outstanding manual checks. Phase 7.3.6C packages C1–C7 are authorized, including temporary cabinet and navigation trials. Permanent corrections, C8 and Phase 7.3.6D require later approval.
+
+## Current checkpoint · Hospital V2 Phase 7.3.6B
+
+- Phase 7.3.6A is published at `fdd73ac47ee0506192224dda264787bde493b201`. Local and directly queried remote HEAD matched, with a clean tree before gameplay validation.
+- Phase 7.3.6B automated production-input trials and focused retries are ready for review. All three characters traversed the principal routes, ascended and descended the stairs and entered and exited the cabin. Abid cycled all ten operable doors. Haider reproduced the Consultation and Examination shortcut stalls and recovered on wider approaches. Hospital V2 has no baked NavMesh data.
+- Manual door, camera, IV and equipment checks remain pending. Controlled standalone profiling remains deferred. The temporary harness was removed, Hospital_V2 is saved in Edit Mode, and all production paths are unchanged. Phase 7.3.6B remains unstaged, uncommitted and unpushed. Phases 7.3.6C and 7.3.6D have not started. [Gameplay report](HOSPITAL_V2_PHASE_7_3_6B_GAMEPLAY_VALIDATION.md) · [Issue register](HOSPITAL_V2_PHASE_7_3_6B_ISSUE_REGISTER.md) · [Visual review](HOSPITAL_V2_PHASE_7_3_6B_VISUAL_REVIEW.html)
+
 ## Current checkpoint · Hospital V2 Phase 7.3.6A
 
 - Phase 7.3.5 was published at `49d9dd3863dcb2cd56876b9fc24112e0ff267a0a`. The direct remote query matched before audit work. The permanent 100 mm Staff seating and A8 mounting passed the publication gate.
