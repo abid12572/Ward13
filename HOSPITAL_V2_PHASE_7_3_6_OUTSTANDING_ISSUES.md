@@ -1,6 +1,33 @@
 # Hospital V2 Phase 7.3.6 outstanding issues
 
-Phase 7.3.6A measured the current installation. The [issue register](HOSPITAL_V2_PHASE_7_3_6A_ISSUE_REGISTER.md) identifies confirmed geometry and the limits of static verification. Phase 7.3.6B has not started.
+## Phase 7.3.6C8 decisions and remaining checks
+
+The post-cleanup MCP integrity blocker is resolved. R3 passed, and R4 reconciled the [implementation record](HOSPITAL_V2_PHASE_7_3_6C8_IMPLEMENTATION.md). R5 passed all 17 consolidated checks. R6.3 publication remains open.
+
+- M1–M7 passed on the original configuration. Retain camera compression, brief Lounge grounding interruptions, IV low contrast and seated Nurse Station visibility as accepted technical observations. Retest camera framing after final character model integration.
+- C5, P25 and X4 are aligned with measured 12 mm rear clearance. The X4 accessories remain seated. N4 remains unchanged. The automated and static regression passed on the corrected coordinates. [Post-correction human acceptance](HOSPITAL_V2_PHASE_7_3_6C8_HUMAN_ACCEPTANCE.md) passed, including cabinet access, nearby doors, accessory seating and return circulation.
+- Stairs, controllers, doors, story closures, circulation, IV transparency, Nurse Station and production NavMesh remain as approved. Later controlled performance, rendering and standalone profiling remain deferred. Phase 7.3.6D has not started.
+
+### Current carry-forward after R5
+
+- Revalidate the third-person camera with final character art. R5 cabinet-route camera usability and M1 stair usability passed for the current placeholders.
+- Define production AI navigation scope and door policy before any NavMesh bake. Preserve temporary diagnostic path results.
+- Retain questions outside the accepted test scope, including equipment retention, fixture and hardware clearance, and any door-specific latch or prompt behavior not individually recorded. Historical manual verification requests below do not reopen the consolidated M1–M7 or R5 passes.
+- Preserve the Patient Wing timing investigation and controlled standalone profiling, texture residency, shadows, occlusion and contact-depth review for Phase 7.3.6D.
+
+## Historical Phase 7.3.6C1–C7 evidence and verification requests
+
+- Upper-landing framing remains visually obstructed by the placeholder capsule in sampled views. Three characters completed ascent and descent. Retest with physical mouse input and representative character art.
+- The Patient Lounge grounding transition reproduced briefly and recovered without intervention. Preserve the floor and controller pending a human reproduction of any sustained issue.
+- Both leaves of D04 and D08 were sampled, with D08 cycles from inside. Continue the remaining two-sided door, latch, prompt and swing-boundary checks. Intended closures and the wider Staff, Emergency and Clinical routes are unchanged.
+- Temporary wall-aligned trials passed sampled static checks for C5, P25, X4 and N4. Consider proposals individually and retain X4 as a complete hosted assembly. All original transforms were restored.
+- Five IV bags were captured from three stationary viewpoints. Moving-camera transparency verification remains open. The seated Nurse Station visual limitation is confirmed in matched views. Keep its architecture and equipment anchors.
+- Both temporary NavMesh profiles reached the main spine and stair landings but left six open single-door room paths partial. No production AI scope was established. Temporary data was removed.
+- Preserve the earlier Patient Wing regression and standalone rendering, lighting, memory and frame-pacing questions. [C7 review and registers](HOSPITAL_V2_PHASE_7_3_6C_INVESTIGATION_REPORT.md)
+
+## Historical Phase 7.3.6A backlog snapshot
+
+Phase 7.3.6A measured the furnishing installation at that checkpoint. The [issue register](HOSPITAL_V2_PHASE_7_3_6A_ISSUE_REGISTER.md) identifies confirmed geometry and the limits of static verification. The Phase A snapshot preceded 7.3.6B, which subsequently completed and was published. The following rows retain that earlier backlog.
 
 - **B — Traversal, doors and camera.** Verify continuous paths at Consultation, Examination and Emergency, the 651.7 mm E3/E5 throat, D12 latch closure and remaining door cycles, clearance around retained equipment, and moving-camera IV sorting. The original corridor waypoint intersects the lobby pier. The revised Staff/Storage route passed for all three characters.
 - **C — Stairs, elevator and NavMesh.** Verify actual traversal, transitions and navigation with the furnished scene.
@@ -8,7 +35,7 @@ Phase 7.3.6A measured the current installation. The [issue register](HOSPITAL_V2
 - **E — Controlled optimization and standalone profiling.** Preserve current texture caps, profile representative routes on the 16 GB target, and investigate the patient-route timing regression and high public triangle counts. Compare occlusion and shadows under controlled conditions.
 - **F — Final regression and approval.** Revalidate progression and the complete scene against approved fixes and carry forward any remaining exceptions.
 
-Phase 7.3.6 remains pending. The approved roadmap is A furnishing and mounting audit, B traversal, doors and camera, C stairs, elevator and NavMesh, D visual refinement, E controlled optimization and standalone profiling, and F final regression and approval. Each subphase has a separate review gate. Closed findings and provisional measurements are recorded in the linked phase reports.
+At that checkpoint, the approved roadmap is A furnishing and mounting audit, B traversal, doors and camera, C stairs, elevator and NavMesh, D visual refinement, E controlled optimization and standalone profiling, and F final regression and approval. Each subphase has a separate review gate. Closed findings and provisional measurements are recorded in the linked phase reports.
 
 | Area | Outstanding work and required evidence |
 |---|---|

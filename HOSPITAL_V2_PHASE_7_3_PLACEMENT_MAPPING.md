@@ -1,5 +1,20 @@
 # Hospital V2 Phase 7.3 placement mapping
 
+## Phase 7.3.6C8 installed alignment overrides
+
+The original design anchors remain in the requirements table below. The saved installation changes only these world-space Z positions. All X and Y values, rotations, scales, hierarchy and prefab connections are preserved. N4 remains at (−7.3700, 0, −2.4500).
+
+| Placement | Previous XYZ (m) | Installed XYZ (m) |
+|---|---|---|
+| C5 | (18.5500, 0, 1.9800) | (18.5500, 0, 1.4355) |
+| P25 | (−16.6000, 0, 12.1200) | (−16.6000, 0, 12.5645) |
+| X4 | (18.5600, 0, −6.2000) | (18.5600, 0, −6.5645) |
+| X4.D10.1 | (18.2800, 0.7116, −6.1900) | (18.2800, 0.7116, −6.5545) |
+| X4.D10.2 | (18.6500, 0.7116, −6.1500) | (18.6500, 0.7116, −6.5145) |
+| X4.D10.3 | (18.8800, 0.7116, −6.2500) | (18.8800, 0.7116, −6.6145) |
+
+R3 verified persistence of these six overrides in the saved Edit Mode scene. The original anchors below remain historical design records. The clearances and support heights above come from completed C8 measurements. R5 post-correction human acceptance passed all 17 consolidated checks across the three playable characters. [C8 validation and support measurements](HOSPITAL_V2_PHASE_7_3_6C8_IMPLEMENTATION.md)
+
 ## Phase 7.3.5 installation record
 
 Staff and Storage are installed at 11 and 17 connected roots. The approved permanent chair arrangement moves S2–S5 outward by 100 mm. The entries below record actual world transforms and physical host relationships separately from the approved schedule that follows. The project lead approved A8's 39 mm mount-normal correction. [Supporting measurements and validation](HOSPITAL_V2_PHASE_7_3_5_STAFF_STORAGE_FURNISHING.md)
