@@ -85789,6 +85789,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1891040910}
+  - component: {fileID: 1891040912}
+  - component: {fileID: 1891040911}
   m_Layer: 0
   m_Name: Cabin_Controls
   m_TagString: Untagged
@@ -85796,6 +85798,33 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1891040912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891040909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a3bb8c4c60ecf49b9128e7a470b22a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ElevatorControl
+  sceneLoader: {fileID: 1891040911}
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  cabinLight: {fileID: 1029416785}
+--- !u!114 &1891040911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891040909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcfa16bc6032a4245a8c5ecdb5cbe350, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
 --- !u!4 &1891040910
 Transform:
   m_ObjectHideFlags: 0

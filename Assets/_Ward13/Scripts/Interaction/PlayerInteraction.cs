@@ -13,6 +13,7 @@ public class PlayerInteraction : MonoBehaviour
     private const float DoorFacingThreshold = 0.55f;
     private readonly Collider[] nearbyColliders = new Collider[48];
     private ThirdPersonCamera thirdPersonCamera;
+    private ElevatorControl elevator;
     private int interactionMask;
     private GameObject promptContainer;
 
@@ -45,6 +46,7 @@ public class PlayerInteraction : MonoBehaviour
         if (playerCamera != null)
             thirdPersonCamera = playerCamera.GetComponent<ThirdPersonCamera>();
 
+        elevator = FindFirstObjectByType<ElevatorControl>();
         interactionMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
 
         SetPromptVisible(false);
@@ -68,8 +70,15 @@ public class PlayerInteraction : MonoBehaviour
             ? hit.collider.GetComponentInParent<IInteractable>()
             : null;
 
+        if (target is Ward13Interactable wardTarget && !wardTarget.IsAvailable)
+            target = null;
+
         if (target == null || IsDoor(target))
-            target = FindNearbyDoor();
+            target = FindNearbyInteractable();
+
+        if (target == null && elevator && elevator.CanReach(this,
+            thirdPersonCamera ? thirdPersonCamera.AimHeading : playerCamera.transform.forward))
+            target = elevator;
 
         SetPromptVisible(interactionText != null && target != null);
 
@@ -77,7 +86,7 @@ public class PlayerInteraction : MonoBehaviour
             target.Interact();
     }
 
-    private IInteractable FindNearbyDoor()
+    private IInteractable FindNearbyInteractable()
     {
         Vector3 origin = transform.position + Vector3.up * 0.3f;
         Vector3 bodyHeading = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
@@ -94,7 +103,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             Collider candidate = nearbyColliders[i];
             var door = candidate.GetComponentInParent<IInteractable>();
-            if (!IsDoor(door))
+            if (!IsDoor(door) && !(door is Ward13Interactable wardItem && wardItem.IsAvailable))
                 continue;
 
             // The leaf can swing behind the frame, so test a point on its visible face.
