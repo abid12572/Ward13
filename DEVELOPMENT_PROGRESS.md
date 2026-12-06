@@ -1,6 +1,12 @@
 # Ward 13 development progress
 
-## Current checkpoint · Hospital V2 Phase 7.3.6C8
+## Current checkpoint · Hospital V2 Phase 7.3.7B
+
+- The isolated signage and graphics prototypes are complete and accepted. B-R1 evidence review, B-R2 visual acceptance and B-R3 optimization and technical validation are complete. The R3.9 scene-owned interaction HUD and R3.9V launcher hardening are implemented and accepted. The R3.9V-C continuous input-driven target switch passed and is accepted.
+- B-R4 human acceptance is formally complete and approved. Human gameplay passed 163/163, Editor restoration passed 7/7 separately, and 39/39 graphic treatments and all eight optimized textures were accepted. The independent automated matrix has 88 Passed, 20 Not Tested, zero Partial and zero Failed. [B-R4 closure](HOSPITAL_V2_PHASE_7_3_7B_R4_4_2_CLOSURE_REPORT.md)
+- R6.3 remains the published checkpoint at `cbfbe283443e4a467c5b31ab64c760135c466267`. B-R5.1 preparation is complete and accepted. Its historical inventory was 457 proposed, eight local and five conditional paths. B-R5.1A.1–A.3 completed with 10/10 separate manual access checks. B-R5.1A.4 closed all five decisions and finalized 469 proposed paths, eight local paths and zero conditional or unexpected paths. B-R5.1A is complete and ready for formal acceptance. [Final manifest](HOSPITAL_V2_PHASE_7_3_7B_R5_1A_PUBLICATION_MANIFEST.csv). The verification hash is recorded externally to avoid self-reference. B-R5.2 and B-R5.3 require separate authorization. [Decision resolution](HOSPITAL_V2_PHASE_7_3_7B_R5_1A_RESOLUTION_REPORT.md). Permanent signage installation, functional elevator implementation and Phase 7.3.7C have not started. [Project-lead approval](HOSPITAL_V2_PHASE_7_3_7B_R5_1_APPROVAL.md) · [Preparation report](HOSPITAL_V2_PHASE_7_3_7B_R5_1_PREPARATION_REPORT.md)
+
+## Historical checkpoint · Hospital V2 Phase 7.3.6C8
 
 - The project lead confirmed M1–M7 on the original configuration. C8 applied and saved only the approved C5, P25 and X4 positions and three X4 accessory translations. N4 remains unchanged.
 - All three production characters reached the 46 regression waypoints each. The saved alignment measured 12 mm rear clearance for each corrected cabinet. The full 418-pose door sweep passed, and the placement register preserves the original anchors alongside installed coordinates.
@@ -11,8 +17,8 @@
 
 1. C8-R4 — Documentation reconciliation, completed.
 2. C8-R5 — Post-correction human acceptance, passed.
-3. C8-R6 — Publication preparation and integrity review complete. The project lead authorized R6.3. The publication gate requires the direct remote hash to match the resulting local commit.
-4. Phase 7.3.7B — Next after verified publication. Signage and graphics prototyping requires separate authorization and has not started.
+3. C8-R6 — Published and verified at `cbfbe283443e4a467c5b31ab64c760135c466267`.
+4. Phase 7.3.7B — Isolated prototypes and B-R4 acceptance approved. B-R5.1 publication preparation authorized.
 5. Phase 7.3.7C — Environmental placement trials.
 6. Phase 7.3.7D — Isolated functional elevator implementation.
 7. Phase 7.3.7E — Permanent environmental improvements and regression.
@@ -259,3 +265,43 @@ Future visual refinement should prioritize realistic quality for the intended de
 2. Complete Ward 13 and its main puzzle route, including fuse and generator, keypad and locker, X-ray and medical records, and CCTV progression. Integrate story documents, environmental clues, and Patient 27.
 3. Integrate and test Dr. Hale patrol, detection, chase, and search. Build practical hiding interactions and develop the Burned Section and its Burned Nurse and Crawling Patient concepts according to main-route priorities.
 4. Complete the final exit puzzle and ending. Add audio and horror atmosphere, playtest from the menu to escape, optimize for target hardware, and produce a final playable build.
+
+### Phase 7.3.7B-R3.9 interaction HUD and isolated launcher
+
+The project lead accepted the R3.7/R3.8 review and authorized the scene-owned interaction prompt and isolated launcher hardening. [Implementation report and 18 decisions](HOSPITAL_V2_PHASE_7_3_7B_R3_9_IMPLEMENTATION_REPORT.md). Both scenes use the same optional passive prompt binding. The three production selection buttons and the corresponding isolated launcher selections were exercised. See the [regression register](HOSPITAL_V2_PHASE_7_3_7B_R3_9_REGRESSION_REGISTER.csv) for the remaining coverage. B-R4 human acceptance awaits separate authorization.
+
+### Phase 7.3.7B-R3.9V automated regression and evidence correction
+
+The project lead provisionally accepted the interaction HUD. Automated verification and the replacement D02 screenshot are documented in the [R3.9V completion report](HOSPITAL_V2_PHASE_7_3_7B_R3_9V_COMPLETION_REPORT.md) and [108-case regression register](HOSPITAL_V2_PHASE_7_3_7B_R3_9V_REGRESSION_REGISTER.csv). The Editor launcher received a narrow fix for stale session state interrupting ordinary Play Mode; the synthetic reproduction was repeated successfully after the fix. B-R4 human acceptance and B-R5 publication remain pending separate authorization.
+
+#### Project-lead decisions
+1. Provisionally accept the R3.9 interaction HUD implementation.
+2. Retain the current HUD appearance, wording and placement.
+3. Accept the narrow PlayerSpawner and PlayerInteraction changes provisionally.
+4. Accept the launcher hardening implementation pending failure-path validation.
+5. Accept the reported production integrity results.
+6. Preserve the existing implementation and rollback backups.
+7. Reject the D02 screenshot as valid canonical visual evidence and require a replacement.
+8. Accept the D06 visible-prompt and hidden-prompt screenshots.
+9. Authorize completion of the outstanding automated regression tests.
+10. Require representative single-door and double-door tests for all three characters.
+11. Require independent range, obstruction and target-switch validation.
+12. Require launcher failure-path and stale-session validation.
+13. Require alternate-resolution HUD validation.
+14. Permit only narrowly scoped corrections for confirmed defects within the existing authorized implementation surface.
+15. Require separate approval for any broader gameplay changes.
+16. Preserve all signage, artwork, optimized textures, furnishings and cabinet corrections.
+17. Require an updated verified review package and reconciled regression register.
+18. Prohibit permanent signage installation, elevator work and Git publication.
+19. Defer B-R4 until regression completion is reviewed.
+20. Authorize Phase 7.3.7B-R3.9V.
+
+
+### Phase 7.3.7B-R3.9V-C focused closure
+
+Abid completed continuous D02-to-D03 switching using gameplay input in the isolated trial. E opened only D03. HUD-07 passed for this configuration. The 108-case matrix now has 88 passed and 20 not tested. [Focused closure report](HOSPITAL_V2_PHASE_7_3_7B_R3_9V_C_CLOSURE_REPORT.md). B-R4 awaits separate authorization.
+
+
+### Phase 7.3.7B-R4.4.2 human acceptance closure
+
+B-R4 is formally complete. The project lead reported 163/163 gameplay checks, 7/7 Editor restoration checks and 39/39 accepted graphic treatments. The separate automated matrix remains 88 passed and 20 not tested. Read-only checks matched the authorized production and trial fingerprints. [Formal closure and integrity report](HOSPITAL_V2_PHASE_7_3_7B_R4_4_2_CLOSURE_REPORT.md). B-R5 publication awaits separate authorization.

@@ -1,0 +1,23 @@
+Test,Status,Observed,Limitation
+Stale ownership before fix,Failed,Ordinary CharacterSelection Play Mode stopped and restored the stale prior selection,Preserved as historical reproduction
+Stale ownership after fix,Passed,Ordinary CharacterSelection remained in Play Mode with both launcher keys cleared and unrelated sentinel intact,
+Production selection after stale-state cleanup,Passed,Abid UI callback loaded Hospital_V2 and provided the bound HUD,
+Launch from unrelated Play Mode,Passed,Guard refused the request and CharacterSelection kept running,
+Launch from unrelated clean Edit Mode,Not Tested,Only the unrelated Play Mode case was exercised,
+Dirty isolated scene,Passed,Guard refused the request after the isolated scene was marked dirty,
+Repeated launcher request,Passed,Second request rejected during the armed transition,
+Disabled camera,Passed,Trial refused launch with the normal camera disabled,
+Inactive camera,Passed,Trial refused launch with the normal camera GameObject inactive,
+Duplicate active camera,Passed,Trial refused launch with a temporary second active camera,
+Missing spawn point,Passed,Trial refused launch with a temporarily missing spawn point,
+Missing copied spawner or prefab reference,Source Reviewed,Existing launch guard checks both,No separate runtime injection
+Reflection invocation failure,Source Reviewed,Existing catch stops a failed trial and records the original exception,No artificial production exception injected
+Unexpected active scene,Passed,Play-only additive scene became active and the owned trial stopped and restored Haider,Capture telemetry and Console diagnostic
+Unexpected runtime LoadScene transition,Partial,First asynchronous request did not stop Play Mode during the observation window,Active-scene transition timing was not established for that attempt
+Normal launch after recompilation,Passed,All three trial characters received one bound player and restored prior selection,
+Multiple launcher window callbacks,Source Reviewed,Static initialization owns subscriptions and repeated launches spawned one player,No deliberate duplicate subscription injection
+944x414 visible and hidden,Passed,Trial Abid acquired and lost D02 without clipping,
+736x414 visible and hidden,Passed,Trial Abid acquired and lost D02 at the 16:9 preset,
+662x414 visible and hidden,Passed,Trial Abid acquired and lost D02 at the pixel-rounded 16:10 preset,
+Document inspection compatibility,Source Reviewed,Existing IInteractable dispatch and inspection scripts preserved,No document runtime configuration exercised
+Locked interactable in trial,Not Applicable,No active LockedDoorInteractable was available in the inspected trial,Story closures were not replayed

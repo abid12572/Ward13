@@ -14,6 +14,25 @@ public class PlayerInteraction : MonoBehaviour
     private readonly Collider[] nearbyColliders = new Collider[48];
     private ThirdPersonCamera thirdPersonCamera;
     private int interactionMask;
+    private GameObject promptContainer;
+
+    public void BindInteractionPrompt(TextMeshProUGUI label, GameObject container)
+    {
+        SetPromptVisible(false);
+        interactionText = label;
+        promptContainer = label != null ? container : null;
+        SetPromptVisible(false);
+    }
+
+    private void SetPromptVisible(bool visible)
+    {
+        var view = promptContainer != null ? promptContainer :
+            interactionText != null ? interactionText.gameObject : null;
+        if (view != null && view.activeSelf != visible)
+            view.SetActive(visible);
+    }
+
+    private void OnDisable() => SetPromptVisible(false);
 
     void Start()
     {
@@ -28,17 +47,16 @@ public class PlayerInteraction : MonoBehaviour
 
         interactionMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Player");
 
-        // Interaction text is optional for now
-        if (interactionText != null)
-        {
-            interactionText.gameObject.SetActive(false);
-        }
+        SetPromptVisible(false);
     }
 
     void Update()
     {
         if (playerCamera == null)
+        {
+            SetPromptVisible(false);
             return;
+        }
 
         bool pressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         if (!pressed && interactionText == null)
@@ -53,8 +71,7 @@ public class PlayerInteraction : MonoBehaviour
         if (target == null || IsDoor(target))
             target = FindNearbyDoor();
 
-        if (interactionText != null)
-            interactionText.gameObject.SetActive(target != null);
+        SetPromptVisible(interactionText != null && target != null);
 
         if (target != null && pressed)
             target.Interact();

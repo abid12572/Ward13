@@ -1,0 +1,7 @@
+# Final production integrity
+
+Unity 6000.6.2f1 returned to production Hospital_V2, saved in Edit Mode with compilation and imports idle. Fresh MCP validation found 133 connected furnishing roots, 70 valid furnishing prefabs, a clear W3, zero missing scripts and zero active NavMesh triangles. Existing furnishing data still covers 128 requirements. C5, P25, X4 and the three associated accessories retain their approved positions and connections. N4 remains at its baseline pose. The final Console query returned zero error or warning records. Preflight MCP transport warnings were infrastructure observations.
+
+All 11 archived GLBs and four original 4K atlas PNGs matched their baseline hashes. All four shared atlas import caps remain 2048. The protected manifest held 182 fingerprints. Only the authorized trial scene and its launcher were skipped in the unchanged-file comparison. The remaining 180 fingerprint comparisons matched, including the three character prefabs and prior ZIPs.
+
+The production scene's Git blob changed from 922b7dd36269aed3cc48ddd0c55971eee6407f6e to a25c6a3498ce337bffc8808189eca9e3db269dc8. Current file SHA-256 is DBB16E0930E427CBD3123B50A38B9737A5D48C09C36881B3BFDC5C14CE2B177E. Its textual diff is additive: one spawner label reference, new HUD objects and one scene root reference. The trial scene comparison has the same additive scope. Test code ran in memory. The two virtual keyboards were removed and the launcher disarmed on exit. The rollback copies remain local.

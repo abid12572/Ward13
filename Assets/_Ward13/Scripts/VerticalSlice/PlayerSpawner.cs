@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class PlayerSpawner : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class PlayerSpawner : MonoBehaviour
     public GameObject abidPrefab;
 
     public Transform spawnPoint;
+    [SerializeField] private TextMeshProUGUI interactionPrompt;
 
     private void Start()
     {
@@ -37,6 +39,9 @@ public class PlayerSpawner : MonoBehaviour
                 spawnPoint.position,
                 spawnPoint.rotation
             );
+
+            if (interactionPrompt != null && player.TryGetComponent<PlayerInteraction>(out var interaction))
+                interaction.BindInteractionPrompt(interactionPrompt, interactionPrompt.transform.parent.gameObject);
 
             Camera mainCamera = Camera.main;
 

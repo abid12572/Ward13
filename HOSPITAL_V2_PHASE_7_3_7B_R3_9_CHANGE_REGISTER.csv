@@ -1,0 +1,7 @@
+Path,Scope,Summary
+Assets/_Ward13/Scenes/VerticalSlice/Hospital_V2.unity,Production,Scene-owned HUD and existing spawner label reference
+Assets/_Ward13/Scripts/VerticalSlice/PlayerSpawner.cs,Production,Optional scene label binding on spawned player
+Assets/_Ward13/Scripts/Interaction/PlayerInteraction.cs,Production,Passive prompt binding and lifecycle
+Assets/_Ward13/Prototypes/Phase_7_3_7B/Scenes/Hospital_V2_Signage_Trial.unity,Isolated,Equivalent HUD and disabled copied spawner label reference
+Assets/_Ward13/Prototypes/Phase_7_3_7B/Editor/SignageTrialLauncher.cs,Editor only,Launcher state camera and failure guards
+DEVELOPMENT_PROGRESS.md,Review,Current R3.9 status and authorization reference

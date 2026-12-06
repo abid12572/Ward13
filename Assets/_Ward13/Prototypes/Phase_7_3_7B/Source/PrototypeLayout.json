@@ -1,0 +1,702 @@
+{
+    "rows":  [
+                 {
+                     "id":  "A2-ID-D02",
+                     "title":  "Patient Room 1",
+                     "lines":  [
+
+                               ],
+                     "width":  0.85,
+                     "height":  0.2,
+                     "pos":  [
+                                 -8.7,
+                                 2.82,
+                                 12.885
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D02_Patient_Room_1",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D03",
+                     "title":  "Patient Room 2",
+                     "lines":  [
+
+                               ],
+                     "width":  0.85,
+                     "height":  0.2,
+                     "pos":  [
+                                 -6.885,
+                                 2.82,
+                                 7
+                             ],
+                     "yaw":  90,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D03_Patient_Room_2",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D04",
+                     "title":  "Patient Lounge",
+                     "lines":  [
+
+                               ],
+                     "width":  0.85,
+                     "height":  0.2,
+                     "pos":  [
+                                 -15.25,
+                                 2.82,
+                                 -3.115
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D04_Patient_Lounge",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D05",
+                     "title":  "Nurse Station",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 -2.385,
+                                 2.82,
+                                 1.2
+                             ],
+                     "yaw":  90,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D05_Nurse_Station",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D06",
+                     "title":  "Treatment",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 0.5,
+                                 2.82,
+                                 12.885
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D06_Treatment",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D07",
+                     "title":  "Elevator Lobby",
+                     "lines":  [
+
+                               ],
+                     "width":  0.85,
+                     "height":  0.2,
+                     "pos":  [
+                                 10.75,
+                                 2.82,
+                                 12.885
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D07_Elevator_Lobby",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D08",
+                     "title":  "Stairwell",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 16.75,
+                                 2.82,
+                                 12.885
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D08_Stairwell",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D09",
+                     "title":  "Consultation",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 10.385,
+                                 2.82,
+                                 5
+                             ],
+                     "yaw":  270,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D09_Consultation",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D10",
+                     "title":  "Examination",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 10.385,
+                                 2.82,
+                                 -3
+                             ],
+                     "yaw":  270,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D10_Examination",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D11",
+                     "title":  "Emergency",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 -13.5,
+                                 2.82,
+                                 -6.885
+                             ],
+                     "yaw":  0,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D11_Emergency",
+                     "kind":  "room",
+                     "red":  true
+                 },
+                 {
+                     "id":  "A2-ID-D12",
+                     "title":  "Staff",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 11.75,
+                                 2.82,
+                                 -10.885
+                             ],
+                     "yaw":  0,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D12_Staff",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-D13",
+                     "title":  "Storage",
+                     "lines":  [
+
+                               ],
+                     "width":  0.7,
+                     "height":  0.2,
+                     "pos":  [
+                                 17.75,
+                                 2.82,
+                                 -10.885
+                             ],
+                     "yaw":  0,
+                     "path":  "Hospital_V2_Construction/Architecture/Doors/D13_Storage",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A2-ID-E01",
+                     "title":  "Elevator Cabin",
+                     "lines":  [
+
+                               ],
+                     "width":  0.85,
+                     "height":  0.2,
+                     "pos":  [
+                                 11.9,
+                                 2.83,
+                                 17.635
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Elevator_Assembly/Elevator_Frontage/Cabin_Entrance_Frame",
+                     "kind":  "room",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G1",
+                     "title":  "HOSPITAL DIRECTORY",
+                     "lines":  [
+                                   "Reception  •  Patient Wing",
+                                   "Clinical Wing  •  Emergency",
+                                   "Lifts and Stairs"
+                               ],
+                     "width":  0.82,
+                     "height":  0.42,
+                     "pos":  [
+                                 7.899,
+                                 2.2,
+                                 -14.1
+                             ],
+                     "yaw":  270,
+                     "path":  "Furnishing/Public_Areas/Main_Lobby/G1_HV2_LobbyDirectory",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G2",
+                     "title":  "RECEPTION",
+                     "lines":  [
+                                   "Patient services"
+                               ],
+                     "width":  0.66,
+                     "height":  0.15,
+                     "pos":  [
+                                 -3.216,
+                                 0.92,
+                                 -15.5
+                             ],
+                     "yaw":  90,
+                     "path":  "Furnishing/Public_Areas/Reception/G2_HV2_ReceptionFascia",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G3",
+                     "title":  "WAITING",
+                     "lines":  [
+                                   "Please take a seat"
+                               ],
+                     "width":  0.53,
+                     "height":  0.25,
+                     "pos":  [
+                                 7.899,
+                                 2.2,
+                                 -16.72
+                             ],
+                     "yaw":  270,
+                     "path":  "Furnishing/Public_Areas/Waiting_Area/G3_HV2_WaitingMarker",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G4",
+                     "title":  "CENTRAL JUNCTION",
+                     "lines":  [
+                                   "TREATMENT / LIFTS",
+                                   "PATIENT WING",
+                                   "CLINICAL WING",
+                                   "RECEPTION / LOBBY"
+                               ],
+                     "width":  0.75,
+                     "height":  0.41,
+                     "pos":  [
+                                 -4.2,
+                                 2.25,
+                                 3.101
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Public_Areas/Central_Junction/G4_HV2_JunctionDirectory",
+                     "kind":  "upgrade",
+                     "red":  false,
+                     "publicViewBranches":  [
+                                                "above",
+                                                "left",
+                                                "right",
+                                                "below"
+                                            ]
+                 },
+                 {
+                     "id":  "G5",
+                     "title":  "TREATMENT / LIFTS",
+                     "lines":  [
+                                   "Stairs and clinical access"
+                               ],
+                     "width":  0.66,
+                     "height":  0.25,
+                     "pos":  [
+                                 4.65,
+                                 2.3,
+                                 12.899
+                             ],
+                     "yaw":  180,
+                     "path":  "Furnishing/Public_Areas/Public_Signage/G5_HV2_NorthDirections",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G6",
+                     "title":  "PATIENT WING",
+                     "lines":  [
+                                   "Patient rooms • Lounge"
+                               ],
+                     "width":  0.65,
+                     "height":  0.25,
+                     "pos":  [
+                                 -10.05,
+                                 2.3,
+                                 12.899
+                             ],
+                     "yaw":  180,
+                     "path":  "Furnishing/Public_Areas/Public_Signage/G6_HV2_PatientWingSign",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G7",
+                     "title":  "EMERGENCY",
+                     "lines":  [
+                                   "Emergency care bays"
+                               ],
+                     "width":  0.68,
+                     "height":  0.25,
+                     "pos":  [
+                                 -9.65,
+                                 2.3,
+                                 -6.899
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Public_Areas/Public_Signage/G7_HV2_EmergencySign",
+                     "kind":  "upgrade",
+                     "red":  true
+                 },
+                 {
+                     "id":  "G8",
+                     "title":  "CLINICAL WING",
+                     "lines":  [
+                                   "Exam • Consultation"
+                               ],
+                     "width":  0.65,
+                     "height":  0.25,
+                     "pos":  [
+                                 10.399,
+                                 2.3,
+                                 1.72
+                             ],
+                     "yaw":  270,
+                     "path":  "Furnishing/Public_Areas/Public_Signage/G8_HV2_ClinicalWingSign",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G9",
+                     "title":  "STAFF / STORAGE",
+                     "lines":  [
+                                   "Authorized personnel"
+                               ],
+                     "width":  0.62,
+                     "height":  0.25,
+                     "pos":  [
+                                 14.56,
+                                 2.3,
+                                 -10.899
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Public_Areas/Public_Signage/G9_HV2_StaffStorageSign",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "G10",
+                     "title":  "PATIENT INFORMATION",
+                     "lines":  [
+                                   "Speak to reception"
+                               ],
+                     "width":  0.55,
+                     "height":  0.39,
+                     "pos":  [
+                                 -14.4,
+                                 1.9,
+                                 -22.299
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Public_Areas/Main_Lobby/G10_HV2_OverflowNoticeboard",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "F1",
+                     "title":  "FIRE EXTINGUISHER",
+                     "lines":  [
+                                   "Keep access clear"
+                               ],
+                     "width":  0.27,
+                     "height":  0.145,
+                     "pos":  [
+                                 -3.7,
+                                 1.65,
+                                 -22.299
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Public_Areas/Main_Lobby/F1.Plaque_HV2_ExtinguisherPlaque",
+                     "kind":  "upgrade",
+                     "red":  true
+                 },
+                 {
+                     "id":  "F2",
+                     "title":  "FIRE EXTINGUISHER",
+                     "lines":  [
+                                   "Keep access clear"
+                               ],
+                     "width":  0.27,
+                     "height":  0.145,
+                     "pos":  [
+                                 -9.65,
+                                 1.65,
+                                 -7.101
+                             ],
+                     "yaw":  180,
+                     "path":  "Furnishing/Emergency/Mounted_Accessories/F2.Plaque_HV2_ExtinguisherPlaque",
+                     "kind":  "upgrade",
+                     "red":  true
+                 },
+                 {
+                     "id":  "F3",
+                     "title":  "FIRE EXTINGUISHER",
+                     "lines":  [
+                                   "Keep access clear"
+                               ],
+                     "width":  0.27,
+                     "height":  0.145,
+                     "pos":  [
+                                 -5.95,
+                                 1.65,
+                                 13.101
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Clinical_Areas/Treatment_Room/F3.Plaque_HV2_ExtinguisherPlaque",
+                     "kind":  "upgrade",
+                     "red":  true
+                 },
+                 {
+                     "id":  "A5",
+                     "title":  "ROOM INFORMATION",
+                     "lines":  [
+                                   "Nurse assistance available"
+                               ],
+                     "width":  0.55,
+                     "height":  0.39,
+                     "pos":  [
+                                 -19.799,
+                                 1.95,
+                                 9.7
+                             ],
+                     "yaw":  90,
+                     "path":  "Furnishing/Patient_Wing/Patient_Room_02/A5_HV2_PatientRoomNoticeboard",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "A8",
+                     "title":  "STAFF NOTICEBOARD",
+                     "lines":  [
+                                   "Shift handover"
+                               ],
+                     "width":  0.55,
+                     "height":  0.39,
+                     "pos":  [
+                                 13.18,
+                                 1.82,
+                                 -22.299
+                             ],
+                     "yaw":  0,
+                     "path":  "Furnishing/Staff/A8_HV2_StaffNoticeboard",
+                     "kind":  "upgrade",
+                     "red":  false
+                 },
+                 {
+                     "id":  "D01",
+                     "title":  "EXIT",
+                     "lines":  [
+
+                               ],
+                     "width":  0.45,
+                     "height":  0.16,
+                     "pos":  [
+                                 0,
+                                 2.9,
+                                 -22.172
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Structural_Details/Architectural_Wayfinding/South_Exit_Sign/EXIT",
+                     "kind":  "retain",
+                     "red":  false
+                 },
+                 {
+                     "id":  "F02",
+                     "title":  "Floor 02",
+                     "lines":  [
+
+                               ],
+                     "width":  0.45,
+                     "height":  0.16,
+                     "pos":  [
+                                 15.025,
+                                 5.62,
+                                 14.301
+                             ],
+                     "yaw":  180,
+                     "path":  "Hospital_V2_Construction/Architecture/Stairwell_Assembly/Stair_Handrails_and_Guards/Upper_Access_Closed_Depth_Tested",
+                     "kind":  "retain",
+                     "red":  false
+                 },
+                 {
+                     "id":  "E01",
+                     "title":  "01",
+                     "lines":  [
+
+                               ],
+                     "width":  0.45,
+                     "height":  0.16,
+                     "pos":  [
+                                 10.75,
+                                 2.84,
+                                 17.585
+                             ],
+                     "yaw":  0,
+                     "path":  "Hospital_V2_Construction/Architecture/Elevator_Assembly/Elevator_Controls/Floor_Indicator_Label_Depth_Tested",
+                     "kind":  "retain",
+                     "red":  false
+                 }
+             ],
+    "posts":  [
+                  {
+                      "id":  "P1",
+                      "title":  "Clean hands, safer care",
+                      "lines":  [
+                                    "Clean your hands when you arrive.",
+                                    "Use soap and water or hand sanitizer.",
+                                    "Ask staff if you need help."
+                                ],
+                      "icon":  "hand",
+                      "pos":  [
+                                  -10.9,
+                                  1.75,
+                                  -22.282
+                              ],
+                      "yaw":  0,
+                      "width":  0.55,
+                      "height":  0.39,
+                      "kind":  "poster",
+                      "anchor":  "A2-H01"
+                  },
+                  {
+                      "id":  "P2",
+                      "title":  "Cover your cough",
+                      "lines":  [
+                                    "Use a tissue or your elbow.",
+                                    "Put used tissues in a bin.",
+                                    "Clean your hands afterwards."
+                                ],
+                      "icon":  "cough",
+                      "pos":  [
+                                  7.5,
+                                  1.75,
+                                  12.882
+                              ],
+                      "yaw":  180,
+                      "width":  0.55,
+                      "height":  0.39,
+                      "kind":  "poster",
+                      "anchor":  "A2-H02"
+                  },
+                  {
+                      "id":  "P3",
+                      "title":  "Your safety matters",
+                      "lines":  [
+                                    "Tell staff if something feels wrong.",
+                                    "Ask for help before moving if unsure.",
+                                    "Please speak up about a concern."
+                                ],
+                      "icon":  "help",
+                      "pos":  [
+                                  13,
+                                  1.75,
+                                  -10.882
+                              ],
+                      "yaw":  0,
+                      "width":  0.55,
+                      "height":  0.39,
+                      "kind":  "poster",
+                      "anchor":  "A2-H03"
+                  }
+              ],
+    "screens":  [
+                    {
+                        "id":  "R1.PC1",
+                        "title":  "Reception schedule",
+                        "lines":  [
+                                      "QUEUE",
+                                      "Check-in   03",
+                                      "Waiting   02"
+                                  ],
+                        "art":  "Screen_1",
+                        "kind":  "screen",
+                        "width":  0.416,
+                        "height":  0.216
+                    },
+                    {
+                        "id":  "R1.PC2",
+                        "title":  "Reception dashboard",
+                        "lines":  [
+                                      "APPOINTMENTS",
+                                      "New visits   04",
+                                      "Follow-ups   02"
+                                  ],
+                        "art":  "Screen_2",
+                        "kind":  "screen",
+                        "width":  0.416,
+                        "height":  0.216
+                    },
+                    {
+                        "id":  "N1.PC1",
+                        "title":  "Nurse station",
+                        "lines":  [
+                                      "CARE TASKS",
+                                      "Observations   03",
+                                      "Rounds   02"
+                                  ],
+                        "art":  "Screen_3",
+                        "kind":  "screen",
+                        "width":  0.416,
+                        "height":  0.216
+                    },
+                    {
+                        "id":  "C1.PC",
+                        "title":  "Consultation",
+                        "lines":  [
+                                      "VISIT WORKLIST",
+                                      "Ready   02",
+                                      "Review   01"
+                                  ],
+                        "art":  "Screen_4",
+                        "kind":  "screen",
+                        "width":  0.416,
+                        "height":  0.216
+                    },
+                    {
+                        "id":  "X2.PC",
+                        "title":  "Examination",
+                        "lines":  [
+                                      "ROOM STATUS",
+                                      "Equipment   Ready",
+                                      "Schedule   02"
+                                  ],
+                        "art":  "Screen_5",
+                        "kind":  "screen",
+                        "width":  0.416,
+                        "height":  0.216
+                    }
+                ]
+}
