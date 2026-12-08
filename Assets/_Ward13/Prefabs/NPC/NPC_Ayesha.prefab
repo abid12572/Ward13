@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6101899519718626984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5562904170930152493}
+  - component: {fileID: 1528544443437481674}
+  - component: {fileID: 5235284261724243897}
+  m_Layer: 0
+  m_Name: NPC_Ayesha
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5562904170930152493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101899519718626984}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8142878486394963829}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1528544443437481674
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101899519718626984}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.32
+  m_Height: 1.35
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.68, z: 0.12}
+--- !u!114 &5235284261724243897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101899519718626984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1fae0c6c687aca4ba40b73ed482bc03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.NPCInteractable
+  npcId: Ayesha
+  displayName: Ayesha
+  sitting: 1
+  turnSpeed: 4
+  markerOffset: {x: 0, y: 1.7, z: 0}
+--- !u!1001 &8542178035934388382
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5562904170930152493}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_Name
+      value: Ayesha_Visitor_Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 00a46c0846195ca409abdd5af821a1c9, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1725107573633923401}
+  m_SourcePrefab: {fileID: 100100000, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+--- !u!4 &8142878486394963829 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+  m_PrefabInstance: {fileID: 8542178035934388382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8811996889693969871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0be78454f2cc02c49a833f1ee72996c0, type: 3}
+  m_PrefabInstance: {fileID: 8542178035934388382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1725107573633923401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8811996889693969871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d420ff2b1975b044ba9664103748551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.NPCLookAt
+  range: 4.5
+  maxWeight: 0.85
+  bodyWeight: 0.15

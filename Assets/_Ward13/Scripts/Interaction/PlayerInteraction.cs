@@ -103,7 +103,9 @@ public class PlayerInteraction : MonoBehaviour
         {
             Collider candidate = nearbyColliders[i];
             var door = candidate.GetComponentInParent<IInteractable>();
-            if (!IsDoor(door) && !(door is Ward13Interactable wardItem && wardItem.IsAvailable))
+            // Doors, Ward 13 items and the hospital story's NPCs / props are found by standing next to them.
+            if (!IsDoor(door) && !(door is Ward13Interactable wardItem && wardItem.IsAvailable) &&
+                !(door is Ward13.Story.IStoryInteractable))
                 continue;
 
             // The leaf can swing behind the frame, so test a point on its visible face.

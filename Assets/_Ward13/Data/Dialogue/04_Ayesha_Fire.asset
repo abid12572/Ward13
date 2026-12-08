@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb07fd3ad46c774cab46f05b483971f, type: 3}
+  m_Name: 04_Ayesha_Fire
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
+  lines:
+  - speaker: Ayesha
+    text: "Sorry \u2013 I'm waiting for my brother's results. They said twenty minutes. That was two hours ago."
+  - speaker: '{player}'
+    text: Lambi raat hai?
+  - speaker: Ayesha
+    text: My nani was a nurse here, years ago. She never talked about it, except once.
+  - speaker: Ayesha
+    text: She said there was a fire upstairs. A whole ward. And the next week everyone acted like it never happened.
+  - speaker: Ayesha
+    text: Ajeeb baat hai na, itni bari cheez bhool jana?

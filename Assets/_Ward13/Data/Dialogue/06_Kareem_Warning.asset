@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb07fd3ad46c774cab46f05b483971f, type: 3}
+  m_Name: 06_Kareem_Warning
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
+  lines:
+  - speaker: Mr. Kareem
+    text: "Visiting hours are over, beta. Oh \u2013 you're the patient from Room 1."
+  - speaker: '{player}'
+    text: Mr. Rahim said you'd know about Ward 13.
+  - speaker: Mr. Kareem
+    text: (long pause) Rahim bohat bolta hai.
+  - speaker: Mr. Kareem
+    text: Thirty-one years I've sat at this desk. Some things I saw here, I don't talk about.
+  - speaker: Mr. Kareem
+    text: "So listen carefully. If you ever see thirteen appear on that elevator \u2013 don't press it."
+  - speaker: Mr. Kareem
+    text: Ab jao, so jao. Aur darwaza band rakhna.

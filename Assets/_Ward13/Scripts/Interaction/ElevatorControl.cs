@@ -26,6 +26,10 @@ public sealed class ElevatorControl : MonoBehaviour, IInteractable
     private bool cursorVisible;
     private bool transitioning;
 
+    // Hospital level hook (Ward13.Story.ElevatorPanel): decides what floor 13 does in the hospital.
+    // Returns text to show on the panel, or null when it handles the press itself.
+    public static System.Func<string> Floor13Handler;
+
     public bool CanReach(PlayerInteraction player, Vector3 aimHeading)
     {
         if (!isActiveAndEnabled || panel && panel.activeSelf)
@@ -99,6 +103,13 @@ public sealed class ElevatorControl : MonoBehaviour, IInteractable
     {
         if (transitioning || !panel.activeSelf)
             return;
+        if (Floor13Handler != null)
+        {
+            string message = Floor13Handler();
+            if (message != null) floor.text = message;
+            else Close();
+            return;
+        }
         if (!sceneLoader || !Application.CanStreamedLevelBeLoaded("Ward13"))
         {
             floor.text = "FLOOR 13 · UNAVAILABLE";

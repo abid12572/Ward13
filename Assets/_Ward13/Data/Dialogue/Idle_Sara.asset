@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb07fd3ad46c774cab46f05b483971f, type: 3}
+  m_Name: Idle_Sara
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
+  lines:
+  - speaker: Sara
+    text: "Kuch chahiye ho to Nurse Station par hoon. Aur please \u2013 zyada door mat jaana."
