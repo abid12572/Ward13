@@ -3727,9 +3727,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cde7316185e81df49b8e44da6a702647, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawner
-  haiderPrefab: {fileID: 387678044133405103, guid: e1e0453b5b0d15c40b7363348621d976, type: 3}
-  areebaPrefab: {fileID: 3559855683622770485, guid: fc87a1fe7c52f0d4ba1f324352644ab0, type: 3}
-  abidPrefab: {fileID: 8928783143762767400, guid: 8d458caa27a09944892f86b5d166ff72, type: 3}
+  haiderPrefab: {fileID: 363691002881160731, guid: 8d058e103c227254e97e5f2e45358938, type: 3}
+  areebaPrefab: {fileID: 6842995570827957373, guid: 9aaa12a3c4c253c479a28f7fb9c7aeef, type: 3}
+  abidPrefab: {fileID: 8262965013167935336, guid: 2df4217a47d99414b928bd38b4174f82, type: 3}
   spawnPoint: {fileID: 373662289}
   interactionPrompt: {fileID: 1104681714}
 --- !u!4 &844559245

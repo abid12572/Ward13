@@ -19,6 +19,10 @@ public class PlayerSpawner : MonoBehaviour
     {
         GameObject selectedPrefab = null;
 
+        // Playing this scene directly (without the selection screen): use Player 1 so the camera has someone to follow.
+        if (string.IsNullOrEmpty(CharacterSelectionManager.SelectedCharacter))
+            CharacterSelectionManager.SelectedCharacter = "Haider";
+
         if (CharacterSelectionManager.SelectedCharacter == "Haider")
         {
             selectedPrefab = haiderPrefab;
