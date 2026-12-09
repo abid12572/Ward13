@@ -37,7 +37,7 @@ namespace Ward13.EditorTools
         static readonly List<string> log = new List<string>();
 
         // =====================================================================================================
-        [MenuItem("Ward 13/7. Build Hospital Level (NPCs, Story, Easter Eggs)")]
+        [MenuItem("Ward 13/5. Build Hospital Level (NPCs, Story, Easter Eggs)")]
         static void Build()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -45,6 +45,8 @@ namespace Ward13.EditorTools
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
 
             var talks = EnsureDialogues();
+            var sounds = EnsureSounds();
+            var nightProfile = EnsureNightProfile();
             var npcController = EnsureNpcController();
             var p27Controller = EnsureSingleClipController("NPC_Patient27", Mixamo + "/Patient27/Adam_CreepyIdle.fbx");
             // GDD + your notes: Sara and Dr. Malik stand; Rahim, Ayesha and Kareem sit.
@@ -56,7 +58,7 @@ namespace Ward13.EditorTools
                 ["Ayesha"] = BuildNpcPrefab("Ayesha", "Ayesha_Visitor", "Ayesha", true, npcController),
                 ["Kareem"] = BuildNpcPrefab("Kareem", "Kareem_Guard", "Mr. Kareem", true, npcController),
             };
-            var p27Prefab = BuildPatient27Prefab(p27Controller);
+            var p27Prefab = BuildPatient27Prefab(p27Controller, sounds["Whisper"]);
 
             // Rebuild the level root. Objects you moved by hand last time keep their position.
             var saved = new Dictionary<string, (Vector3 p, Quaternion r, Vector3 s)>();
@@ -130,11 +132,29 @@ namespace Ward13.EditorTools
             storyGo.transform.SetParent(root, false);
             var story = storyGo.AddComponent<HospitalStory>();
             var night = storyGo.AddComponent<NightTransition>();
-            storyGo.AddComponent<ElevatorPanel>();
+            var elevatorPanel = storyGo.AddComponent<ElevatorPanel>();
+
+            // ---------------- interface, saved in the scene (edit it in the Inspector) ----------------
+            var ui = Group(root, "UI");
+            DialogueUI.Build(ui);
+            ObjectiveHUD.Build(ui);
+            TitleCard.Build(ui).gameObject.SetActive(false);
+
+            // ---------------- night look + sounds ----------------
+            night.nightVolume = NightTransition.BuildNightVolume(storyGo.transform, nightProfile);
+            night.lightScale = NightLightScale;
+            var hum = new GameObject("Night Hum").AddComponent<AudioSource>();
+            hum.transform.SetParent(storyGo.transform, false);
+            hum.clip = sounds["Hum"];
+            hum.loop = true;
+            hum.playOnAwake = false;
+            hum.volume = 0.22f;
+            hum.spatialBlend = 0f;
+            night.humSource = hum;
             story.sara = sara; story.malik = malik; story.rahim = rahim; story.ayesha = ayesha; story.kareem = kareem;
             story.saraNurseStation = aSaraNs;
             story.night = night;
-            story.bed = bedGo.transform;
+            story.bed = Anchor(anchors, "Bed_Side", new Vector3(spawn.x, 0f, spawn.z), 0f);   // guide line target
             story.opening = talks["00_Opening"];
             story.saraWake = talks["01_Sara_Wake"]; story.saraWard13 = talks["05_Sara_NoWard13"]; story.saraIdle = talks["Idle_Sara"];
             story.malikCheckup = talks["02_Malik_Checkup"]; story.malikWard13 = talks["02b_Malik_Ward13"]; story.malikIdle = talks["Idle_Malik"];
@@ -149,6 +169,17 @@ namespace Ward13.EditorTools
             Transform liftPoint = lift != null ? lift.transform : Anchor(anchors, "ElevatorPoint", new Vector3(10.75f, 1.5f, 19.9f), 0f);
             night.elevatorPoint = liftPoint;
             story.elevatorPoint = liftPoint;
+            var ding = new GameObject("Elevator Ding").AddComponent<AudioSource>();
+            ding.transform.SetParent(storyGo.transform, false);
+            ding.transform.position = liftPoint.position;
+            ding.clip = sounds["Ding"];
+            ding.playOnAwake = false;
+            ding.spatialBlend = 1f;
+            ding.minDistance = 4f;
+            ding.maxDistance = 45f;
+            ding.rolloffMode = AudioRolloffMode.Linear;
+            ding.volume = 0.9f;
+            elevatorPanel.dingSource = ding;
 
             // ---------------- glowing guide line + navmesh ----------------
             var guideGo = new GameObject("GuideLine", typeof(LineRenderer));
@@ -157,7 +188,6 @@ namespace Ward13.EditorTools
             guide.lineMaterial = UnlitMat("GuideLine", new Color(0.35f, 0.95f, 1f));
             guideGo.GetComponent<LineRenderer>().sharedMaterial = guide.lineMaterial;
             guideGo.GetComponent<LineRenderer>().positionCount = 0;      // nothing drawn until the game runs
-            BakeNavMesh(root);
 
             // ---------------- door hints ("Staff only") ----------------
             DoorHint(hints, "MainEntrance", new Vector3(0f, 1.2f, -21.9f), new Vector3(3.4f, 2.4f, 0.15f),
@@ -176,6 +206,16 @@ namespace Ward13.EditorTools
             BuildMenuBoard(eggs);
             BuildPatient27Chart(eggs);
             ApplySaved(saved, eggs, "EasterEggs");
+
+            // ---------------- navmesh for the guide line, then check every story route ----------------
+            BakeNavMesh(root, npcs);
+            CheckRoutes(new (string, Vector3)[]
+            {
+                ("Spawn (bed)", spawn), ("Sara (Room 01)", sara.transform.position), ("Dr. Malik", malik.transform.position),
+                ("Rahim", rahim.transform.position), ("Ayesha", ayesha.transform.position),
+                ("Sara (Nurse Station)", aSaraNs.position), ("Kareem", kareem.transform.position),
+                ("Bed", story.bed.position), ("Elevator", liftPoint.position),
+            }, npcs);
 
             // ---------------- spawner: card order Player 1 / 2 / 3 ----------------
             var spawner = Object.FindFirstObjectByType<PlayerSpawner>();
@@ -327,23 +367,101 @@ namespace Ward13.EditorTools
                 ("Thought", "\"Back in 5 min.\" Dhool dekh ke lagta hai yeh kaafi saal pehle likha tha."));
         }
 
-        static void BakeNavMesh(Transform root)
+        /// <summary>
+        /// Navmesh from the physics colliders (exactly what the player bumps into), with every door leaf and the NPCs
+        /// switched off while baking, so the path goes through doorways and is not blocked by people.
+        /// </summary>
+        static void BakeNavMesh(Transform root, Transform npcs)
         {
-            var navGo = new GameObject("NavMesh (guide line)");
-            navGo.transform.SetParent(root, false);
-            var surface = navGo.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
-            surface.collectObjects = Unity.AI.Navigation.CollectObjects.All;
-            surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.RenderMeshes;
-            surface.layerMask = ~LayerMask.GetMask("Player");
-            surface.BuildNavMesh();
-            const string path = "Assets/_Ward13/Scenes/VerticalSlice/Hospital_V2_NavMesh.asset";
-            if (surface.navMeshData != null)
+            var off = ObjectsToIgnoreForNav(npcs);
+            foreach (var go in off) go.SetActive(false);
+            try
             {
-                AssetDatabase.DeleteAsset(path);
-                AssetDatabase.CreateAsset(surface.navMeshData, path);
-                log.Add("navmesh baked -> " + path);
+                var navGo = new GameObject("NavMesh (guide line)");
+                navGo.transform.SetParent(root, false);
+                var surface = navGo.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
+                surface.collectObjects = Unity.AI.Navigation.CollectObjects.All;
+                surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
+                surface.layerMask = ~LayerMask.GetMask("Player", "UI", "Ignore Raycast");
+
+                // Unity's default agent is 0.5 m wide each side - too wide for a hospital door, so rooms came out
+                // cut off. Bake for a slim agent the size of our players (radius 0.22 m) instead.
+                var settings = UnityEngine.AI.NavMesh.GetSettingsByID(0);
+                settings.agentRadius = 0.22f;
+                settings.agentHeight = 1.7f;
+                settings.agentClimb = 0.3f;
+                settings.agentSlope = 45f;
+                settings.overrideVoxelSize = true;
+                settings.voxelSize = 0.07f;
+                var sources = new List<UnityEngine.AI.NavMeshBuildSource>();
+                var bounds = new Bounds(Vector3.zero, new Vector3(400f, 40f, 400f));
+                UnityEngine.AI.NavMeshBuilder.CollectSources(bounds, surface.layerMask, UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders,
+                    0, new List<UnityEngine.AI.NavMeshBuildMarkup>(), sources);
+                var data = UnityEngine.AI.NavMeshBuilder.BuildNavMeshData(settings, sources, bounds, Vector3.zero, Quaternion.identity);
+                const string path = "Assets/_Ward13/Scenes/VerticalSlice/Hospital_V2_NavMesh.asset";
+                if (data != null)
+                {
+                    data.name = "Hospital_V2_NavMesh";
+                    AssetDatabase.DeleteAsset(path);
+                    AssetDatabase.CreateAsset(data, path);
+                    surface.RemoveData();
+                    surface.navMeshData = data;
+                    surface.AddData();
+                    log.Add($"navmesh baked from {sources.Count} colliders (agent radius 0.22 m, doors open, NPCs ignored) -> {path}");
+                }
+                else log.Add("WARNING: navmesh bake produced nothing");
             }
-            else log.Add("WARNING: navmesh bake produced nothing");
+            finally { foreach (var go in off) go.SetActive(true); }
+        }
+
+        static List<GameObject> ObjectsToIgnoreForNav(Transform npcs)
+        {
+            var list = new List<GameObject>();
+            foreach (var d in Object.FindObjectsByType<DoorInteractable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                if (d.doorPivot) list.Add(d.doorPivot.gameObject);
+            foreach (var d in Object.FindObjectsByType<DoubleDoorInteractable>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (d.leftDoorPivot) list.Add(d.leftDoorPivot.gameObject);
+                if (d.rightDoorPivot) list.Add(d.rightDoorPivot.gameObject);
+            }
+            if (npcs) list.Add(npcs.gameObject);
+            return list.Where(g => g.activeSelf).Distinct().ToList();
+        }
+
+        /// <summary>
+        /// Walks the story in order and checks the guide-line path for each leg: complete or not, and whether any
+        /// straight piece of it passes through a wall (a ray along it at knee and chest height hits something).
+        /// </summary>
+        static void CheckRoutes((string name, Vector3 pos)[] stops, Transform npcs)
+        {
+            var off = ObjectsToIgnoreForNav(npcs);
+            foreach (var go in off) go.SetActive(false);
+            Physics.SyncTransforms();
+            try
+            {
+                var path = new UnityEngine.AI.NavMeshPath();
+                for (int i = 0; i + 1 < stops.Length; i++)
+                {
+                    string leg = $"route {stops[i].name} -> {stops[i + 1].name}: ";
+                    if (!StoryGuide.SampleFloor(stops[i].pos, out var ha) || !StoryGuide.SampleFloor(stops[i + 1].pos, out var hb))
+                    { log.Add(leg + "NO NAVMESH near a stop"); continue; }
+                    UnityEngine.AI.NavMesh.CalculatePath(ha, hb, UnityEngine.AI.NavMesh.AllAreas, path);
+                    var c = path.corners;
+                    float len = 0f;
+                    string wall = null;
+                    for (int k = 0; k + 1 < c.Length; k++)
+                    {
+                        len += Vector3.Distance(c[k], c[k + 1]);
+                        foreach (float h in new[] { 0.5f, 1.2f })
+                            if (wall == null && Physics.Linecast(c[k] + Vector3.up * h, c[k + 1] + Vector3.up * h, out var hit,
+                                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                                wall = $"{hit.collider.name} at {hit.point}";
+                    }
+                    string stop = path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete || c.Length == 0 ? "" : $" (stops at {c[c.Length - 1]})";
+                    log.Add(leg + $"{path.status}{stop}, {c.Length} corners, {len:0.0} m" + (wall != null ? $"  !! passes through {wall}" : "  ok"));
+                }
+            }
+            finally { foreach (var go in off) go.SetActive(true); }
         }
 
         // =====================================================================================================
@@ -355,13 +473,13 @@ namespace Ward13.EditorTools
             Vector3 head = bed ? bed.position - bed.forward * 0.72f : new Vector3(-19.07f, 0f, 16.4f);
             if (!TopAt(bed, head, 1.2f, out var top)) top = head + Vector3.up * 0.7f;
             var root = Prop(parent, "CrackedEgg_InBed", top, bed ? bed.rotation : Quaternion.Euler(0, 90, 0));
-            var egg = Prim(root, PrimitiveType.Sphere, "Egg", new Vector3(0f, 0.05f, 0f), new Vector3(0.1f, 0.13f, 0.1f), Mat("Egg", new Color(0.96f, 0.93f, 0.86f)));
+            var egg = Prim(root, PrimitiveType.Sphere, "Egg", new Vector3(0f, 0.08f, 0f), new Vector3(0.17f, 0.22f, 0.17f), Mat("Egg", new Color(0.96f, 0.93f, 0.86f)));
             egg.localRotation = Quaternion.Euler(80f, 0f, 0f);   // lying on the pillow
             var dark = Mat("EggCrack", new Color(0.15f, 0.12f, 0.1f));
-            Prim(root, PrimitiveType.Cube, "Crack1", new Vector3(0.02f, 0.1f, -0.02f), new Vector3(0.006f, 0.004f, 0.05f), dark).localRotation = Quaternion.Euler(0, 35, 0);
-            Prim(root, PrimitiveType.Cube, "Crack2", new Vector3(-0.015f, 0.1f, 0.01f), new Vector3(0.006f, 0.004f, 0.04f), dark).localRotation = Quaternion.Euler(0, -40, 0);
-            Prim(root, PrimitiveType.Cube, "TinyBlanket", new Vector3(0f, 0.035f, 0.07f), new Vector3(0.2f, 0.03f, 0.13f), Mat("TinyBlanket", new Color(0.35f, 0.55f, 0.85f)));
-            EasterEgg(root, new Vector3(0f, 0.06f, 0f), new Vector3(0.3f, 0.15f, 0.3f),
+            Prim(root, PrimitiveType.Cube, "Crack1", new Vector3(0.03f, 0.165f, -0.03f), new Vector3(0.01f, 0.006f, 0.08f), dark).localRotation = Quaternion.Euler(0, 35, 0);
+            Prim(root, PrimitiveType.Cube, "Crack2", new Vector3(-0.025f, 0.165f, 0.015f), new Vector3(0.01f, 0.006f, 0.07f), dark).localRotation = Quaternion.Euler(0, -40, 0);
+            Prim(root, PrimitiveType.Cube, "TinyBlanket", new Vector3(0f, 0.05f, 0.11f), new Vector3(0.32f, 0.05f, 0.2f), Mat("TinyBlanket", new Color(0.35f, 0.55f, 0.85f)));
+            EasterEgg(root, new Vector3(0f, 0.1f, 0f), new Vector3(0.4f, 0.25f, 0.4f),
                 ("Thought", "Patient: Egg. Condition: cracked. Prognosis: scrambled."));
         }
 
@@ -376,8 +494,8 @@ namespace Ward13.EditorTools
 
         static void BuildTeamPhoto(Transform parent)
         {
-            // Staff room, back wall.
-            WallProp(parent, "TeamPhoto_StaffRoom", new Vector3(10.3f, 0f, -20.5f), Vector3.back, 1.65f, out var root);
+            // Elevator lobby, the wall opposite Kareem's desk.
+            WallProp(parent, "TeamPhoto_ElevatorLobby", new Vector3(11.8f, 0f, 15.4f), Vector3.right, 1.65f, out var root);
             Prim(root, PrimitiveType.Cube, "Frame", Vector3.zero, new Vector3(0.72f, 0.52f, 0.03f), Mat("Frame", new Color(0.25f, 0.16f, 0.1f)));
             Prim(root, PrimitiveType.Cube, "Photo", new Vector3(0f, 0f, -0.016f), new Vector3(0.64f, 0.44f, 0.005f), Mat("Photo", new Color(0.85f, 0.8f, 0.68f)));
             Text3D(root, "Caption", "<b>EMPLOYEE OF THE MONTH</b>\n<size=70%>Abid  ·  Areeba  ·  Haider</size>", new Vector2(0.6f, 0.38f),
@@ -403,11 +521,12 @@ namespace Ward13.EditorTools
 
         static void BuildDuck(Transform parent)
         {
-            // Storage room, on a shelf of the first shelving unit.
-            var shelf = FindByName("K1_HV2_SupplyShelving");
-            Vector3 at = shelf ? shelf.position + shelf.right * 0.1f : new Vector3(16.05f, 0f, -16.0f);
-            if (!TopAt(shelf, at, 1.5f, out var top)) top = at + Vector3.up * 1.33f;
-            var root = Prop(parent, "MaskedDuck_Storage", top, shelf ? shelf.rotation : Quaternion.Euler(0, 90, 0));
+            // Reception counter, next to the "Back in 5 min" sign.
+            var counter = FindByName("R1_HV2_ReceptionCounter");
+            var cb = counter ? RendererBounds(counter) : new Bounds(new Vector3(-3.65f, 0f, -15.5f), Vector3.one);
+            Vector3 at = new Vector3(cb.max.x - 0.2f, 0f, cb.min.z + 0.35f);
+            if (!TopAt(counter, at, 1.5f, out var top)) top = at + Vector3.up * 1.05f;
+            var root = Prop(parent, "MaskedDuck_Reception", top, Quaternion.Euler(0, 90, 0));
             var yellow = Mat("Duck", new Color(1f, 0.85f, 0.1f));
             Prim(root, PrimitiveType.Sphere, "Body", new Vector3(0f, 0.05f, 0f), new Vector3(0.14f, 0.1f, 0.17f), yellow);
             Prim(root, PrimitiveType.Sphere, "Head", new Vector3(0f, 0.13f, 0.05f), new Vector3(0.09f, 0.09f, 0.09f), yellow);
@@ -423,8 +542,8 @@ namespace Ward13.EditorTools
 
         static void BuildMenuBoard(Transform parent)
         {
-            // Staff room, on the wall beside the door.
-            WallProp(parent, "CanteenMenu_StaffRoom", new Vector3(9.6f, 0f, -12.5f), Vector3.forward, 1.6f, out var root);
+            // Waiting area, on the wall above the benches (where Ayesha sits).
+            WallProp(parent, "CanteenMenu_WaitingArea", new Vector3(5.5f, 0f, -16.4f), Vector3.right, 1.75f, out var root);
             Prim(root, PrimitiveType.Cube, "Board", Vector3.zero, new Vector3(0.9f, 0.62f, 0.03f), Mat("Chalkboard", new Color(0.08f, 0.12f, 0.1f)));
             Text3D(root, "Menu", "<b>STAFF CANTEEN</b>\nToday's special: Daal Chawal\nChai: Rs 40\nWard 13 delivery: <color=#E05545>unavailable</color>",
                 new Vector2(0.82f, 0.54f), new Vector3(0f, 0f, -0.017f), new Color(0.92f, 0.92f, 0.88f), 0.6f);
@@ -465,7 +584,7 @@ namespace Ward13.EditorTools
         }
 
         // =====================================================================================================
-        [MenuItem("Ward 13/8. Selection Cards - Player 1, 2, 3")]
+        [MenuItem("Ward 13/6. Selection Cards - Player 1, 2, 3")]
         static void RenameCards()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -579,6 +698,67 @@ namespace Ward13.EditorTools
         }
 
         // =====================================================================================================
+        // Sounds (WAV files) and the night look (Volume profile asset)
+        const string AudioDir = "Assets/_Ward13/Audio/Story";
+        const string NightProfilePath = "Assets/_Ward13/Settings/Story/W13_NightProfile.asset";
+        const float NightExposure = -0.8f;     // colour-grade darkening at night
+        const float NightLightScale = 0.32f;   // lights away from the elevator keep 32% of their brightness
+
+        /// <summary>Saves the ding, hum and whisper as WAV files (once) and returns the imported clips.</summary>
+        static Dictionary<string, AudioClip> EnsureSounds()
+        {
+            EnsureFolder(AudioDir);
+            var result = new Dictionary<string, AudioClip>();
+            foreach (var (name, samples) in new (string, System.Func<float[]>)[]
+                     { ("Ding", Ward13Audio.DingSamples), ("Hum", Ward13Audio.HumSamples), ("Whisper", Ward13Audio.WhisperSamples) })
+            {
+                string path = $"{AudioDir}/W13_{name}.wav";
+                if (AssetDatabase.LoadAssetAtPath<AudioClip>(path) == null)
+                {
+                    WriteWav(Path.GetFullPath(path), samples(), Ward13Audio.Rate);
+                    AssetDatabase.ImportAsset(path);
+                    log.Add("sound saved " + path);
+                }
+                result[name] = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+            }
+            return result;
+        }
+
+        static void WriteWav(string file, float[] samples, int rate)
+        {
+            using (var w = new BinaryWriter(File.Create(file)))
+            {
+                int bytes = samples.Length * 2;
+                w.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); w.Write(36 + bytes);
+                w.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt ")); w.Write(16); w.Write((short)1); w.Write((short)1);
+                w.Write(rate); w.Write(rate * 2); w.Write((short)2); w.Write((short)16);
+                w.Write(System.Text.Encoding.ASCII.GetBytes("data")); w.Write(bytes);
+                foreach (float f in samples) w.Write((short)(Mathf.Clamp(f, -1f, 1f) * 32767f));
+            }
+        }
+
+        /// <summary>Night colour grade + vignette as a Volume Profile asset (open it to tweak the night look).</summary>
+        static UnityEngine.Rendering.VolumeProfile EnsureNightProfile()
+        {
+            var profile = AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(NightProfilePath);
+            if (profile != null)
+            {
+                // Night darkness (tested 9 Dec: -1.4 was too dark to see the player). Edit here or in the asset.
+                if (profile.TryGet(out UnityEngine.Rendering.Universal.ColorAdjustments grade)) grade.postExposure.Override(NightExposure);
+                EditorUtility.SetDirty(profile);
+                return profile;
+            }
+            EnsureFolder(Path.GetDirectoryName(NightProfilePath).Replace('\\', '/'));
+            profile = NightTransition.MakeNightProfile();
+            if (profile.TryGet(out UnityEngine.Rendering.Universal.ColorAdjustments g)) g.postExposure.Override(NightExposure);
+            AssetDatabase.CreateAsset(profile, NightProfilePath);
+            foreach (var comp in profile.components) { comp.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy; AssetDatabase.AddObjectToAsset(comp, profile); }
+            AssetDatabase.SaveAssets();
+            log.Add("night profile saved " + NightProfilePath);
+            return profile;
+        }
+
+        // =====================================================================================================
         // Animator controllers + prefabs
         const string StandingTalkClip = Mixamo + "/NPC/NPC_TalkingStanding.fbx";
 
@@ -679,6 +859,8 @@ namespace Ward13.EditorTools
             npc.displayName = display;
             npc.sitting = sitting;
             npc.markerOffset = new Vector3(0f, sitting ? 1.7f : 2.15f, 0f);
+            npc.marker = NPCInteractable.BuildMarker(root.transform);
+            npc.marker.localPosition = npc.markerOffset;
 
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
             visual.name = folder + "_Model";
@@ -698,7 +880,7 @@ namespace Ward13.EditorTools
             return prefab;
         }
 
-        static GameObject BuildPatient27Prefab(AnimatorController controller)
+        static GameObject BuildPatient27Prefab(AnimatorController controller, AudioClip whisper)
         {
             var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{Chars}/Patient27_Adam/Patient27_Adam_rigged.fbx");
             if (model == null) { log.Add("MISSING model Patient27_Adam"); return null; }
@@ -709,7 +891,15 @@ namespace Ward13.EditorTools
             if (anim == null) anim = visual.AddComponent<Animator>();
             anim.runtimeAnimatorController = controller;
             anim.applyRootMotion = false;
-            root.AddComponent<Patient27Glimpse>();
+            var glimpse = root.AddComponent<Patient27Glimpse>();
+            var src = new GameObject("Whisper").AddComponent<AudioSource>();
+            src.transform.SetParent(root.transform, false);
+            src.transform.localPosition = new Vector3(0f, 1.6f, 0f);
+            src.clip = whisper;
+            src.playOnAwake = false;
+            src.spatialBlend = 1f;
+            src.volume = 0.9f;
+            glimpse.whisperSource = src;
             string path = $"{NpcPrefabDir}/Patient27_Glimpse.prefab";
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
@@ -832,13 +1022,18 @@ namespace Ward13.EditorTools
             c.isEasterEgg = true;
             var lg = new GameObject("Glow").AddComponent<Light>();
             lg.transform.SetParent(root, false);
-            lg.transform.localPosition = center + Vector3.up * 0.25f;
+            lg.transform.localPosition = center + Vector3.up * 0.3f;
             lg.type = LightType.Point;
-            lg.range = 1.3f;
-            lg.intensity = 1.2f;
-            lg.color = new Color(1f, 0.85f, 0.5f);
+            lg.range = 1.5f;
+            lg.intensity = 1.5f;
+            lg.color = new Color(1f, 0.82f, 0.45f);
             lg.shadows = LightShadows.None;
             c.glow = lg;
+            // Twinkling star above the egg (faces the camera while playing), hidden once found.
+            var star = Text3D(root, "Sparkle", "<b>*</b>", new Vector2(0.4f, 0.4f), center + Vector3.up * 0.35f, new Color32(255, 214, 90, 255), 3f);
+            star.enableAutoSizing = false;
+            star.fontSize = 3f;
+            c.sparkle = star.transform;
         }
 
         static TextMeshPro Text3D(Transform parent, string name, string text, Vector2 size, Vector3 localPos, Color color, float maxFont)

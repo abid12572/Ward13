@@ -48,9 +48,6 @@ namespace Ward13.Story
 
         bool saraWakeDone, malikDone, malikWard13Done, rahimDone, ayeshaDone, saraWardDone, kareemDone;
         bool saraMoved, talkBusy;
-        TextMeshProUGUI objectiveText;
-        CanvasGroup objectiveGroup;
-        string currentObjective;
 
         public bool RumoursHeard => rahimDone && ayeshaDone;
 
@@ -58,7 +55,6 @@ namespace Ward13.Story
         {
             Instance = this;
             IsNight = false;
-            BuildObjectiveHud();
         }
 
         void OnDestroy() { if (Instance == this) Instance = null; }
@@ -161,6 +157,17 @@ namespace Ward13.Story
             if (night != null) StartCoroutine(night.Run(this));
         }
 
+        /// <summary>Testing / demo shortcut: marks every conversation as done and starts the night.
+        /// Right-click the HospitalStory component in Play mode, or Ward 13 > Tools > QA Skip To Night.</summary>
+        [ContextMenu("QA: Skip To Night")]
+        public void SkipToNight()
+        {
+            if (!Application.isPlaying || IsNight) return;
+            saraWakeDone = malikDone = malikWard13Done = rahimDone = ayeshaDone = saraWardDone = kareemDone = true;
+            saraMoved = true;
+            TryRest();
+        }
+
         /// <summary>Called by NightTransition once it is night.</summary>
         public void OnNightStarted() => Refresh();
 
@@ -205,120 +212,12 @@ namespace Ward13.Story
             CurrentTarget = pick ? pick.transform : null;
         }
 
-        void SetObjective(string text)
-        {
-            if (text == currentObjective) return;
-            currentObjective = text;
-            objectiveText.text = text;
-            StopCoroutine(nameof(FlashObjective));
-            StartCoroutine(nameof(FlashObjective));
-        }
-
-        IEnumerator FlashObjective()
-        {
-            for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime * 2f)
-            {
-                objectiveGroup.alpha = t;
-                yield return null;
-            }
-            objectiveGroup.alpha = 1f;
-        }
-
-        void BuildObjectiveHud()
-        {
-            var go = new GameObject("Ward13_ObjectiveHUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
-            go.transform.SetParent(transform, false);
-            go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            go.GetComponent<Canvas>().sortingOrder = 20;
-            var scaler = go.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
-            objectiveGroup = go.GetComponent<CanvasGroup>();
-            objectiveGroup.alpha = 0f;
-            objectiveGroup.blocksRaycasts = false;
-
-            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
-            var rt = (RectTransform)panel.transform;
-            rt.SetParent(go.transform, false);
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(36f, -36f);
-            rt.sizeDelta = new Vector2(640f, 110f);
-            var img = panel.GetComponent<Image>();
-            img.color = new Color(0.02f, 0.04f, 0.05f, 0.6f);
-            img.raycastTarget = false;
-
-            var head = NewText(rt, "Heading", 20, new Vector2(18, -10), new Vector2(600, 26));
-            head.text = "OBJECTIVE";
-            head.color = new Color32(242, 196, 92, 255);
-            head.fontStyle = FontStyles.Bold;
-            objectiveText = NewText(rt, "Objective", 27, new Vector2(18, -38), new Vector2(610, 66));
-        }
-
-        static TextMeshProUGUI NewText(RectTransform parent, string name, float size, Vector2 pos, Vector2 sizeDelta)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-            var rt = (RectTransform)go.transform;
-            rt.SetParent(parent, false);
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = sizeDelta;
-            var t = go.GetComponent<TextMeshProUGUI>();
-            t.fontSize = size;
-            t.raycastTarget = false;
-            t.textWrappingMode = TextWrappingModes.Normal;
-            return t;
-        }
+        void SetObjective(string text) => ObjectiveHUD.Instance.SetObjective(text);
 
         static bool IsVisible(GameObject go)
         {
             foreach (var r in go.GetComponentsInChildren<Renderer>()) if (r.isVisible) return true;
             return false;
         }
-    }
-
-    /// <summary>Full-screen text drawn above Abid's ScreenFader (used for the time cards and the end card).</summary>
-    public class TitleCard : MonoBehaviour
-    {
-        TextMeshProUGUI text;
-        public TextMeshProUGUI Text => text;
-
-        public static TitleCard Show(string message, float alpha, float size = 64f)
-        {
-            var go = new GameObject("Ward13_TitleCard", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-            go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            go.GetComponent<Canvas>().sortingOrder = 32010;   // above ScreenFader (32000)
-            var scaler = go.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
-            var card = go.AddComponent<TitleCard>();
-            var t = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            var rt = (RectTransform)t.transform;
-            rt.SetParent(go.transform, false);
-            rt.anchorMin = new Vector2(0.1f, 0.1f); rt.anchorMax = new Vector2(0.9f, 0.9f);
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-            card.text = t.GetComponent<TextMeshProUGUI>();
-            card.text.alignment = TextAlignmentOptions.Center;
-            card.text.fontSize = size;
-            card.text.textWrappingMode = TextWrappingModes.Normal;
-            card.text.text = message;
-            card.text.alpha = alpha;
-            card.text.raycastTarget = false;
-            return card;
-        }
-
-        public IEnumerator FadeText(float to, float seconds)
-        {
-            float from = text.alpha;
-            for (float t = 0f; t < seconds; t += Time.unscaledDeltaTime)
-            {
-                text.alpha = Mathf.Lerp(from, to, t / seconds);
-                yield return null;
-            }
-            text.alpha = to;
-        }
-
-        public void Close() => Destroy(gameObject);
     }
 }

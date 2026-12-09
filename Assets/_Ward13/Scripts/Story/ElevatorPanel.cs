@@ -22,8 +22,10 @@ namespace Ward13.Story
             "<size=150%><color=#C0392B><b>WARD 13</b></color></size>\n<size=70%>Under development</size>\n\n" +
             "<size=55%>Abhi 60% bana hai – 100% hone ka intezar karein to see what's inside…\n\n<i>Kareem ne mana kiya tha na?</i></size>";
 
+        [Tooltip("AudioSource at the elevator that plays the ding at night.")]
+        public AudioSource dingSource;
+
         static ElevatorPanel instance;
-        AudioSource dingSource;
         GameObject floor13Button, modal;
         float nextDing;
         bool thoughtShown, ending, nightApplied;
@@ -46,15 +48,18 @@ namespace Ward13.Story
 
         void Start()
         {
-            var lift = FindFirstObjectByType<ElevatorControl>();
-            dingSource = new GameObject("Elevator Ding").AddComponent<AudioSource>();
-            dingSource.transform.position = lift ? lift.transform.position : transform.position;
-            dingSource.clip = Ward13Audio.Ding;
-            dingSource.spatialBlend = 1f;
-            dingSource.minDistance = 4f;
-            dingSource.maxDistance = 45f;
-            dingSource.rolloffMode = AudioRolloffMode.Linear;
-            dingSource.volume = 0.9f;
+            if (dingSource == null)
+            {
+                var lift = FindFirstObjectByType<ElevatorControl>();
+                dingSource = new GameObject("Elevator Ding").AddComponent<AudioSource>();
+                dingSource.transform.position = lift ? lift.transform.position : transform.position;
+                dingSource.spatialBlend = 1f;
+                dingSource.minDistance = 4f;
+                dingSource.maxDistance = 45f;
+                dingSource.rolloffMode = AudioRolloffMode.Linear;
+                dingSource.volume = 0.9f;
+            }
+            if (dingSource.clip == null) dingSource.clip = Ward13Audio.Ding;
 
             // Abid's 3D cabin labels: the "13" button label is hidden by day; the floor indicator shows 13 at night.
             foreach (var t in FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
@@ -105,6 +110,10 @@ namespace Ward13.Story
                 DialogueUI.Instance.Thought(panelThought, 4f);
             }
         }
+
+        /// <summary>Testing / demo shortcut: acts as if 13 was pressed (at night this plays the ending).</summary>
+        [ContextMenu("QA: Press 13")]
+        public void Press13() { if (Application.isPlaying) HandleFloor13(); }
 
         /// <summary>ElevatorControl asks this when 13 is pressed. Text = show on the panel; null = we handle it.</summary>
         string HandleFloor13()

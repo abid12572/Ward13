@@ -24,6 +24,10 @@ namespace Ward13.Story
         [TextArea] public string timeCard = "3:13 AM";
         [Tooltip("Lines shown just after waking at night.")]
         public DialogueData wakeThought;
+        [Tooltip("Global Volume with the night colour grade + vignette (weight goes 0 -> 1 at night).")]
+        public Volume nightVolume;
+        [Tooltip("Looping electrical hum, starts at night.")]
+        public AudioSource humSource;
 
         public IEnumerator Run(HospitalStory story)
         {
@@ -65,10 +69,35 @@ namespace Ward13.Story
             RenderSettings.reflectionIntensity *= 0.4f;
 
             // Colour grade: darker, colder, a vignette. Works even where the lighting is baked.
-            var vol = new GameObject("Ward13_NightVolume").AddComponent<Volume>();
-            vol.transform.SetParent(transform, false);
+            if (nightVolume == null) nightVolume = BuildNightVolume(transform);
+            nightVolume.weight = 1f;
+            if (Camera.main) Camera.main.GetUniversalAdditionalCameraData().renderPostProcessing = true;
+
+            if (humSource == null)
+            {
+                humSource = gameObject.AddComponent<AudioSource>();
+                humSource.loop = true;
+                humSource.volume = 0.22f;
+            }
+            if (humSource.clip == null) humSource.clip = Ward13Audio.Hum;
+            humSource.Play();
+        }
+
+        /// <summary>Night Volume with its own profile. The setup tool saves the profile as an asset instead.</summary>
+        public static Volume BuildNightVolume(Transform parent, VolumeProfile profile = null)
+        {
+            var vol = new GameObject("Night Volume").AddComponent<Volume>();
+            vol.transform.SetParent(parent, false);
             vol.isGlobal = true;
             vol.priority = 100f;
+            vol.weight = 0f;
+            if (profile == null) profile = MakeNightProfile();
+            vol.sharedProfile = profile;
+            return vol;
+        }
+
+        public static VolumeProfile MakeNightProfile()
+        {
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             var grade = profile.Add<ColorAdjustments>(true);
             grade.postExposure.Override(-1.4f);
@@ -77,15 +106,7 @@ namespace Ward13.Story
             var vig = profile.Add<Vignette>(true);
             vig.intensity.Override(0.42f);
             vig.smoothness.Override(0.5f);
-            vol.sharedProfile = profile;
-            if (Camera.main) Camera.main.GetUniversalAdditionalCameraData().renderPostProcessing = true;
-
-            var hum = gameObject.AddComponent<AudioSource>();
-            hum.clip = Ward13Audio.Hum;
-            hum.loop = true;
-            hum.volume = 0.22f;
-            hum.spatialBlend = 0f;
-            hum.Play();
+            return profile;
         }
     }
 }

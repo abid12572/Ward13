@@ -23,8 +23,10 @@ namespace Ward13.Story
         static readonly int TalkId = Animator.StringToHash("Talk");
         static readonly int SitId = Animator.StringToHash("Sit");
 
+        [Tooltip("Floating \"!\" shown when this is the person to talk to next (child object TalkMarker).")]
+        public Transform marker;
+
         Animator anim;
-        Transform marker;
         Transform faceTarget;
         bool markerOn;
 
@@ -33,7 +35,8 @@ namespace Ward13.Story
         void Awake()
         {
             anim = GetComponentInChildren<Animator>();
-            BuildMarker();
+            if (marker == null) marker = BuildMarker(transform);
+            marker.gameObject.SetActive(false);
         }
 
         void Start()
@@ -87,10 +90,11 @@ namespace Ward13.Story
             if (cam) marker.rotation = Quaternion.LookRotation(marker.position - cam.transform.position);
         }
 
-        void BuildMarker()
+        /// <summary>Builds the "!" marker. Used by the setup tool (saved in the NPC prefab) and as a fallback.</summary>
+        public static Transform BuildMarker(Transform parent)
         {
             var go = new GameObject("TalkMarker");
-            go.transform.SetParent(transform, false);
+            go.transform.SetParent(parent, false);
             var t = go.AddComponent<TextMeshPro>();
             t.text = "!";
             t.fontSize = 5f;
@@ -98,8 +102,8 @@ namespace Ward13.Story
             t.alignment = TextAlignmentOptions.Center;
             t.color = new Color32(255, 205, 80, 255);
             t.rectTransform.sizeDelta = new Vector2(1f, 1f);
-            marker = go.transform;
             go.SetActive(false);
+            return go.transform;
         }
     }
 }

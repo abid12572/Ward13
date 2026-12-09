@@ -20,20 +20,37 @@ namespace Ward13.Story
         static readonly Color HintColor = new Color32(140, 205, 196, 255);
 
         static DialogueUI instance;
-        public static DialogueUI Instance { get { if (instance == null) instance = Create(); return instance; } }
+        public static DialogueUI Instance
+        {
+            get
+            {
+                if (instance == null) instance = FindFirstObjectByType<DialogueUI>(FindObjectsInactive.Include);
+                if (instance == null) instance = Build(null);
+                return instance;
+            }
+        }
         public static bool IsOpen => instance != null && instance.open;
 
-        GameObject box, thoughtBox;
-        TextMeshProUGUI nameText, lineText, continueText, thoughtText;
+        [SerializeField] GameObject box, thoughtBox;
+        [SerializeField] TextMeshProUGUI nameText, lineText, continueText, thoughtText;
         readonly List<DialogueLine> lines = new List<DialogueLine>();
         Action onDone;
         bool open;
         int index;
         float shown, inputDelay, thoughtTimer;
 
-        static DialogueUI Create()
+        void Awake()
         {
-            var go = new GameObject("Ward13_DialogueUI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            instance = this;
+            if (box) box.SetActive(false);
+            if (thoughtBox) thoughtBox.SetActive(false);
+        }
+
+        /// <summary>Builds the dialogue canvas. Used by the setup tool (saved in the scene as UI_Dialogue) and as a fallback.</summary>
+        public static DialogueUI Build(Transform parent)
+        {
+            var go = new GameObject("UI_Dialogue", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+            go.transform.SetParent(parent, false);
             var canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 40;
@@ -42,11 +59,11 @@ namespace Ward13.Story
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
             var ui = go.AddComponent<DialogueUI>();
-            ui.Build();
+            ui.BuildChildren();
             return ui;
         }
 
-        void Build()
+        void BuildChildren()
         {
             // Caption box: bottom centre, 60% of the screen wide.
             box = Panel(transform, "Dialogue Box", new Color(0.03f, 0.05f, 0.06f, 0.86f),

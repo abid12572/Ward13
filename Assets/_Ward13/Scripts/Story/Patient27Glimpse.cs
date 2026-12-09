@@ -11,6 +11,8 @@ namespace Ward13.Story
     {
         public float vanishDistance = 8f;
         public float flickerRadius = 7f;
+        [Tooltip("Whisper played when he vanishes.")]
+        public AudioSource whisperSource;
 
         Transform player;
         bool gone;
@@ -26,7 +28,12 @@ namespace Ward13.Story
         IEnumerator Vanish()
         {
             gone = true;
-            AudioSource.PlayClipAtPoint(Ward13Audio.Whisper, transform.position + Vector3.up * 1.6f, 0.9f);
+            if (whisperSource != null && whisperSource.clip != null)
+            {
+                whisperSource.transform.SetParent(null, true);   // keep playing after he is gone
+                whisperSource.Play();
+            }
+            else AudioSource.PlayClipAtPoint(Ward13Audio.Whisper, transform.position + Vector3.up * 1.6f, 0.9f);
             var lights = new System.Collections.Generic.List<(Light l, float i)>();
             foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
                 if (l.type != LightType.Directional && (l.transform.position - transform.position).sqrMagnitude < flickerRadius * flickerRadius)

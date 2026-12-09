@@ -47,11 +47,9 @@ namespace Ward13.Story
             if (player == null) { var p = PlayerFreeze.FindPlayer(); if (p) player = p.transform; }
             if (target == null || player == null || DialogueUI.IsOpen || PlayerFreeze.Frozen) { line.positionCount = 0; return; }
 
-            Vector3 from = player.position, to = target.position;
-            if (Vector3.Distance(Flat(from), Flat(to)) < hideWhenCloserThan) { line.positionCount = 0; return; }
-            if (!NavMesh.SamplePosition(from, out var a, 2.5f, NavMesh.AllAreas) ||
-                !NavMesh.SamplePosition(to, out var b, 2.5f, NavMesh.AllAreas) ||
-                !NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, path) || path.corners.Length < 2)
+            if (Vector3.Distance(Flat(player.position), Flat(target.position)) < hideWhenCloserThan) { line.positionCount = 0; return; }
+            if (!SampleFloor(player.position, out var a) || !SampleFloor(target.position, out var b) ||
+                !NavMesh.CalculatePath(a, b, NavMesh.AllAreas, path) || path.corners.Length < 2)
             {
                 line.positionCount = 0;
                 return;
@@ -65,5 +63,25 @@ namespace Ward13.Story
         }
 
         static Vector3 Flat(Vector3 v) { v.y = 0f; return v; }
+        /// <summary>
+        /// Nearest navmesh point on the FLOOR near p. Bed and desk tops are tiny separate navmesh islands, so a point
+        /// on them is skipped and the search widens in a ring around p until it finds floor (y close to 0).
+        /// </summary>
+        public static bool SampleFloor(Vector3 p, out Vector3 result)
+        {
+            p.y = 0.05f;   // the hospital is a single floor
+            foreach (float r in new[] { 0f, 0.5f, 0.9f, 1.3f, 1.8f })
+                for (int k = 0; k < (r == 0f ? 1 : 12); k++)
+                {
+                    Vector3 q = p + Quaternion.Euler(0f, k * 30f, 0f) * Vector3.forward * r;
+                    if (NavMesh.SamplePosition(q, out var hit, 0.6f, NavMesh.AllAreas) && hit.position.y < 0.2f)
+                    {
+                        result = hit.position;
+                        return true;
+                    }
+                }
+            result = p;
+            return false;
+        }
     }
 }
