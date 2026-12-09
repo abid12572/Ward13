@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1260" viewBox="0 0 1450 1260" role="img" aria-labelledby="title desc">
+<title id="title">Ward 13 Hospital V2 annotated top-down floor plan</title>
+<desc id="desc">Proposed Phase 6.4 to 6.6 plan with north at the top, room dimensions, circulation, and numbered door and window bays.</desc>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#18323a}.label{text-anchor:middle;font-size:15px;font-weight:650}.small{font-size:12px;font-weight:500;fill:#405a60}.section{font-size:16px;font-weight:700}.tag{text-anchor:middle;font-size:11px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px}.note{font-size:14px}.room{fill:#dfebef;stroke:#263d43;stroke-width:3;stroke-linejoin:round}.proposal{fill:#fae9d2;stroke:#263d43;stroke-width:3}.zone{fill:#f3e5cc;stroke:#a77935;stroke-width:2;stroke-dasharray:6 5}.area{fill:#e5f2e9;stroke:#6c9a82;stroke-width:1.5;stroke-dasharray:6 5}.shell{fill:none;stroke:#263d43;stroke-width:5}.doorhalo,.windowhalo{stroke:#fff;stroke-width:8}.door{stroke:#bf5a22;stroke-width:5}.window{stroke:#287d9d;stroke-width:5}.route{fill:none;stroke:#579278;stroke-width:2;stroke-dasharray:5 6}.dim{stroke:#7a8a8d;stroke-width:1}.guide{stroke:#a77935;stroke-width:2;stroke-dasharray:6 5}.chase{fill:#ede7df;stroke:#263d43;stroke-width:3}
+</style>
+<rect width="1450" height="1260" fill="#fafbf9"/>
+<text x="106" y="50" style="font-size:32px;font-weight:700">Hospital V2 floor plan</text>
+<text x="107" y="79" class="note">Ward 13 · Phases 6.4–6.6 · Proposed for approval · All measurements in metres</text>
+<line class="dim" x1="108" y1="126.10000000000002" x2="1028" y2="126.10000000000002"/><text class="label" x="568" y="120.35000000000002">40 m</text>
+<line class="dim" x1="80.40000000000003" y1="1179.5" x2="80.40000000000003" y2="144.5"/><text class="label" x="70" y="662" transform="rotate(-90 70 662)">45 m</text>
+<rect class="area" x="108" y="144.5" width="920" height="1035"/>
+<polygon class="zone" points="108,1179.5 752,1179.5 752,915 441.5,915 441.5,1053 108,1053"/>
+<rect class="zone" x="441.5" y="915" width="310.5" height="264.5"/>
+<rect class="zone" x="447.25" y="938" width="92" height="138"/>
+<rect class="zone" x="671.5" y="938" width="74.75" height="184"/>
+<rect class="room" x="108" y="144.5" width="299" height="218.5"/><text class="label" x="257.5" y="248">Patient Room 1<tspan class="small" x="257.5" dy="18">13 × 9.5 m</tspan></text>
+<polygon class="room" points="108,558.5 407,558.5 407,443.5 328.79999999999995,443.5 328.79999999999995,363 108,363"/><text class="label" x="223" y="459.6">Patient Room 2<tspan class="small" x="223" dy="18">13 × 8.5 m nominal</tspan></text>
+<rect class="room" x="108" y="558.5" width="218.5" height="172.5"/><text class="label" x="217.25" y="643.6">Patient lounge<tspan class="small" x="217.25" dy="18">9.5 × 7.5 m</tspan></text>
+<rect class="room" x="361" y="593" width="149.5" height="138"/><text class="label" x="435.75" y="657.4">Nurse station<tspan class="small" x="435.75" dy="18">6.5 × 6 m</tspan></text>
+<rect class="room" x="407" y="144.5" width="345" height="218.5"/><text class="label" x="579.5" y="248">Treatment room<tspan class="small" x="579.5" dy="18">15 × 9.5 m</tspan></text>
+<rect class="room" x="752" y="144.5" width="126.5" height="218.5"/><text class="label" x="815.25" y="248">Elevator lobby<tspan class="small" x="815.25" dy="18">5.5 × 9.5 m</tspan></text>
+<rect class="room" x="878.5" y="144.5" width="149.5" height="218.5"/><text class="label" x="953.25" y="248">Stairwell reserve<tspan class="small" x="953.25" dy="18">6.5 × 9.5 m</tspan></text>
+<rect class="room" x="809.5" y="455" width="218.5" height="184"/><text class="label" x="918.75" y="540.1">Consultation<tspan class="small" x="918.75" dy="18">9.5 × 8 m</tspan></text>
+<rect class="room" x="809.5" y="639" width="218.5" height="184"/><text class="label" x="918.75" y="733.3">Examination<tspan class="small" x="918.75" dy="18">9.5 × 8 m</tspan></text>
+<rect class="proposal" x="108" y="823" width="299" height="230"/><text class="label" x="257.5" y="938">Emergency<tspan class="small" x="257.5" dy="18">13 × 10 m · proposed</tspan></text>
+<rect class="proposal" x="752" y="915" width="172.5" height="264.5"/><text class="label" x="838.25" y="1062.2">Staff area<tspan class="small" x="838.25" dy="18">7.5 × 11.5 m · proposed</tspan></text>
+<rect class="proposal" x="924.5" y="915" width="103.5" height="264.5"/><text class="label" x="976.25" y="1062.2">Storage<tspan class="small" x="976.25" dy="18">4.5 × 11.5 m · proposed</tspan></text>
+<rect class="chase" x="326.5" y="593" width="34.5" height="138"/>
+<polyline class="route" points="568,1172.6 591,1076 591,915 591,409 982,409"/>
+<polyline class="route" points="591,409 367.9,409 367.9,367.59999999999997"/>
+<polyline class="route" points="591,524 418.5,524"/>
+<polyline class="route" points="591,777 223,777"/>
+<polyline class="route" points="591,869 752,869 752,409"/>
+<polyline class="route" points="752,869 982,869"/>
+<rect class="shell" x="108" y="144.5" width="920" height="1035"/>
+<text class="label" x="493.25" y="990.9000000000001">Reception<tspan class="small" x="493.25" dy="18">4 × 6 m</tspan></text>
+<text class="label" x="708.3" y="1016.2">Waiting<tspan class="small" x="708.3" dy="18">3.25 × 8 m</tspan></text>
+<text class="label" x="605.95" y="1041.5">Main lobby<tspan class="small" x="605.95" dy="18">13.5 × 11.5 m core</tspan></text>
+<text class="label" x="259.8" y="1119.7">Lobby overflow<tspan class="small" x="259.8" dy="18">Open public zone</tspan></text>
+<text class="label" x="591" y="708">Main spine<tspan class="small" x="591" dy="18">7 m nominal</tspan></text>
+<text class="label" x="591" y="535.5">Central junction<tspan class="small" x="591" dy="18">7 × 8 m nominal</tspan></text>
+<text class="label" x="688.75" y="397.5">North gallery<tspan class="small" x="688.75" dy="18">4 m nominal</tspan></text>
+<text class="label" x="458.75" y="526.3">Patient approach<tspan class="small" x="458.75" dy="18">4.5 m nominal</tspan></text>
+<text class="label" x="266.7" y="774.7">West cross-corridor<tspan class="small" x="266.7" dy="18">4 m nominal</tspan></text>
+<text class="label" x="739.35" y="597.6">Clinical<tspan class="small" x="739.35" dy="18">6 m nominal</tspan></text>
+<text class="label" x="910.7" y="858.65">South clinical cross-corridor<tspan class="small" x="910.7" dy="18">4 m nominal</tspan></text>
+<text class="tag" x="343.75" y="663.15">SC</text>
+<text class="tag" x="367.9" y="412.45000000000005">PR1</text>
+<line class="doorhalo" x1="533.5" y1="1177.1999999999998" x2="602.5" y2="1177.1999999999998"/><line class="door" x1="533.5" y1="1177.1999999999998" x2="602.5" y2="1177.1999999999998"/><text class="tag" x="568" y="1169.1499999999999">D01</text>
+<line class="doorhalo" x1="333.4" y1="363" x2="402.4" y2="363"/><line class="door" x1="333.4" y1="363" x2="402.4" y2="363"/><text class="tag" x="367.9" y="354.95">D02</text>
+<line class="doorhalo" x1="407" y1="535.5" x2="407" y2="466.5"/><line class="door" x1="407" y1="535.5" x2="407" y2="466.5"/><text class="tag" x="422.64" y="495.94">D03</text>
+<line class="doorhalo" x1="182.75" y1="731" x2="251.75" y2="731"/><line class="door" x1="182.75" y1="731" x2="251.75" y2="731"/><text class="tag" x="217.25" y="722.95">D04</text>
+<line class="doorhalo" x1="510.5" y1="668.9" x2="510.5" y2="599.9"/><line class="door" x1="510.5" y1="668.9" x2="510.5" y2="599.9"/><text class="tag" x="526.14" y="629.34">D05</text>
+<line class="doorhalo" x1="545" y1="363" x2="614" y2="363"/><line class="door" x1="545" y1="363" x2="614" y2="363"/><text class="tag" x="579.5" y="354.95">D06</text>
+<line class="doorhalo" x1="780.75" y1="363" x2="849.75" y2="363"/><line class="door" x1="780.75" y1="363" x2="849.75" y2="363"/><text class="tag" x="815.25" y="354.95">D07</text>
+<line class="doorhalo" x1="918.75" y1="363" x2="987.75" y2="363"/><line class="door" x1="918.75" y1="363" x2="987.75" y2="363"/><text class="tag" x="953.25" y="354.95">D08</text>
+<line class="doorhalo" x1="809.5" y1="581.5" x2="809.5" y2="512.5"/><line class="door" x1="809.5" y1="581.5" x2="809.5" y2="512.5"/><text class="tag" x="825.14" y="541.94">D09</text>
+<line class="doorhalo" x1="809.5" y1="765.5" x2="809.5" y2="696.5"/><line class="door" x1="809.5" y1="765.5" x2="809.5" y2="696.5"/><text class="tag" x="825.14" y="725.94">D10</text>
+<line class="doorhalo" x1="223" y1="823" x2="292" y2="823"/><line class="door" x1="223" y1="823" x2="292" y2="823"/><text class="tag" x="257.5" y="814.95">D11</text>
+<line class="doorhalo" x1="803.75" y1="915" x2="872.75" y2="915"/><line class="door" x1="803.75" y1="915" x2="872.75" y2="915"/><text class="tag" x="838.25" y="906.95">D12</text>
+<line class="doorhalo" x1="941.75" y1="915" x2="1010.75" y2="915"/><line class="door" x1="941.75" y1="915" x2="1010.75" y2="915"/><text class="tag" x="976.25" y="906.95">D13</text>
+<line class="windowhalo" x1="200" y1="146.80000000000007" x2="246" y2="146.80000000000007"/><line class="window" x1="200" y1="146.80000000000007" x2="246" y2="146.80000000000007"/><text class="tag" x="223" y="154.62">W01</text>
+<line class="windowhalo" x1="292" y1="146.80000000000007" x2="338" y2="146.80000000000007"/><line class="window" x1="292" y1="146.80000000000007" x2="338" y2="146.80000000000007"/><text class="tag" x="315" y="154.62">W02</text>
+<line class="windowhalo" x1="568" y1="146.80000000000007" x2="614" y2="146.80000000000007"/><line class="window" x1="568" y1="146.80000000000007" x2="614" y2="146.80000000000007"/><text class="tag" x="591" y="154.62">W03</text>
+<line class="windowhalo" x1="660" y1="146.80000000000007" x2="706" y2="146.80000000000007"/><line class="window" x1="660" y1="146.80000000000007" x2="706" y2="146.80000000000007"/><text class="tag" x="683" y="154.62">W04</text>
+<line class="windowhalo" x1="1025.7" y1="570" x2="1025.7" y2="524"/><line class="window" x1="1025.7" y1="570" x2="1025.7" y2="524"/><text class="tag" x="1010.75" y="542.4">W05</text>
+<line class="windowhalo" x1="1025.7" y1="754" x2="1025.7" y2="708"/><line class="window" x1="1025.7" y1="754" x2="1025.7" y2="708"/><text class="tag" x="1010.75" y="726.4">W06</text>
+<line class="windowhalo" x1="510.5" y1="725.25" x2="510.5" y2="679.25"/><line class="window" x1="510.5" y1="725.25" x2="510.5" y2="679.25"/><text class="tag" x="495.55" y="697.65">W07</text>
+<text class="label" x="568" y="1203.65">Main entrance · South</text>
+<g transform="translate(1068 145)">
+<path d="M0 40 V0 L-7 12 M0 0 L7 12" fill="none" stroke="#18323a" stroke-width="2"/>
+<text x="16" y="13" class="section">North (+Z)</text><text x="16" y="35" class="note">East is +X</text>
+<text y="91" class="section">Plan key</text>
+<rect y="108" width="20" height="15" class="room"/><text x="31" y="121" class="note">D3 room envelope</text>
+<rect y="134" width="20" height="15" class="proposal"/><text x="31" y="147" class="note">Proposed enclosed department</text>
+<rect y="160" width="20" height="15" class="zone"/><text x="31" y="173" class="note">Proposed open-use zone</text>
+<rect y="186" width="20" height="15" class="area"/><text x="31" y="199" class="note">Open circulation</text>
+<path d="M0 218 H20" class="door"/><text x="31" y="222" class="note">3 m door or frame bay</text>
+<path d="M0 244 H20" class="window"/><text x="31" y="248" class="note">2 m window bay</text>
+<path d="M0 270 H20" class="route"/><text x="31" y="274" class="note">Main circulation route</text>
+<text y="317" class="section">Door schedule</text>
+<text y="344" class="note">D01 · Main entrance</text>
+<text y="365" class="note">D02 · Patient Room 1</text>
+<text y="386" class="note">D03 · Patient Room 2</text>
+<text y="407" class="note">D04 · Patient lounge</text>
+<text y="428" class="note">D05 · Nurse station</text>
+<text y="449" class="note">D06 · Treatment room</text>
+<text y="470" class="note">D07 · Elevator lobby</text>
+<text y="491" class="note">D08 · Stairwell reserve</text>
+<text y="512" class="note">D09 · Consultation</text>
+<text y="533" class="note">D10 · Examination</text>
+<text y="554" class="note">D11 · Emergency</text>
+<text y="575" class="note">D12 · Staff area</text>
+<text y="596" class="note">D13 · Storage</text>
+<text y="649" class="section">Placement notes</text>
+<text y="675" class="note">PR1 · 3.4 m access spur</text>
+<text y="696" class="note">SC · 1.5 m service chase, no public route</text>
+<text y="717" class="note">D05 / D07 · open frames</text>
+<text y="738" class="note">Other doors · double leaf, 1.90 m nominal clear</text>
+<text y="759" class="note">W07 · internal nurse observation glazing</text>
+<text y="803" class="section">Scale</text>
+<path d="M0 831 H115 M0 824 V838 M115 824 V838" stroke="#263d43" stroke-width="2"/>
+<text y="858" class="note">5 m</text></g>
+<text x="107" y="1240" class="note">Floor Y = 0 · Wall top Y = 3.2 · Footprint X −20 to 20, Z −22.5 to 22.5 · Nominal corridors shown before wall allowances</text>
+</svg>
