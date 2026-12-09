@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb07fd3ad46c774cab46f05b483971f, type: 3}
+  m_Name: 01_Sara_Wake
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
+  lines:
+  - speaker: Sara
+    text: "Arey, aaram se \u2013 itni jaldi mat utho. You're at City General. Do you remember the accident?"
+  - speaker: '{player}'
+    text: Thora thora. Sar phat raha hai.
+  - speaker: Sara
+    text: Halki si concussion hai. Dr. Malik chahte hain aap aaj raat yahin rahein, bas ehtiyatan.
+  - speaker: Sara
+    text: You can walk around if you like. Just stay on this floor.
+  - speaker: Sara
+    text: Dr. Malik will see you in the Consultation Room. Down the corridor, in the Clinical Wing.
+  - speaker: Hint
+    text: "WASD to walk  \xB7  Shift to sprint  \xB7  C to crouch  \xB7  E to talk or open doors"
