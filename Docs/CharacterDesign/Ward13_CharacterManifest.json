@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "CharacterWork/_ArtDirection/Ward13_ArtDirectionBrief.md",
+  "assets": [
+    {
+      "id": "Player2",
+      "role": "playable",
+      "silhouette_hook": "Rider: long hair, brown leather jacket",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/Player2/Player2_concept_original.png",
+        "concept_tripo": "CharacterWork/Player2/Player2_concept_tripo.png",
+        "model_raw": "CharacterWork/Player2/Player2_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/Player2/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 30000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "team-member photo, used with consent"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "Player1",
+      "role": "playable",
+      "silhouette_hook": "Wavy shoulder-length hair, grey-green henley, dark jeans, knee brace, bandaged hand",
+      "status": "v3 in engine (redesigned 2 Dec 2026; skeleton rebuilt from Player 2's Mixamo rig re-posed to Player 1's arms - the original Player 1 Mixamo skeleton had the shoulder joint at armpit height)",
+      "paths": {
+        "concept_original": "CharacterWork/Player1/Player1_concept_original_v3.png",
+        "concept_tripo": "CharacterWork/Player1/Player1_concept_tripo_v3.png",
+        "model_raw": "CharacterWork/Player1/Player1_tripo_v3_download.zip",
+        "unity": "Assets/_Ward13/Models/Characters/Player1/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 30000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-12-02",
+        "reference": "team-member photo, used with consent"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "Player3",
+      "role": "playable",
+      "silhouette_hook": "Hair in a bun, maroon kurta, cream scarf looped once around the neck",
+      "status": "v2 in engine (redesigned 2 Dec 2026)",
+      "paths": {
+        "concept_original": "CharacterWork/Player3/Player3_concept_original.png",
+        "concept_tripo": "CharacterWork/Player3/Player3_concept_tripo.png",
+        "model_raw": "CharacterWork/Player3/Player3_tripo_v2_download.zip",
+        "unity": "Assets/_Ward13/Models/Characters/Player3/",
+        "concept_tripo_v2": "CharacterWork/Player3/Player3_concept_tripo_v2.png",
+        "views_v2": [
+          "CharacterWork/Player3/Player3_mv_front_v2.png",
+          "CharacterWork/Player3/Player3_mv_back_v2.png",
+          "CharacterWork/Player3/Player3_mv_left_v2.png"
+        ],
+        "weight_source_rig": "CharacterWork/Player3/Player3_rigged.fbx (v1 Mixamo rig)"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 30000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "prompt only"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "DrHale",
+      "role": "enemy-main",
+      "silhouette_hook": "Tall thin doctor, long stained white coat, round glasses",
+      "status": "concept-approved (visual target: ghost family)",
+      "paths": {
+        "concept_original": "CharacterWork/DrHale/DrHale_concept_original.png",
+        "concept_tripo": "CharacterWork/DrHale/DrHale_concept_tripo.png",
+        "model_raw": "CharacterWork/DrHale/DrHale_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/DrHale/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "foreign (Western) doctor by design",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "prompt only"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "Patient27_Adam",
+      "role": "enemy-apparition",
+      "silhouette_hook": "Shaved scarred head, short pale-green 1998 gown, dangling restraint straps",
+      "status": "concept-approved (v2, style-locked to DrHale)",
+      "paths": {
+        "concept_original": "CharacterWork/Patient27_Adam/Patient27_Adam_concept_original.png",
+        "concept_tripo": "CharacterWork/Patient27_Adam/Patient27_Adam_concept_tripo.png",
+        "model_raw": "CharacterWork/Patient27_Adam/Patient27_Adam_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/Patient27_Adam/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "DrHale concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "BurnedNurse",
+      "role": "enemy",
+      "silhouette_hook": "Scorched white 1998 Pakistani nurse kameez + dupatta",
+      "status": "concept-approved (v2, Pakistani uniform)",
+      "paths": {
+        "concept_original": "CharacterWork/BurnedNurse/BurnedNurse_concept_original.png",
+        "concept_tripo": "CharacterWork/BurnedNurse/BurnedNurse_concept_tripo.png",
+        "model_raw": "CharacterWork/BurnedNurse/BurnedNurse_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/BurnedNurse/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "DrHale concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "CrawlingPatient",
+      "role": "enemy-chase",
+      "silhouette_hook": "Emaciated, overly long thin limbs, hair over face",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/CrawlingPatient/CrawlingPatient_concept_original.png",
+        "concept_tripo": "CharacterWork/CrawlingPatient/CrawlingPatient_concept_tripo.png",
+        "model_raw": "CharacterWork/CrawlingPatient/CrawlingPatient_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/CrawlingPatient/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "DrHale concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "Kareem_Guard",
+      "role": "npc",
+      "silhouette_hook": "Khaki guard uniform and peaked cap, white beard",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/Kareem_Guard/Kareem_Guard_concept_original.png",
+        "concept_tripo": "CharacterWork/Kareem_Guard/Kareem_Guard_concept_tripo.png",
+        "model_raw": "CharacterWork/Kareem_Guard/Kareem_Guard_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/Kareem_Guard/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "Player3 concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "NurseSara",
+      "role": "npc",
+      "silhouette_hook": "Clean white uniform and white headscarf",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/NurseSara/NurseSara_concept_original.png",
+        "concept_tripo": "CharacterWork/NurseSara/NurseSara_concept_tripo.png",
+        "model_raw": "CharacterWork/NurseSara/NurseSara_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/NurseSara/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "Player3 concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "DrFarhanMalik",
+      "role": "npc",
+      "silhouette_hook": "Closed white lab coat, navy tie, rectangular glasses",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/DrFarhanMalik/DrFarhanMalik_concept_original.png",
+        "concept_tripo": "CharacterWork/DrFarhanMalik/DrFarhanMalik_concept_tripo.png",
+        "model_raw": "CharacterWork/DrFarhanMalik/DrFarhanMalik_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/DrFarhanMalik/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "Player3 concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "MrRahim",
+      "role": "npc",
+      "silhouette_hook": "White shalwar kameez, grey sweater vest, prayer cap, white beard",
+      "status": "concept-approved",
+      "paths": {
+        "concept_original": "CharacterWork/MrRahim/MrRahim_concept_original.png",
+        "concept_tripo": "CharacterWork/MrRahim/MrRahim_concept_tripo.png",
+        "model_raw": "CharacterWork/MrRahim/MrRahim_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/MrRahim/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "Player3 concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "Ayesha_Visitor",
+      "role": "npc",
+      "silhouette_hook": "Teal shalwar kameez with snug dupatta",
+      "status": "concept-redo (v1 drifted: copies Player3's face and braid; needs one targeted edit)",
+      "paths": {
+        "concept_original": "CharacterWork/Ayesha_Visitor/Ayesha_Visitor_concept_original.png",
+        "concept_tripo": "CharacterWork/Ayesha_Visitor/Ayesha_Visitor_concept_tripo.png",
+        "model_raw": "CharacterWork/Ayesha_Visitor/Ayesha_Visitor_tripo.fbx",
+        "unity": "Assets/_Ward13/Models/Characters/Ayesha_Visitor/"
+      },
+      "technical": {
+        "pose": "A-pose",
+        "rig": "Mixamo -> Unity Humanoid",
+        "scale": "1 unit = 1 m, pivot at feet",
+        "tri_budget": 20000,
+        "texture": "one 2K set"
+      },
+      "visual_locks": [
+        "Pakistani/South Asian features",
+        "photoreal render matching family target",
+        "plain light-grey background",
+        "A-pose, full body",
+        "no props/logos/text"
+      ],
+      "source": {
+        "concept_tool": "Google Gemini",
+        "model_tool": "Tripo (Starter, private, commercial use) - planned",
+        "rig_tool": "Adobe Mixamo",
+        "license_notes": "Record final terms at download time",
+        "created_at": "2026-10-17",
+        "reference": "Player3 concept (style reference)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    }
+  ]
+}
