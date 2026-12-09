@@ -25,10 +25,10 @@ namespace Ward13.EditorTools
             "Assets/_Ward13/Scenes/VerticalSlice/Hospital.unity",
             "Assets/_Ward13/Scenes/VerticalSlice/Ward13.unity",
         };
-        // PlayerSpawner field -> our character, in the selection card order (Haider, Areeba, Abid = Player 1, 2, 3).
+        // PlayerSpawner field -> our character, matching the portraits on the selection cards.
         static readonly (string field, string player, float height)[] Map =
         {
-            ("haiderPrefab", "Player1", 1.75f), ("areebaPrefab", "Player2", 1.78f), ("abidPrefab", "Player3", 1.62f),
+            ("haiderPrefab", "Player1", 1.75f), ("abidPrefab", "Player2", 1.78f), ("areebaPrefab", "Player3", 1.62f),
         };
 
         [MenuItem("Ward 13/4. Build Player Prefabs + Use Them In Game Scenes")]
@@ -97,7 +97,7 @@ namespace Ward13.EditorTools
             string report = string.Join("\n", log);
             Debug.Log("[Ward 13] Playable prefabs:\n" + report);
             File.WriteAllText(Path.GetFullPath("../CharacterWork/playable_prefabs.txt"), report);
-            EditorUtility.DisplayDialog("Ward 13", report + "\n\nPlay MainMenu (or CharacterSelection) and pick a character.\nRun 6 to label the selection cards Player 1, 2, 3.", "OK");
+            EditorUtility.DisplayDialog("Ward 13", report + "\n\nPlay MainMenu (or CharacterSelection) and pick a character.\nHaider = Player 1, Abid = Player 2, Areeba = Player 3.", "OK");
         }
     }
 }

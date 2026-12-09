@@ -51,7 +51,7 @@ namespace Ward13.Story
         }
 
         /// <summary>Builds the card canvas. Used by the setup tool (saved in the scene) and as a fallback.</summary>
-        public static TitleCard Build(Transform parent)
+        public static TitleCard Build(Transform parent, TMP_FontAsset font = null)
         {
             var go = new GameObject("UI_TitleCard", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             go.transform.SetParent(parent, false);
@@ -73,6 +73,7 @@ namespace Ward13.Story
             card.text.textWrappingMode = TextWrappingModes.Normal;
             card.text.raycastTarget = false;
             card.text.alpha = 0f;
+            if (font) card.text.font = font;
             return card;
         }
     }

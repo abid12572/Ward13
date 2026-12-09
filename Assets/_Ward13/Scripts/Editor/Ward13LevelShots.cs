@@ -37,7 +37,7 @@ namespace Ward13.EditorTools
                     cam.transform.position = eye;
                     cam.transform.rotation = Quaternion.LookRotation(target - eye);
                     Save(cam, 960, 540, c.name + ".png");
-                    report.Add($"{c.name}: at {target}  (egg: {c.isEasterEgg})");
+                    report.Add($"{c.name}: at {target}");
                 }
 
                 // ---- NPCs (run in Play mode to see the real poses) ----

@@ -99,12 +99,13 @@ namespace Ward13.Story
         public static VolumeProfile MakeNightProfile()
         {
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            // Darker + colder through the colour filter only: post exposure belongs to the player's Brightness
+            // setting (Abid's GameplayBrightness volume), so the two never fight.
             var grade = profile.Add<ColorAdjustments>(true);
-            grade.postExposure.Override(-1.4f);
             grade.saturation.Override(-35f);
-            grade.colorFilter.Override(new Color(0.72f, 0.82f, 1f));
+            grade.colorFilter.Override(new Color(0.74f, 0.8f, 0.95f));
             var vig = profile.Add<Vignette>(true);
-            vig.intensity.Override(0.42f);
+            vig.intensity.Override(0.36f);
             vig.smoothness.Override(0.5f);
             return profile;
         }

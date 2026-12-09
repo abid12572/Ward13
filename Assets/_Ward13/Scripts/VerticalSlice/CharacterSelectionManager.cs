@@ -28,4 +28,9 @@ public class CharacterSelectionManager : MonoBehaviour
         SelectedCharacter = "Abid";
         SceneManager.LoadScene("Hospital_V2");
     }
+
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

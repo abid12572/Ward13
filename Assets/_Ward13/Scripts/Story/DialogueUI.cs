@@ -47,7 +47,7 @@ namespace Ward13.Story
         }
 
         /// <summary>Builds the dialogue canvas. Used by the setup tool (saved in the scene as UI_Dialogue) and as a fallback.</summary>
-        public static DialogueUI Build(Transform parent)
+        public static DialogueUI Build(Transform parent, TMP_FontAsset titleFont = null)
         {
             var go = new GameObject("UI_Dialogue", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             go.transform.SetParent(parent, false);
@@ -60,6 +60,7 @@ namespace Ward13.Story
             scaler.matchWidthOrHeight = 0.5f;
             var ui = go.AddComponent<DialogueUI>();
             ui.BuildChildren();
+            if (titleFont) ui.nameText.font = titleFont;
             return ui;
         }
 
@@ -144,6 +145,7 @@ namespace Ward13.Story
             }
             continueText.enabled = !typing;
 
+            if (PauseMenu.IsPaused) return;
             if (inputDelay > 0f) { inputDelay -= Time.unscaledDeltaTime; return; }
             bool next = (Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame ||
                          Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame)) ||

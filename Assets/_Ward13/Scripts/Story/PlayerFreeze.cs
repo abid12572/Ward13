@@ -25,18 +25,13 @@ namespace Ward13.Story
             if (cam) cam.enabled = !frozen;
         }
 
-        /// <summary>Display name of the selected character ("Player 1/2/3").</summary>
+        /// <summary>Name of the selected character, as on Abid's selection cards (Haider / Abid / Areeba).</summary>
         public static string PlayerName
         {
             get
             {
-                switch (CharacterSelectionManager.SelectedCharacter)
-                {
-                    case "Haider": return "Player 1";
-                    case "Areeba": return "Player 2";
-                    case "Abid": return "Player 3";
-                    default: return "Player";
-                }
+                string n = CharacterSelectionManager.SelectedCharacter;
+                return string.IsNullOrEmpty(n) ? "Haider" : n;
             }
         }
     }

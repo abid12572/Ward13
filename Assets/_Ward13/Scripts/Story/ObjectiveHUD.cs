@@ -6,14 +6,13 @@ using UnityEngine.UI;
 namespace Ward13.Story
 {
     /// <summary>
-    /// Top-left objective panel ("OBJECTIVE" + the current goal) and the easter egg counter under it.
-    /// Lives in the scene as UI_Objective; HospitalStory calls SetObjective, CaptionInteractable calls SetEggs.
+    /// Top-left objective panel ("OBJECTIVE" + the current goal).
+    /// Lives in the scene as UI_Objective; HospitalStory calls SetObjective.
     /// </summary>
     public class ObjectiveHUD : MonoBehaviour
     {
         [SerializeField] CanvasGroup group;
         [SerializeField] TextMeshProUGUI objectiveText;
-        [SerializeField] TextMeshProUGUI eggText;
 
         static ObjectiveHUD instance;
         public static ObjectiveHUD Instance
@@ -32,7 +31,6 @@ namespace Ward13.Story
         {
             instance = this;
             if (group) group.alpha = 0f;
-            if (eggText) eggText.text = "";
         }
 
         public void SetObjective(string text)
@@ -44,8 +42,6 @@ namespace Ward13.Story
             StartCoroutine(Flash());
         }
 
-        public void SetEggs(int found, int total) => eggText.text = $"Easter eggs found: {found}/{total}";
-
         IEnumerator Flash()
         {
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime * 2f) { group.alpha = t; yield return null; }
@@ -53,7 +49,7 @@ namespace Ward13.Story
         }
 
         /// <summary>Builds the panel. Used by the setup tool (saved in the scene) and as a fallback.</summary>
-        public static ObjectiveHUD Build(Transform parent)
+        public static ObjectiveHUD Build(Transform parent, TMP_FontAsset titleFont = null)
         {
             var go = new GameObject("UI_Objective", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
             go.transform.SetParent(parent, false);
@@ -74,7 +70,7 @@ namespace Ward13.Story
             rt.SetParent(go.transform, false);
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(36f, -36f);
-            rt.sizeDelta = new Vector2(640f, 150f);
+            rt.sizeDelta = new Vector2(640f, 120f);
             var img = panel.GetComponent<Image>();
             img.color = new Color(0.02f, 0.04f, 0.05f, 0.6f);
             img.raycastTarget = false;
@@ -83,9 +79,8 @@ namespace Ward13.Story
             head.text = "OBJECTIVE";
             head.color = new Color32(242, 196, 92, 255);
             head.fontStyle = FontStyles.Bold;
+            if (titleFont) head.font = titleFont;
             hud.objectiveText = NewText(rt, "Objective", 26, new Vector2(18, -36), new Vector2(610, 72));
-            hud.eggText = NewText(rt, "EasterEggs", 19, new Vector2(18, -116), new Vector2(610, 26));
-            hud.eggText.color = new Color32(255, 214, 120, 220);
             return hud;
         }
 

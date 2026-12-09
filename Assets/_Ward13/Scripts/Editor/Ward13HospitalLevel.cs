@@ -24,14 +24,16 @@ namespace Ward13.EditorTools
     public static class Ward13HospitalLevel
     {
         const string ScenePath = "Assets/_Ward13/Scenes/VerticalSlice/Hospital_V2.unity";
-        const string SelectionScene = "Assets/_Ward13/Scenes/VerticalSlice/CharacterSelection.unity";
-        const string DialogueDir = "Assets/_Ward13/Data/Dialogue";
+                const string DialogueDir = "Assets/_Ward13/Data/Dialogue";
         const string NpcPrefabDir = "Assets/_Ward13/Prefabs/NPC";
         const string NpcAnimDir = "Assets/_Ward13/Animations/NPC";
         const string MatDir = "Assets/_Ward13/Materials/Story";
         const string Chars = "Assets/_Ward13/Models/Characters";
         const string Mixamo = "Assets/_Ward13/Animations/Mixamo";
         const string RootName = "Ward13_HospitalLevel";
+        const string TitleFontPath = "Assets/_Ward13/UI/Fonts/Cinzel_Title_SDF.asset";
+        const string VisualProfilePath = "Assets/_Ward13/Scenes/VerticalSlice/Ward13/Ward13_Visual_Profile.asset";
+        const string MixerPath = "Assets/_Ward13/Audio/Ward13AudioMixer.mixer";
         static readonly string[] KeepPoseGroups = { "Anchors", "Props", "EasterEggs", "DoorHints" };
 
         static readonly List<string> log = new List<string>();
@@ -136,9 +138,21 @@ namespace Ward13.EditorTools
 
             // ---------------- interface, saved in the scene (edit it in the Inspector) ----------------
             var ui = Group(root, "UI");
-            DialogueUI.Build(ui);
-            ObjectiveHUD.Build(ui);
-            TitleCard.Build(ui).gameObject.SetActive(false);
+            var cinzel = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(TitleFontPath);   // from Abid's UI package
+            DialogueUI.Build(ui, cinzel);
+            ObjectiveHUD.Build(ui, cinzel);
+            TitleCard.Build(ui, cinzel).gameObject.SetActive(false);
+            PauseMenu.Build(ui, cinzel);
+
+            // Brightness setting from the main menu (Abid's GameplayBrightness on a global Volume).
+            var brightGo = new GameObject("Gameplay Brightness");
+            brightGo.transform.SetParent(storyGo.transform, false);
+            var brightVol = brightGo.AddComponent<UnityEngine.Rendering.Volume>();
+            brightVol.isGlobal = true;
+            brightVol.priority = 10f;
+            brightVol.sharedProfile = AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(VisualProfilePath);
+            if (brightVol.sharedProfile != null) brightGo.AddComponent<GameplayBrightness>();
+            else log.Add("WARNING: " + VisualProfilePath + " missing - brightness setting not applied");
 
             // ---------------- night look + sounds ----------------
             night.nightVolume = NightTransition.BuildNightVolume(storyGo.transform, nightProfile);
@@ -181,6 +195,17 @@ namespace Ward13.EditorTools
             ding.volume = 0.9f;
             elevatorPanel.dingSource = ding;
 
+            // Story sounds follow the SFX slider in the main menu settings.
+            var mixer = AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>(MixerPath);
+            var sfx = mixer ? mixer.FindMatchingGroups("SFX").FirstOrDefault() : null;
+            if (sfx != null)
+            {
+                hum.outputAudioMixerGroup = sfx;
+                ding.outputAudioMixerGroup = sfx;
+                foreach (var src in p27.GetComponentsInChildren<AudioSource>(true)) src.outputAudioMixerGroup = sfx;
+            }
+            else log.Add("WARNING: SFX mixer group not found - story sounds ignore the SFX slider");
+
             // ---------------- glowing guide line + navmesh ----------------
             var guideGo = new GameObject("GuideLine", typeof(LineRenderer));
             guideGo.transform.SetParent(storyGo.transform, false);
@@ -199,12 +224,9 @@ namespace Ward13.EditorTools
             ApplySaved(saved, hints, "DoorHints");
 
             // ---------------- easter eggs (placed on measured surfaces) ----------------
-            BuildEgg(eggs);
+            BuildHumptyDumpty(eggs);
             BuildTeamPhoto(eggs);
-            BuildHalePlate(eggs);
             BuildDuck(eggs);
-            BuildMenuBoard(eggs);
-            BuildPatient27Chart(eggs);
             ApplySaved(saved, eggs, "EasterEggs");
 
             // ---------------- navmesh for the guide line, then check every story route ----------------
@@ -217,7 +239,7 @@ namespace Ward13.EditorTools
                 ("Bed", story.bed.position), ("Elevator", liftPoint.position),
             }, npcs);
 
-            // ---------------- spawner: card order Player 1 / 2 / 3 ----------------
+            // ---------------- spawner: which card spawns which character ----------------
             var spawner = Object.FindFirstObjectByType<PlayerSpawner>();
             if (spawner != null)
             {
@@ -227,9 +249,10 @@ namespace Ward13.EditorTools
                 var p3 = AssetDatabase.LoadAssetAtPath<GameObject>(pc + "Player3.prefab");
                 if (p1 && p2 && p3)
                 {
-                    spawner.haiderPrefab = p1; spawner.areebaPrefab = p2; spawner.abidPrefab = p3;
+                    // Each card spawns the character in its portrait (Abid's selection screen).
+                    spawner.haiderPrefab = p1; spawner.abidPrefab = p2; spawner.areebaPrefab = p3;
                     EditorUtility.SetDirty(spawner);
-                    log.Add("PlayerSpawner: Haider card = Player1, Areeba card = Player2, Abid card = Player3");
+                    log.Add("PlayerSpawner: Haider = Player1, Abid = Player2, Areeba = Player3");
                 }
             }
 
@@ -332,9 +355,6 @@ namespace Ward13.EditorTools
                 // Desk rear edge 0.75 m from the wall so the chair fits behind it.
                 var b = RendererBounds(desk.transform);
                 desk.transform.position += Vector3.right * ((wallX + 0.75f) - b.min.x);
-                var c = desk.AddComponent<CaptionInteractable>();
-                c.lines = new[] { new DialogueLine("Thought", "Kareem ka register. Aakhri page par bas ek line: \"Floor 13 – sealed. 1994.\"") };
-                c.nightLines = new[] { new DialogueLine("Thought", "Desk par ek parchi: \"Chai break – 5 min. – K.\"  …Paanch minute kab ke ho gaye.") };
                 b = RendererBounds(desk.transform);
                 if (TopAt(desk.transform, new Vector3(b.max.x - 0.12f, 0f, z), 1.0f, out var top))
                 {
@@ -357,7 +377,7 @@ namespace Ward13.EditorTools
             if (counter == null) return;
             var b = RendererBounds(counter);
             // A small standing sign on the visitor side of the counter top.
-            Vector3 at = new Vector3(b.max.x - 0.15f, 0f, b.center.z);
+            Vector3 at = new Vector3(b.max.x - 0.15f, 0f, b.max.z - 0.4f);   // one end, the duck has the centre
             if (!TopAt(counter, at, 1.5f, out var top)) top = new Vector3(at.x, 1.05f, at.z);
             var root = Prop(props, "Reception_BackIn5Min", top + Vector3.up * 0.1f, FacingViewer(Vector3.right));
             Prim(root, PrimitiveType.Cube, "Card", Vector3.zero, new Vector3(0.34f, 0.2f, 0.015f), Mat("Paper", new Color(0.95f, 0.95f, 0.92f)));
@@ -465,22 +485,44 @@ namespace Ward13.EditorTools
         }
 
         // =====================================================================================================
-        // Easter eggs (each: a few shapes placed on a measured surface + a caption on E + a soft glow)
-        static void BuildEgg(Transform parent)
+        // Easter eggs (each: a few shapes placed on a measured surface + a caption on E; no markers)
+        static void BuildHumptyDumpty(Transform parent)
         {
-            // The empty bed next to the player's bed in Patient Room 01, on the pillow.
+            // The empty bed next to the player's in Patient Room 01: an egg patient sitting up against the pillow,
+            // tucked in, with a bandaged crack, a bow tie and little arms on the blanket.
             var bed = FindByName("P12_Hospital_Bed");
-            Vector3 head = bed ? bed.position - bed.forward * 0.72f : new Vector3(-19.07f, 0f, 16.4f);
+            Vector3 head = bed ? bed.position - bed.forward * 0.62f : new Vector3(-18.97f, 0f, 16.4f);
             if (!TopAt(bed, head, 1.2f, out var top)) top = head + Vector3.up * 0.7f;
-            var root = Prop(parent, "CrackedEgg_InBed", top, bed ? bed.rotation : Quaternion.Euler(0, 90, 0));
-            var egg = Prim(root, PrimitiveType.Sphere, "Egg", new Vector3(0f, 0.08f, 0f), new Vector3(0.17f, 0.22f, 0.17f), Mat("Egg", new Color(0.96f, 0.93f, 0.86f)));
-            egg.localRotation = Quaternion.Euler(80f, 0f, 0f);   // lying on the pillow
-            var dark = Mat("EggCrack", new Color(0.15f, 0.12f, 0.1f));
-            Prim(root, PrimitiveType.Cube, "Crack1", new Vector3(0.03f, 0.165f, -0.03f), new Vector3(0.01f, 0.006f, 0.08f), dark).localRotation = Quaternion.Euler(0, 35, 0);
-            Prim(root, PrimitiveType.Cube, "Crack2", new Vector3(-0.025f, 0.165f, 0.015f), new Vector3(0.01f, 0.006f, 0.07f), dark).localRotation = Quaternion.Euler(0, -40, 0);
-            Prim(root, PrimitiveType.Cube, "TinyBlanket", new Vector3(0f, 0.05f, 0.11f), new Vector3(0.32f, 0.05f, 0.2f), Mat("TinyBlanket", new Color(0.35f, 0.55f, 0.85f)));
-            EasterEgg(root, new Vector3(0f, 0.1f, 0f), new Vector3(0.4f, 0.25f, 0.4f),
-                ("Thought", "Patient: Egg. Condition: cracked. Prognosis: scrambled."));
+            var root = Prop(parent, "HumptyDumpty_Patient", top, bed ? bed.rotation : Quaternion.Euler(0, 90, 0));
+            // root faces the foot of the bed (+Z local): the face looks at anyone at the foot / side.
+            root.localScale = Vector3.one * 1.3f;   // big enough to read from the doorway
+            var shell = Mat("EggShell", new Color(0.97f, 0.93f, 0.82f));
+            var black = Mat("Eye", Color.black);
+            Prim(root, PrimitiveType.Sphere, "Body", new Vector3(0f, 0.22f, 0f), new Vector3(0.3f, 0.4f, 0.28f), shell);
+            Prim(root, PrimitiveType.Sphere, "EyeL", new Vector3(-0.05f, 0.31f, 0.124f), new Vector3(0.04f, 0.05f, 0.04f), black);
+            Prim(root, PrimitiveType.Sphere, "EyeR", new Vector3(0.05f, 0.31f, 0.124f), new Vector3(0.04f, 0.05f, 0.04f), black);
+            Prim(root, PrimitiveType.Cube, "BrowL", new Vector3(-0.05f, 0.355f, 0.108f), new Vector3(0.05f, 0.008f, 0.01f), black).localRotation = Quaternion.Euler(0, 0, -12);
+            Prim(root, PrimitiveType.Cube, "BrowR", new Vector3(0.05f, 0.355f, 0.108f), new Vector3(0.05f, 0.008f, 0.01f), black).localRotation = Quaternion.Euler(0, 0, 12);
+            var mouth = Mat("Mouth", new Color(0.55f, 0.15f, 0.15f));
+            Prim(root, PrimitiveType.Cube, "SmileL", new Vector3(-0.03f, 0.25f, 0.14f), new Vector3(0.05f, 0.012f, 0.012f), mouth).localRotation = Quaternion.Euler(0, 0, -18);
+            Prim(root, PrimitiveType.Cube, "SmileR", new Vector3(0.03f, 0.25f, 0.14f), new Vector3(0.05f, 0.012f, 0.012f), mouth).localRotation = Quaternion.Euler(0, 0, 18);
+            // Crack with a plaster over it, top of the head.
+            var dark = Mat("EggCrack", new Color(0.2f, 0.16f, 0.12f));
+            Prim(root, PrimitiveType.Cube, "Crack", new Vector3(0.06f, 0.37f, 0.08f), new Vector3(0.008f, 0.07f, 0.008f), dark).localRotation = Quaternion.Euler(20, 0, 25);
+            Prim(root, PrimitiveType.Cube, "Plaster1", new Vector3(0.065f, 0.375f, 0.085f), new Vector3(0.07f, 0.02f, 0.012f), Mat("Plaster", new Color(0.93f, 0.8f, 0.65f))).localRotation = Quaternion.Euler(20, 0, -35);
+            Prim(root, PrimitiveType.Cube, "Plaster2", new Vector3(0.065f, 0.375f, 0.085f), new Vector3(0.07f, 0.02f, 0.012f), Mat("Plaster", new Color(0.93f, 0.8f, 0.65f))).localRotation = Quaternion.Euler(20, 0, 45);
+            // Bow tie, arms, hospital blanket up to the waist.
+            var red = Mat("BowTie", new Color(0.7f, 0.1f, 0.12f));
+            Prim(root, PrimitiveType.Cube, "BowTieL", new Vector3(-0.025f, 0.185f, 0.145f), new Vector3(0.045f, 0.035f, 0.015f), red).localRotation = Quaternion.Euler(0, 0, 20);
+            Prim(root, PrimitiveType.Cube, "BowTieR", new Vector3(0.025f, 0.185f, 0.145f), new Vector3(0.045f, 0.035f, 0.015f), red).localRotation = Quaternion.Euler(0, 0, -20);
+            var arm = Mat("Arm", new Color(0.97f, 0.93f, 0.82f));
+            Prim(root, PrimitiveType.Capsule, "ArmL", new Vector3(-0.16f, 0.14f, 0.07f), new Vector3(0.03f, 0.08f, 0.03f), arm).localRotation = Quaternion.Euler(60, 0, 35);
+            Prim(root, PrimitiveType.Capsule, "ArmR", new Vector3(0.16f, 0.14f, 0.07f), new Vector3(0.03f, 0.08f, 0.03f), arm).localRotation = Quaternion.Euler(60, 0, -35);
+            Prim(root, PrimitiveType.Cube, "Blanket", new Vector3(0f, 0.07f, 0.18f), new Vector3(0.5f, 0.12f, 0.5f), Mat("TinyBlanket", new Color(0.35f, 0.55f, 0.85f)));
+            EasterEgg(root, new Vector3(0f, 0.22f, 0f), new Vector3(0.4f, 0.45f, 0.4f),
+                ("Humpty Dumpty", "Deewar par baitha tha… phir pata nahi kya hua. Ab yahan admit hoon."),
+                ("Humpty Dumpty", "Doctor kehte hain halat stable hai. Bas thora sa crack hai."),
+                ("Thought", "All the king's horses… aur ek nurse Sara."));
         }
 
         static void WallProp(Transform parent, string name, Vector3 inside, Vector3 towardWall, float height, out Transform root)
@@ -505,26 +547,12 @@ namespace Ward13.EditorTools
                 ("Thought", "Shakal se to lagta hai yeh game bhi inhi ne banaya hai."));
         }
 
-        static void BuildHalePlate(Transform parent)
-        {
-            // On Dr. Malik's consultation desk, visitor side.
-            var desk = FindByName("C1_HV2_ClinicalDesk");
-            Vector3 at = desk ? desk.position + desk.forward * 0.25f + desk.right * 0.45f : new Vector3(16.3f, 0f, 6.82f);
-            if (!TopAt(desk, at, 1.0f, out var top)) top = at + Vector3.up * 0.76f;
-            var root = Prop(parent, "HaleNamePlate_Consultation", top + Vector3.up * 0.04f, desk ? FacingViewer(desk.forward) : FacingViewer(Vector3.back));
-            Prim(root, PrimitiveType.Cube, "Plate", Vector3.zero, new Vector3(0.32f, 0.08f, 0.04f), Mat("Brass", new Color(0.55f, 0.43f, 0.2f)));
-            Text3D(root, "Name", "Dr. <s>V. Hale</s>", new Vector2(0.3f, 0.07f), new Vector3(0f, 0f, -0.021f), new Color(0.1f, 0.08f, 0.05f), 0.3f);
-            EasterEgg(root, Vector3.zero, new Vector3(0.4f, 0.12f, 0.12f),
-                ("Thought", "An old name plate. \"Dr. V. Hale\" – scratched out."),
-                ("Thought", "Someone tried very hard to remove this name."));
-        }
-
         static void BuildDuck(Transform parent)
         {
             // Reception counter, next to the "Back in 5 min" sign.
             var counter = FindByName("R1_HV2_ReceptionCounter");
             var cb = counter ? RendererBounds(counter) : new Bounds(new Vector3(-3.65f, 0f, -15.5f), Vector3.one);
-            Vector3 at = new Vector3(cb.max.x - 0.2f, 0f, cb.min.z + 0.35f);
+            Vector3 at = new Vector3(cb.max.x - 0.15f, 0f, cb.center.z);   // front edge, centre (visitor side)
             if (!TopAt(counter, at, 1.5f, out var top)) top = at + Vector3.up * 1.05f;
             var root = Prop(parent, "MaskedDuck_Reception", top, Quaternion.Euler(0, 90, 0));
             var yellow = Mat("Duck", new Color(1f, 0.85f, 0.1f));
@@ -540,35 +568,6 @@ namespace Ward13.EditorTools
                 ("Thought", "…Infection control ka level hi alag hai."));
         }
 
-        static void BuildMenuBoard(Transform parent)
-        {
-            // Waiting area, on the wall above the benches (where Ayesha sits).
-            WallProp(parent, "CanteenMenu_WaitingArea", new Vector3(5.5f, 0f, -16.4f), Vector3.right, 1.75f, out var root);
-            Prim(root, PrimitiveType.Cube, "Board", Vector3.zero, new Vector3(0.9f, 0.62f, 0.03f), Mat("Chalkboard", new Color(0.08f, 0.12f, 0.1f)));
-            Text3D(root, "Menu", "<b>STAFF CANTEEN</b>\nToday's special: Daal Chawal\nChai: Rs 40\nWard 13 delivery: <color=#E05545>unavailable</color>",
-                new Vector2(0.82f, 0.54f), new Vector3(0f, 0f, -0.017f), new Color(0.92f, 0.92f, 0.88f), 0.6f);
-            EasterEgg(root, new Vector3(0f, 0f, -0.05f), new Vector3(1f, 0.7f, 0.12f),
-                ("Thought", "Today's special: Daal Chawal. Ward 13 delivery: unavailable."),
-                ("Thought", "Unavailable… ya band?"));
-        }
-
-        static void BuildPatient27Chart(Transform parent)
-        {
-            // Nurse Station desk, next to the computers.
-            var desk = FindByName("N1_HV2_NurseObservationDesk");
-            Vector3 at = desk ? desk.position - desk.right * 0.75f : new Vector3(-3.6f, 0f, -0.95f);
-            if (!TopAt(desk, at, 0.95f, out var top)) top = at + Vector3.up * 0.76f;
-            var root = Prop(parent, "Patient27Chart_NurseStation", top, desk ? desk.rotation : Quaternion.Euler(0, 90, 0));
-            Prim(root, PrimitiveType.Cube, "Clipboard", new Vector3(0f, 0.004f, 0f), new Vector3(0.24f, 0.008f, 0.33f), Mat("Clipboard", new Color(0.45f, 0.3f, 0.15f)));
-            Prim(root, PrimitiveType.Cube, "Paper", new Vector3(0f, 0.01f, -0.01f), new Vector3(0.21f, 0.004f, 0.28f), Mat("Paper", new Color(0.95f, 0.95f, 0.92f)));
-            var t = Text3D(root, "Text", "<b>PATIENT 27</b>\nRoom: <b>13</b>\nStatus: —\n<size=60%>(torn)</size>", new Vector2(0.18f, 0.24f),
-                new Vector3(0f, 0.0125f, -0.01f), new Color(0.15f, 0.15f, 0.2f), 0.4f);
-            t.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            EasterEgg(root, new Vector3(0f, 0.04f, 0f), new Vector3(0.3f, 0.08f, 0.38f),
-                ("Thought", "A patient chart. \"PATIENT 27 – Room: 13. Status: —\""),
-                ("Thought", "Baaki page phata hua hai. Room 13? Lekin yahan to sirf bara wards hain…"));
-        }
-
         static Material UnlitMat(string name, Color color)
         {
             EnsureFolder(MatDir);
@@ -581,30 +580,6 @@ namespace Ward13.EditorTools
             m.color = color;
             AssetDatabase.CreateAsset(m, path);
             return m;
-        }
-
-        // =====================================================================================================
-        [MenuItem("Ward 13/6. Selection Cards - Player 1, 2, 3")]
-        static void RenameCards()
-        {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            log.Clear();
-            var scene = EditorSceneManager.OpenScene(SelectionScene, OpenSceneMode.Single);
-            // Card order on screen is Haider, Areeba, Abid -> Player 1, 2, 3 (PlayerSpawner uses the same order).
-            var map = new Dictionary<string, string> { ["HAIDER"] = "PLAYER 1", ["AREEBA"] = "PLAYER 2", ["ABID"] = "PLAYER 3" };
-            foreach (var t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                string key = t.text.Trim().ToUpperInvariant();
-                foreach (var k in map.Keys) if (t.name.ToUpperInvariant().StartsWith(k)) key = k;   // works on re-runs too
-                if (!map.TryGetValue(key, out string to)) continue;
-                Undo.RecordObject(t, "Rename card");
-                t.text = to;
-                EditorUtility.SetDirty(t);
-                log.Add($"{t.name}: {key} -> {to}");
-            }
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-            Report("selection_cards.txt", "Selection cards renamed");
         }
 
         // =====================================================================================================
@@ -701,8 +676,7 @@ namespace Ward13.EditorTools
         // Sounds (WAV files) and the night look (Volume profile asset)
         const string AudioDir = "Assets/_Ward13/Audio/Story";
         const string NightProfilePath = "Assets/_Ward13/Settings/Story/W13_NightProfile.asset";
-        const float NightExposure = -0.8f;     // colour-grade darkening at night
-        const float NightLightScale = 0.32f;   // lights away from the elevator keep 32% of their brightness
+        const float NightLightScale = 0.45f;   // lights away from the elevator keep 45% of their brightness
 
         /// <summary>Saves the ding, hum and whisper as WAV files (once) and returns the imported clips.</summary>
         static Dictionary<string, AudioClip> EnsureSounds()
@@ -740,21 +714,13 @@ namespace Ward13.EditorTools
         /// <summary>Night colour grade + vignette as a Volume Profile asset (open it to tweak the night look).</summary>
         static UnityEngine.Rendering.VolumeProfile EnsureNightProfile()
         {
-            var profile = AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.VolumeProfile>(NightProfilePath);
-            if (profile != null)
-            {
-                // Night darkness (tested 9 Dec: -1.4 was too dark to see the player). Edit here or in the asset.
-                if (profile.TryGet(out UnityEngine.Rendering.Universal.ColorAdjustments grade)) grade.postExposure.Override(NightExposure);
-                EditorUtility.SetDirty(profile);
-                return profile;
-            }
+            // Rebuilt each run so it always matches NightTransition.MakeNightProfile (colour filter + vignette).
+            AssetDatabase.DeleteAsset(NightProfilePath);
             EnsureFolder(Path.GetDirectoryName(NightProfilePath).Replace('\\', '/'));
-            profile = NightTransition.MakeNightProfile();
-            if (profile.TryGet(out UnityEngine.Rendering.Universal.ColorAdjustments g)) g.postExposure.Override(NightExposure);
+            var profile = NightTransition.MakeNightProfile();
             AssetDatabase.CreateAsset(profile, NightProfilePath);
             foreach (var comp in profile.components) { comp.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy; AssetDatabase.AddObjectToAsset(comp, profile); }
             AssetDatabase.SaveAssets();
-            log.Add("night profile saved " + NightProfilePath);
             return profile;
         }
 
@@ -1017,24 +983,7 @@ namespace Ward13.EditorTools
         }
 
         static void EasterEgg(Transform root, Vector3 center, Vector3 size, params (string speaker, string text)[] lines)
-        {
-            var c = Interactable(root, center, size, lines);
-            c.isEasterEgg = true;
-            var lg = new GameObject("Glow").AddComponent<Light>();
-            lg.transform.SetParent(root, false);
-            lg.transform.localPosition = center + Vector3.up * 0.3f;
-            lg.type = LightType.Point;
-            lg.range = 1.5f;
-            lg.intensity = 1.5f;
-            lg.color = new Color(1f, 0.82f, 0.45f);
-            lg.shadows = LightShadows.None;
-            c.glow = lg;
-            // Twinkling star above the egg (faces the camera while playing), hidden once found.
-            var star = Text3D(root, "Sparkle", "<b>*</b>", new Vector2(0.4f, 0.4f), center + Vector3.up * 0.35f, new Color32(255, 214, 90, 255), 3f);
-            star.enableAutoSizing = false;
-            star.fontSize = 3f;
-            c.sparkle = star.transform;
-        }
+            => Interactable(root, center, size, lines);   // no glow or marker: the player has to notice them
 
         static TextMeshPro Text3D(Transform parent, string name, string text, Vector2 size, Vector3 localPos, Color color, float maxFont)
         {

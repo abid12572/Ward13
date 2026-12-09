@@ -37,6 +37,14 @@ public class ThirdPersonCamera : MonoBehaviour
         Cursor.visible = false;
 
         yaw = transform.eulerAngles.y;
+
+        float savedSensitivity = Mathf.Clamp01(
+            PlayerPrefs.GetFloat("MouseSensitivity", 0.5f)
+        );
+
+        mouseSensitivity *= Mathf.Lerp(
+            1f / 3f, 5f / 3f, savedSensitivity
+        );
     }
 
     void LateUpdate()
