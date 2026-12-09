@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb07fd3ad46c774cab46f05b483971f, type: 3}
+  m_Name: 03_Rahim_Elevator
+  m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
+  lines:
+  - speaker: Mr. Rahim
+    text: Naya padosi! Aao, aao beta. Aath baje ke baad koi buddhe se milne nahi aata.
+  - speaker: Mr. Rahim
+    text: "You're on this floor tonight? Then listen. Around midnight the lift moves by itself. Ding\u2026 ding\u2026"
+  - speaker: Mr. Rahim
+    text: And the doors open on a floor that isn't there. Thirteen, they call it. Ward 13.
+  - speaker: '{player}'
+    text: A floor that isn't there?
+  - speaker: Mr. Rahim
+    text: "My wife's cousin cleaned this building forty years ago. He said they closed that ward after\u2026 well."
+  - speaker: Mr. Rahim
+    text: Aise mat dekho mujhe. Ask the guard. Kareem has been here longer than these walls.
