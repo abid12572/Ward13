@@ -18,7 +18,7 @@ namespace Ward13.EditorTools
     {
         const string Chars = "Assets/_Ward13/Models/Characters";
         const string OutDir = "Assets/_Ward13/Prefabs/Player/PlayableCharacters";
-        const string Controller = "Assets/_Ward13/Animations/Mixamo/Shared/Character_TestLocomotion.controller";
+        const string Controller = Ward13Animations.PlayerController;
         static readonly string[] Scenes =
         {
             "Assets/_Ward13/Scenes/VerticalSlice/Hospital_V2.unity",
@@ -31,11 +31,11 @@ namespace Ward13.EditorTools
             ("haiderPrefab", "Player1", 1.75f), ("areebaPrefab", "Player2", 1.78f), ("abidPrefab", "Player3", 1.62f),
         };
 
-        [MenuItem("Ward 13/6. Build Playable Prefabs + Use Them In Game Scenes")]
+        [MenuItem("Ward 13/4. Build Player Prefabs + Use Them In Game Scenes")]
         static void Run()
         {
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Controller);
-            if (controller == null) { EditorUtility.DisplayDialog("Ward 13", "Run 5. Build Character Test Scene first (it builds the animator controller).", "OK"); return; }
+            if (controller == null) { EditorUtility.DisplayDialog("Ward 13", "Run Ward 13 > 3. Build Player Animator Controller first.", "OK"); return; }
             if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder("Assets/_Ward13/Prefabs/Player", "PlayableCharacters");
 
             var refs = new Dictionary<string, (long id, string guid)>();
@@ -97,7 +97,7 @@ namespace Ward13.EditorTools
             string report = string.Join("\n", log);
             Debug.Log("[Ward 13] Playable prefabs:\n" + report);
             File.WriteAllText(Path.GetFullPath("../CharacterWork/playable_prefabs.txt"), report);
-            EditorUtility.DisplayDialog("Ward 13", report + "\n\nPlay MainMenu (or CharacterSelection) and pick a character.\nRun 8 to label the selection cards Player 1, 2, 3.", "OK");
+            EditorUtility.DisplayDialog("Ward 13", report + "\n\nPlay MainMenu (or CharacterSelection) and pick a character.\nRun 6 to label the selection cards Player 1, 2, 3.", "OK");
         }
     }
 }

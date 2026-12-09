@@ -12,8 +12,11 @@ namespace Ward13.Characters
     [RequireComponent(typeof(CharacterController))]
     public class PlayableCharacterAnimator : MonoBehaviour
     {
-        // Reference speeds of the clips for a humanScale-1 body (measured by the character QA tools).
-        const float RefWalk = 1.61f, RefRun = 4.02f, RefCrouch = 1.14f;
+        // Reference speeds of the clips for a humanScale-1 body (m/s the feet actually travel in each clip).
+        // Also used as the blend-tree thresholds of Player_Locomotion.controller.
+        public const float RefWalk = 1.61f, RefRun = 4.02f;
+        public const float CrouchClipTimeScale = 0.6f;                  // the sneak walk is played at 60% speed
+        public const float RefCrouch = 1.90f * CrouchClipTimeScale;     // = 1.14
 
         [Tooltip("Set ThirdPersonMovement's walk / sprint speeds from the animations so the feet stay planted.")]
         public bool matchAnimationSpeeds = true;

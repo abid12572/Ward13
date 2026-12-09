@@ -7,21 +7,18 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using Ward13.Tools;
 
 namespace Ward13.EditorTools
 {
     /// <summary>
-    /// Imports the Mixamo-rigged Tripo characters and drops a moving preview into the open scene.
-    /// Menu: Ward 13 > 3. Import Rigged Characters, then Ward 13 > 4. Character Preview (current scene).
+    /// Imports the Mixamo-rigged Tripo characters: Humanoid avatar, real-world height, textures pulled out of the FBX.
+    /// Menu: Ward 13 > 2. Import Rigged Characters.
     /// Works on every Assets/_Ward13/Models/Characters/&lt;Name&gt;/&lt;Name&gt;_rigged.fbx.
     /// </summary>
     public static class Ward13CharacterSetup
     {
         const string CharactersRoot = "Assets/_Ward13/Models/Characters";
-        const string MixamoRoot = "Assets/_Ward13/Animations/Mixamo";
-        const string PreviewControllerPath = MixamoRoot + "/Shared/Character_LocomotionPreview.controller";
-
+        
         // Target standing height in metres (art direction brief: adults 1.60-1.85 m, Hale about 1.90 m).
         static readonly Dictionary<string, float> TargetHeights = new Dictionary<string, float>
         {
@@ -31,8 +28,8 @@ namespace Ward13.EditorTools
             { "MrRahim", 1.68f }, { "Ayesha_Visitor", 1.60f },
         };
 
-        // ---------- Step 3: Humanoid avatar, real-world height, textures pulled out of the FBX ----------
-        [MenuItem("Ward 13/3. Import Rigged Characters (Humanoid + height + textures)")]
+        // ---------- Step 2: Humanoid avatar, real-world height, textures pulled out of the FBX ----------
+        [MenuItem("Ward 13/2. Import Rigged Characters (Humanoid + height + textures)")]
         public static void ImportRiggedCharacters()
         {
             string[] paths = AssetDatabase.FindAssets("t:Model", new[] { CharactersRoot })
@@ -86,8 +83,8 @@ namespace Ward13.EditorTools
                 // Tripo shoes are solid blocks weighted partly to the toe bone, and bending it folds the shoe in half.
                 HumanDescription hd = importer.humanDescription;
                 hd.human = LockToes(hd.human);
-                // Shoulder fix chosen by A/B test (see Ward13ShoulderLab): limit how far the upper arms drop.
-                hd = Ward13ShoulderLab.Apply(hd, Ward13ShoulderLab.GameDefault);
+                // Shoulder fix chosen by A/B tests (25 Nov + 2 Dec): limit how far the upper arms drop (-50 deg).
+                hd = LimitArmDrop(hd, -50f);
                 importer.humanDescription = hd;
                 importer.SaveAndReimport();
 
@@ -104,7 +101,33 @@ namespace Ward13.EditorTools
 
             EditorUtility.DisplayDialog("Ward 13",
                 "Imported " + paths.Length + " character(s):\n\n" + string.Join("\n", report) +
-                "\n\nNext: run Ward 13 > 5. Build Character Test Scene.", "OK");
+                "\n\nNext: run Ward 13 > 3. Build Player Animator Controller, then 4. Build Player Prefabs.", "OK");
+        }
+
+        /// <summary>
+        /// Stops the auto-rigged shoulder skin from ballooning when the A-pose arms come down to the sides: limits the
+        /// upper arms' "Down-Up" muscle to armDownMin degrees (Unity default is -60). Twist made no visible difference.
+        /// </summary>
+        static HumanDescription LimitArmDrop(HumanDescription hd, float armDownMin)
+        {
+            HumanBone[] bones = hd.human.ToArray();
+            for (int i = 0; i < bones.Length; i++)
+            {
+                if (bones[i].humanName != "LeftUpperArm" && bones[i].humanName != "RightUpperArm") continue;
+                int boneIndex = System.Array.IndexOf(HumanTrait.BoneName, bones[i].humanName);
+                Vector3 min = Vector3.zero, max = Vector3.zero;
+                for (int dof = 0; dof < 3; dof++)
+                {
+                    int m = HumanTrait.MuscleFromBone(boneIndex, dof);
+                    if (m < 0) continue;
+                    float dMin = HumanTrait.GetMuscleDefaultMin(m), dMax = HumanTrait.GetMuscleDefaultMax(m);
+                    if (HumanTrait.MuscleName[m].Contains("Down-Up")) dMin = armDownMin;
+                    min[dof] = dMin; max[dof] = dMax;
+                }
+                bones[i].limit = new HumanLimit { useDefaultValues = false, min = min, max = max, center = Vector3.zero };
+            }
+            hd.human = bones;
+            return hd;
         }
 
         static HumanBone[] LockToes(HumanBone[] bones)
@@ -278,141 +301,6 @@ namespace Ward13.EditorTools
             Object.DestroyImmediate(baked);
             Object.DestroyImmediate(go);
             return maxY > minY ? maxY - minY : 0f;
-        }
-
-        // ---------- Step 4: put a character in the open scene, cycling idle -> walk -> run ----------
-        [MenuItem("Ward 13/4. Character Preview (current scene)")]
-        public static void CharacterPreview()
-        {
-            string[] paths = AssetDatabase.FindAssets("t:Model", new[] { CharactersRoot })
-                .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(p => p.EndsWith("_rigged.fbx"))
-                .OrderBy(p => p)
-                .ToArray();
-            if (paths.Length == 0)
-            {
-                EditorUtility.DisplayDialog("Ward 13", "Run Ward 13 > 3. Import Rigged Characters first.", "OK");
-                return;
-            }
-
-            AnimatorController controller = BuildPreviewController();
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            Vector3 origin = player != null ? player.transform.position + player.transform.right * 2f : Vector3.zero;
-            Vector3 right = player != null ? player.transform.right : Vector3.right;
-            Quaternion faceCamera = player != null ? Quaternion.LookRotation(-player.transform.forward) : Quaternion.identity;
-
-            Undo.IncrementCurrentGroup();
-            int group = Undo.GetCurrentGroup();
-            GameObject parent = GameObject.Find("CharacterPreview");
-            if (parent == null)
-            {
-                parent = new GameObject("CharacterPreview");
-                Undo.RegisterCreatedObjectUndo(parent, "Character Preview");
-            }
-
-            GameObject last = null;
-            for (int i = 0; i < paths.Length; i++)
-            {
-                string name = Path.GetFileNameWithoutExtension(paths[i]).Replace("_rigged", "");
-                if (parent.transform.Find(name) != null) continue;   // already placed
-
-                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i]);
-                var go = (GameObject)PrefabUtility.InstantiatePrefab(asset, parent.transform);
-                go.name = name;
-                // Two rows of up to 6, then drop onto whatever floor is below.
-                Vector3 back = Vector3.Cross(right, Vector3.up).normalized;
-                Vector3 pos = origin + right * (1.2f * (i % 6)) + back * (1.8f * (i / 6));
-                if (Physics.Raycast(pos + Vector3.up * 3f, Vector3.down, out RaycastHit hit, 10f,
-                        ~0, QueryTriggerInteraction.Ignore))
-                    pos.y = hit.point.y;
-                go.transform.position = pos;
-                go.transform.rotation = faceCamera;
-
-                Animator anim = go.GetComponent<Animator>();
-                if (anim == null) anim = go.AddComponent<Animator>();
-                anim.runtimeAnimatorController = controller;
-                anim.applyRootMotion = false;
-                var cycler = go.AddComponent<CharacterPreviewCycler>();
-                cycler.phaseOffset = i * 0.7f;
-                last = go;
-            }
-
-            Undo.CollapseUndoOperations(group);
-            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
-            if (last != null) { Selection.activeGameObject = last; SceneView.FrameLastActiveSceneView(); }
-
-            EditorUtility.DisplayDialog("Ward 13",
-                "Characters placed under 'CharacterPreview', 2 m to the right of the player.\n\n" +
-                "Press Play: each one cycles Idle (3 s) -> Walk (3 s) -> Run (3 s).\n" +
-                "Delete the 'CharacterPreview' object when you are done; do not save it into a shared scene.", "OK");
-        }
-
-        // ---------- Helper: point the Scene view at the selected character from the side ----------
-        [MenuItem("Ward 13/Tools/Scene View: Side Of Selection _F8")]
-        public static void SideViewOfSelection()
-        {
-            var sel = Selection.activeTransform;
-            var view = SceneView.lastActiveSceneView;
-            if (sel == null || view == null) return;
-            Transform root = sel.GetComponentInParent<Animator>() ? sel.GetComponentInParent<Animator>().transform : sel;
-            Vector3 target = root.position + Vector3.up * 0.9f;
-            Quaternion look = Quaternion.LookRotation(-root.right, Vector3.up) * Quaternion.Euler(8f, 0f, 0f);
-            view.LookAt(target, look, 1.4f, false, false);
-        }
-
-        // ---------- Helper: in Play mode, check every preview character's hips stay near its feet ----------
-        [MenuItem("Ward 13/Tools/Check Character Preview (Play mode)")]
-        public static void CheckPreview()
-        {
-            GameObject parent = GameObject.Find("CharacterPreview");
-            if (parent == null || !Application.isPlaying)
-            {
-                EditorUtility.DisplayDialog("Ward 13", "Run Ward 13 > 4. Character Preview, press Play, then run this.", "OK");
-                return;
-            }
-            var lines = new List<string>();
-            int bad = 0;
-            foreach (Animator a in parent.GetComponentsInChildren<Animator>())
-            {
-                Transform hips = a.isHuman ? a.GetBoneTransform(HumanBodyBones.Hips) : null;
-                Transform head = a.isHuman ? a.GetBoneTransform(HumanBodyBones.Head) : null;
-                if (hips == null) { lines.Add($"{a.name}: NO HUMANOID HIPS"); bad++; continue; }
-                Vector3 local = hips.position - a.transform.position;
-                float headY = head != null ? head.position.y - a.transform.position.y : 0f;
-                bool ok = local.y > 0.6f && local.y < 1.3f && new Vector2(local.x, local.z).magnitude < 0.5f && headY > 1.2f;
-                if (!ok) bad++;
-                lines.Add($"{a.name}: hips {local.y:0.00} m, head {headY:0.00} m  {(ok ? "OK" : "PROBLEM")}");
-            }
-            string msg = string.Join("\n", lines);
-            Debug.Log("[Ward 13] Character check:\n" + msg);
-            EditorUtility.DisplayDialog("Ward 13", (bad == 0 ? "All characters OK\n\n" : bad + " problem(s)\n\n") + msg, "OK");
-        }
-
-        static AnimatorController BuildPreviewController()
-        {
-            var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(PreviewControllerPath);
-            if (existing != null) return existing;
-
-            AnimatorController c = AnimatorController.CreateAnimatorControllerAtPath(PreviewControllerPath);
-            c.AddParameter("Speed", AnimatorControllerParameterType.Float);
-            c.CreateBlendTreeInController("Locomotion", out BlendTree tree, 0);
-            tree.blendType = BlendTreeType.Simple1D;
-            tree.blendParameter = "Speed";
-            tree.useAutomaticThresholds = false;
-            AddClip(tree, MixamoRoot + "/Shared/YBot_Reference_WithSkin_BreathingIdle.fbx", 0f);
-            AddClip(tree, MixamoRoot + "/Shared/Walk_InPlace.fbx", 4f);   // player walk speed
-            AddClip(tree, MixamoRoot + "/Shared/Run_InPlace.fbx", 7f);    // player sprint speed
-            AssetDatabase.SaveAssets();
-            return c;
-        }
-
-        static void AddClip(BlendTree tree, string fbxPath, float threshold)
-        {
-            AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(fbxPath)
-                .OfType<AnimationClip>()
-                .FirstOrDefault(a => !a.name.StartsWith("__preview__"));
-            if (clip == null) { Debug.LogWarning("[Ward 13] Missing clip: " + fbxPath); return; }
-            tree.AddChild(clip, threshold);
         }
     }
 }
