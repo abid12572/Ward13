@@ -9,13 +9,14 @@ namespace Ward13.Story
 {
     /// <summary>
     /// Hospital-level rules for Abid's ElevatorControl: by day the 13 button is hidden (and refused if pressed);
-    /// at night the lift dings to pull the player over, 13 appears, and pressing it ends the demo with the
-    /// "WARD 13 – Under development" card, then returns to the main menu.
+    /// at night the lift dings to pull the player over, 13 appears, and pressing it takes the player to Level 2
+    /// (the Ward13 scene). The old "Under development" card only shows if that scene is missing from the build.
     /// </summary>
     public class ElevatorPanel : MonoBehaviour
     {
         public float dingInterval = 14f;
         public string mainMenuScene = "MainMenu";
+        public string ward13Scene = "Ward13";
         [TextArea] public string panelThought = "Twelve buttons. And… thirteen. That wasn't there before.";
         [TextArea] public string pressThought = "Kareem said not to…";
         [TextArea(4, 8)] public string endCard =
@@ -136,6 +137,12 @@ namespace Ward13.Story
             fader.SetColor(Color.black);
             yield return fader.FadeTo(1f, 1.2f);
             yield return new WaitForSecondsRealtime(0.8f);
+
+            if (Application.CanStreamedLevelBeLoaded(ward13Scene))
+            {
+                SceneManager.LoadScene(ward13Scene);   // the screen stays black; WardIntro fades it in
+                yield break;
+            }
 
             var card = TitleCard.Show(endCard, 0f, 60f);
             yield return card.FadeText(1f, 1.5f);

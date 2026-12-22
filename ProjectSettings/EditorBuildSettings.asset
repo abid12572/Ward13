@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Ward13/Scenes/Hospital_V2.unity
     guid: ecc2eadb9a55a0a46800e5d8bd1ec1e0
+  - enabled: 1
+    path: Assets/_Ward13/Scenes/Ward13.unity
+    guid: 2428512cf0d08b746a901cd23128741d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
