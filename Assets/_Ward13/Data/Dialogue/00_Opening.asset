@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 00_Opening
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Thought
-    text: "\u2026Sar bohat bhaari hai. Main kahan hoon?"
+  - speaker: "Thought"
+    text: "\u2026Sar itna bhaari kyun lag raha hai? Main kahan hoon?"

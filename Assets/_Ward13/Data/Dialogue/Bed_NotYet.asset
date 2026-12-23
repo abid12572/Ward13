@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Bed_NotYet
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Thought
-    text: "Abhi neend nahi aa rahi\u2026 (finish your objective first)"
+  - speaker: "Thought"
+    text: "Abhi neend nahi aa rahi. Pehle jo kaam reh gaya hai woh kar loon."

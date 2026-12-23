@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: 04_Ayesha_Fire
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Ayesha
-    text: "Sorry \u2013 I'm waiting for my brother's results. They said twenty minutes. That was two hours ago."
-  - speaker: '{player}'
-    text: Lambi raat hai?
-  - speaker: Ayesha
-    text: My nani was a nurse here, years ago. She never talked about it, except once.
-  - speaker: Ayesha
-    text: She said there was a fire upstairs. A whole ward. And the next week everyone acted like it never happened.
-  - speaker: Ayesha
-    text: Ajeeb baat hai na, itni bari cheez bhool jana?
+  - speaker: "Ayesha"
+    text: "Sorry, main bhai ki reports ka wait kar rahi hoon. Kaha tha bees minute lagenge. Do ghante ho gaye hain."
+  - speaker: "{player}"
+    text: "Lambi raat hai, haan?"
+  - speaker: "Ayesha"
+    text: "Meri nani yahan nurse thin, bohat saal pehle. Is jagah ki baat kabhi nahi karti thin. Bas ek dafa ki thi."
+  - speaker: "Ayesha"
+    text: "Kehti thin upar aag lagi thi. Poora ward jal gaya. Aur agle hafte sab aise thay jaise kuch hua hi nahi."
+  - speaker: "{player}"
+    text: "Kisi ne poocha bhi nahi?"
+  - speaker: "Ayesha"
+    text: "Nahi. Ajeeb baat hai na? Itni bari cheez koi kaise bhool sakta hai?"

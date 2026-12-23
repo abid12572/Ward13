@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: 06_Kareem_Warning
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Mr. Kareem
-    text: "Visiting hours are over, beta. Oh \u2013 you're the patient from Room 1."
-  - speaker: '{player}'
-    text: Mr. Rahim said you'd know about Ward 13.
-  - speaker: Mr. Kareem
-    text: (long pause) Rahim bohat bolta hai.
-  - speaker: Mr. Kareem
-    text: Thirty-one years I've sat at this desk. Some things I saw here, I don't talk about.
-  - speaker: Mr. Kareem
-    text: "So listen carefully. If you ever see thirteen appear on that elevator \u2013 don't press it."
-  - speaker: Mr. Kareem
-    text: Ab jao, so jao. Aur darwaza band rakhna.
+  - speaker: "Mr. Kareem"
+    text: "Visiting hours khatam ho gaye, beta. Acha\u2026 tum Room 1 wale patient ho."
+  - speaker: "{player}"
+    text: "Rahim sahab keh rahe thay aap ko Ward 13 ka pata hai."
+  - speaker: "Mr. Kareem"
+    text: "(lambi khamoshi) Rahim bohat bolta hai."
+  - speaker: "Mr. Kareem"
+    text: "Ikattees saal se is desk pe betha hoon. Kuch cheezein aisi dekhi hain jin ki main baat nahi karta."
+  - speaker: "{player}"
+    text: "Matlab\u2026 woh sach hai?"
+  - speaker: "Mr. Kareem"
+    text: "Bas ek baat yaad rakhna. Agar raat ko lift mein terah number nazar aaye\u2026 to usay dabana mat."
+  - speaker: "Mr. Kareem"
+    text: "Ab jao, so jao. Aur darwaza band rakhna."

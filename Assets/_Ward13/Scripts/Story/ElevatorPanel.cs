@@ -17,8 +17,8 @@ namespace Ward13.Story
         public float dingInterval = 14f;
         public string mainMenuScene = "MainMenu";
         public string ward13Scene = "Ward13";
-        [TextArea] public string panelThought = "Twelve buttons. And… thirteen. That wasn't there before.";
-        [TextArea] public string pressThought = "Kareem said not to…";
+        [TextArea] public string panelThought = "Barah button… aur yeh terah? Yeh pehle to yahan nahi tha.";
+        [TextArea] public string pressThought = "Kareem chacha ne mana kiya tha…";
         [TextArea(4, 8)] public string endCard =
             "<size=150%><color=#C0392B><b>WARD 13</b></color></size>\n<size=70%>Under development</size>\n\n" +
             "<size=55%>Abhi 60% bana hai – 100% hone ka intezar karein to see what's inside…\n\n<i>Kareem ne mana kiya tha na?</i></size>";

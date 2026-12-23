@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: 05_Sara_NoWard13
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: '{player}'
-    text: Sister Sara, what is Ward 13?
-  - speaker: Sara
-    text: "(laughs) Rahim sahab ne phir se kahaniyan suna di? There is no Ward 13. Look at the lift \u2013 it goes to twelve."
-  - speaker: '{player}'
-    text: And the fire?
-  - speaker: Sara
-    text: I've worked here six years, {player}. I've never heard of any fire.
-  - speaker: Sara
-    text: "Ask Kareem at the security desk if you don't believe me. Phir seedha bed \u2013 gyarah baje lights off."
+  - speaker: "{player}"
+    text: "Sister Sara, yeh Ward 13 kya hai?"
+  - speaker: "Sara"
+    text: "(hans kar) Rahim sahab ne phir kahaniyan suna din? Koi Ward 13 nahi hai. Lift dekh lein, sirf barah tak jati hai."
+  - speaker: "{player}"
+    text: "Aur woh aag?"
+  - speaker: "Sara"
+    text: "Chay saal se yahan kaam kar rahi hoon, {player}. Kisi aag ka nahi suna."
+  - speaker: "Sara"
+    text: "Yaqeen nahi aata to security desk pe Kareem chacha se pooch lein. Phir seedha bed pe. Gyarah baje lights off."

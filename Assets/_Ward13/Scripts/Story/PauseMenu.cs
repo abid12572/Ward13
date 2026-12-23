@@ -20,7 +20,7 @@ namespace Ward13.Story
         [SerializeField] string mainMenuScene = "MainMenu";
 
         public static bool IsPaused { get; private set; }
-        bool frozeOnOpen;
+        bool frozeOnOpen, liftPanelOpen;
 
         void Awake()
         {
@@ -41,17 +41,23 @@ namespace Ward13.Story
             if (IsPaused && TitleCardVisible()) { IsPaused = false; panel.SetActive(false); Time.timeScale = 1f; return; }
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
             if (IsPaused) { Resume(); return; }
-            // Esc already closes Abid's elevator panel, and the end card owns the screen.
-            var lift = GameObject.Find("Elevator Floor Selection");
-            if (lift && lift.transform.Find("Elevator modal") is Transform m && m.gameObject.activeSelf) return;
-            if (TitleCardVisible()) return;
+            // Esc already closes the elevator panel, and the end card owns the screen.
+            if (liftPanelOpen || TitleCardVisible()) return;
             Pause();
+        }
+
+        /// <summary>Remembered at the end of the frame: the panel may already have closed itself when Update runs.</summary>
+        void LateUpdate()
+        {
+            var lift = GameObject.Find("Elevator Floor Selection");
+            liftPanelOpen = lift && lift.transform.Find("Elevator modal") is Transform m && m.gameObject.activeSelf;
         }
 
         static bool TitleCardVisible()
         {
+            // The card object can be there without showing anything (Ward 13), so its text and the black screen count.
             var card = FindFirstObjectByType<TitleCard>();
-            return card != null && card.gameObject.activeInHierarchy;
+            return (card != null && card.Text.alpha > 0.01f) || ScreenFader.Instance.Alpha > 0.5f;
         }
 
         public void Pause()
@@ -72,13 +78,15 @@ namespace Ward13.Story
             panel.SetActive(false);
             Time.timeScale = 1f;
             if (frozeOnOpen) PlayerFreeze.Set(false);
-            if (!PlayerFreeze.Frozen) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+            Cursor.lockState = CursorLockMode.Locked;     // also after a pause during a talk or inside a locker
+            Cursor.visible = false;
         }
 
         public void MainMenu()
         {
             IsPaused = false;
             Time.timeScale = 1f;
+            PlayerFreeze.Set(false);           // the flag survives scene changes
             ScreenFader.Instance.SetAlpha(0f);
             HospitalStory.IsNight = false;
             Cursor.lockState = CursorLockMode.None;
@@ -131,7 +139,7 @@ namespace Ward13.Story
             menu.MakeButton(card.transform, "QuitButton", "QUIT", 0.36f, titleFont, menu.Quit);
 
             var help = Text(card.transform, "Controls",
-                "W A S D  move   ·   Shift  sprint   ·   C  crouch\nE  talk / interact   ·   Mouse  look   ·   Esc  pause",
+                "W A S D  chalna   ·   Shift  bhaagna   ·   Mouse  dekhna\nE  baat karna / use karna   ·   Esc  pause",
                 20, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.25f));
             help.color = new Color(0.75f, 0.75f, 0.75f);
             dim.SetActive(false);

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Idle_Kareem
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Mr. Kareem
-    text: Jao beta, so jao.
+  - speaker: "Mr. Kareem"
+    text: "Jao beta, so jao."

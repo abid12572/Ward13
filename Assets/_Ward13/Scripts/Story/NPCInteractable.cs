@@ -72,6 +72,7 @@ namespace Ward13.Story
 
         void Update()
         {
+            if (anim) anim.SetBool(TalkId, IsTalking && !sitting && DialogueUI.OtherSpeaks);   // listen while the player speaks
             if (faceTarget != null && !sitting)
             {
                 Vector3 to = faceTarget.position - transform.position;

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Idle_Ayesha
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Ayesha
-    text: "Abhi bhi wait kar rahi hoon. Inke \"twenty minutes\" bhi Ward 13 jaise hain \u2013 sab kehte hain, kisi ne dekhe nahi."
+  - speaker: "Ayesha"
+    text: "Abhi bhi wait kar rahi hoon. In ke \"bees minute\" bhi Ward 13 jaise hain. Sab kehte hain, kisi ne dekhe nahi."

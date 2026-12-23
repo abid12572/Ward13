@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: 07_Night_Wake
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Thought
-    text: "\u2026Yeh lift thi? Is waqt?"
+  - speaker: "Thought"
+    text: "\u2026Yeh lift ki awaz thi? Is waqt?"

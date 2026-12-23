@@ -9,6 +9,13 @@ namespace Ward13.Level2
         public string title;
         [TextArea(4, 14)] public string text;
 
-        public void Interact() => WardUI.Instance.Read(title, text);
+        public bool WasRead { get; private set; }
+
+        public void Interact()
+        {
+            WasRead = true;
+            WardUI.Instance.Read(title, text);
+            WardProgress.Instance.ShowObjective();
+        }
     }
 }

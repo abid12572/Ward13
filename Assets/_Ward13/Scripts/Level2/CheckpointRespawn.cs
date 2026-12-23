@@ -7,28 +7,31 @@ using Ward13.Story;
 namespace Ward13.Level2
 {
     /// <summary>
-    /// Remembers the last checkpoint the player walked past (the child objects of this one).
-    /// When he dies: the view falls to the floor, black screen, then he is put back at the checkpoint
+    /// Every finished objective is a checkpoint: the place where the player stood at that moment is remembered.
+    /// When he dies: the view falls to the floor, black screen, then he is put back there
     /// with full health and the enemy far away. Puzzle progress is kept.
     /// </summary>
     public class CheckpointRespawn : MonoBehaviour
     {
-        public float touchDistance = 1.5f;     // along the corridor
-        public string deathText = "He got you.";
+        [TextArea] public string deathText = "Dr. Hale ne tumhein pakar liya.\n<size=45%><color=#999999>Aakhri checkpoint se dobara…</color></size>";
 
-        public Transform Current { get; private set; }
-        bool dying;
+        Vector3 place;                         // the checkpoint
+        Quaternion facing;
+        bool saved, dying;
 
-        void OnEnable() => PlayerHealth.Died += Die;
-        void OnDisable() => PlayerHealth.Died -= Die;
+        void OnEnable() { PlayerHealth.Died += Die; WardProgress.StepDone += Save; }
+        void OnDisable() { PlayerHealth.Died -= Die; WardProgress.StepDone -= Save; }
 
         void Update()
         {
-            if (!Current) Current = transform.GetChild(0);
-            if (dying || PlayerStealth.Current == null) return;
-            float z = PlayerStealth.Current.transform.position.z;
-            foreach (Transform point in transform)
-                if (Mathf.Abs(point.position.z - z) < touchDistance) Current = point;
+            if (!saved && PlayerStealth.Current != null) Save();      // the start of the ward
+        }
+
+        void Save()
+        {
+            Transform player = PlayerStealth.Current.transform;
+            place = player.position; facing = player.rotation;
+            saved = true;
         }
 
         void Die(EnemyAI enemy)
@@ -75,7 +78,7 @@ namespace Ward13.Level2
             foreach (Renderer r in player.GetComponentsInChildren<Renderer>()) r.forceRenderingOff = false;
             var body = player.GetComponent<CharacterController>();
             body.enabled = false;              // a CharacterController ignores teleports while it is on
-            player.SetPositionAndRotation(new Vector3(Current.position.x, player.position.y, Current.position.z), Current.rotation);
+            player.SetPositionAndRotation(place, facing);
             body.enabled = true;
             PlayerHealth.Instance.HealFully();
 
@@ -83,7 +86,7 @@ namespace Ward13.Level2
             PatrolRoute route = enemy.patrolRoute;
             Vector3 far = route.GetPoint(0);
             for (int i = 1; i < route.Count; i++)
-                if (Vector3.Distance(route.GetPoint(i), Current.position) > Vector3.Distance(far, Current.position)) far = route.GetPoint(i);
+                if (Vector3.Distance(route.GetPoint(i), place) > Vector3.Distance(far, place)) far = route.GetPoint(i);
             enemy.Agent.Warp(far);
             enemy.Perception.ConsumeNoise(out _);
             enemy.GetComponent<EnemyAttack>().Continue();

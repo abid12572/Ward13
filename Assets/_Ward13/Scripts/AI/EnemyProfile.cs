@@ -23,7 +23,6 @@ namespace Ward13.AI
         [Range(10f, 360f)] public float viewAngle = 110f;
         [Tooltip("Within this radius the enemy senses the player in any direction (unless hidden).")]
         public float closeSenseRadius = 2.0f;
-        [Range(0.1f, 1f)] public float crouchViewMultiplier = 0.6f;
         [Tooltip("Height on the player the line-of-sight ray aims at.")]
         public float playerTargetHeight = 1.4f;
         [Tooltip("Seconds between line-of-sight raycasts. 0.1 = 10 checks per second, plenty for horror pacing.")]

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 public class MainMenuUI : MonoBehaviour
 {
@@ -35,15 +36,33 @@ public class MainMenuUI : MonoBehaviour
         SetMouseSensitivity(savedSensitivity);
     }
 
+    private void Update()
+    {
+        // Esc goes one step back: controls page -> settings -> menu
+        if (!settingsPanel.activeSelf || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        Transform controls = settingsPanel.transform.Find("KeyboardControlsPanel");
+        if (controls && controls.gameObject.activeSelf) controls.gameObject.SetActive(false);
+        else CloseSettings();
+    }
+
     public void OpenSettings()
     {
         settingsPanel.SetActive(true);
+        ShowMenuButtons(false);
     }
 
     public void CloseSettings()
     {
         settingsPanel.SetActive(false);
+        ShowMenuButtons(true);
         PlayerPrefs.Save();
+    }
+
+    /// <summary>The buttons behind the settings page could still be clicked, so they are hidden meanwhile.</summary>
+    private void ShowMenuButtons(bool show)
+    {
+        foreach (string button in new[] { "NewGameButton", "SettingsButton", "QuitButton" })
+            settingsPanel.transform.parent.Find(button).gameObject.SetActive(show);
     }
 
     public void SetMasterVolume(float volume)

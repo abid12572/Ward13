@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: 02b_Malik_Ward13
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: '{player}'
-    text: "Doctor\u2026 what is Ward 13?"
-  - speaker: Dr. Malik
-    text: (pause) This hospital has twelve wards. It has always had twelve.
-  - speaker: Dr. Malik
-    text: Hospitals are full of stories, {player}. Please don't spend your night listening to them.
+  - speaker: "{player}"
+    text: "Doctor sahab\u2026 yeh Ward 13 kya cheez hai?"
+  - speaker: "Dr. Malik"
+    text: "(ruk kar) Is hospital mein barah ward hain. Hamesha se barah hi thay."
+  - speaker: "{player}"
+    text: "Lekin sab log to\u2026"
+  - speaker: "Dr. Malik"
+    text: "Hospital mein har roz nayi kahani banti hai, {player}. Raat ko yeh sab mat sunein. So jayen."

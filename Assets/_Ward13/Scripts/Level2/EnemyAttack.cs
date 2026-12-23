@@ -62,7 +62,7 @@ namespace Ward13.Level2
             {
                 PlayerHealth.Instance.Hit(ai);
                 if (PlayerHealth.Instance.Hits >= PlayerHealth.Instance.maxHits) yield break;      // CheckpointRespawn takes over
-                WardProgress.Say(PlayerHealth.Instance.Hits == 1 ? "He is slow after a swing. RUN!" : "One more hit and I am dead. RUN!");
+                AdamGuide.SpeakOnce(PlayerHealth.Instance.Hits == 1 ? "Waar ke baad woh ruk jata hai. BHAAGO!" : "Ek aur laga to sab khatam! BHAAGO!");
             }
 
             yield return new WaitForSeconds(recoverTime * 0.4f);

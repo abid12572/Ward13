@@ -176,19 +176,19 @@ namespace Ward13.Story
         {
             string objective;
             NPCInteractable a = null, b = null;
-            if (IsNight) objective = "Something is calling the elevator…";
-            else if (!saraWakeDone) { objective = "Talk to Nurse Sara"; a = sara; }
-            else if (!malikDone) { objective = "See Dr. Malik in the Consultation Room (Clinical Wing)"; a = malik; }
+            if (IsNight) objective = "Lift se awaz aa rahi hai… jaa kar dekho";
+            else if (!saraWakeDone) { objective = "Nurse Sara se baat karo"; a = sara; }
+            else if (!malikDone) { objective = "Dr. Malik se milo (Clinical Wing, Consultation Room)"; a = malik; }
             else if (!RumoursHeard)
             {
                 int n = (rahimDone ? 1 : 0) + (ayeshaDone ? 1 : 0);
-                objective = $"Look around – the patients and visitors talk ({n}/2)\n<size=80%>Patient Room 02 · Waiting Area</size>";
+                objective = $"Logon se baat karo, yahan kuch to chhupaya ja raha hai ({n}/2)\n<size=80%>Patient Room 02 · Waiting Area</size>";
                 if (!rahimDone) a = rahim;
                 if (!ayeshaDone) b = ayesha;
             }
-            else if (!saraWardDone) { objective = "Ask Nurse Sara about Ward 13 (Nurse Station)"; a = sara; }
-            else if (!kareemDone) { objective = "Ask the security guard by the elevators"; a = kareem; }
-            else objective = "Go back to your room and rest (your bed, Patient Room 01)";
+            else if (!saraWardDone) { objective = "Nurse Sara se Ward 13 ka poocho (Nurse Station)"; a = sara; }
+            else if (!kareemDone) { objective = "Lift ke paas security guard Kareem se poocho"; a = kareem; }
+            else objective = "Apne kamre mein ja kar so jao (Patient Room 01)";
 
             foreach (var npc in new[] { sara, malik, rahim, ayesha, kareem })
                 if (npc) npc.ShowMarker(npc == a || npc == b);

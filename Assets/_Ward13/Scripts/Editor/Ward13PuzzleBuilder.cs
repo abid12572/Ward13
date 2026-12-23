@@ -49,14 +49,17 @@ namespace Ward13.EditorTools
             PlaceFuseBox();
             PlaceXRays();
             PlaceLocker13();
+            PlaceSafe();
+            PlaceBreakers();
             PlaceGenerator();
             PlaceExit();
             PlacePapers();
             PlaceHidingLockers();
             progress.fuseBox = root.Find("FuseBox"); progress.xrayBoard = root.Find("XRayBoard"); progress.locker13 = root.Find("Locker13_CodeLock");
+            progress.safe = root.Find("Hale_Safe"); progress.breakers = root.Find("Breakers");
             progress.generator = root.Find("Generator_Starter"); progress.exit = root.Find("EmergencyExit");
             PlaceFootprints();
-            if (!Object.FindFirstObjectByType<PauseMenu>(FindObjectsInactive.Include)) PauseMenu.Build(root, null);
+            PlaceScreens();
             Ward13EnemyBuilder.Rebake();
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -78,19 +81,62 @@ namespace Ward13.EditorTools
         static void PlaceStory(WardProgress progress)
         {
             var story = root.gameObject.AddComponent<WardIntro>();
-            // Adam waits in Patient Room 01, opposite the door
-            var adam = Child(root, "Story_Adam", new Vector3(-8.6f, 0, 14.9f), 90);
-            string path = Data + "/W13_Adam.controller";
-            AssetDatabase.DeleteAsset(path);
-            var c = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(path);
-            c.layers[0].stateMachine.AddState("Stare").motion = Ward13EnemyBuilder.Clip("Patient27/Adam_StareIdle");
-            Ward13EnemyBuilder.Model("Patient27_Adam", adam, c);
-            story.adam = adam.gameObject;
+            // Adam waits in Patient Room 01, opposite the door. Afterwards he is only heard (AdamGuide).
+            var adam = Child(root, "Adam_Ghost", new Vector3(-8.6f, 0, 14.9f), 90);
+            var animator = Ward13EnemyBuilder.Model("Patient27_Adam", adam, AdamController());
+            story.adam = adam.gameObject; story.adamAnimator = animator;
             progress.adamsRoom = adam;
-            story.adamView = View("Story_AdamView", new Vector3(-6.3f, 1.5f, 13.9f), new Vector3(-8.6f, 1.38f, 14.9f));
+            root.gameObject.AddComponent<AdamGuide>();
 
             story.hale = GameObject.Find("Ward13_Characters").GetComponentsInChildren<Ward13.AI.EnemyAI>(true).First();
             story.haleView = View("Story_HaleView", new Vector3(.8f, 1.5f, 59.4f), new Vector3(-1.9f, 1.35f, 63.5f));
+        }
+
+        static UnityEditor.Animations.AnimatorController AdamController()
+        {
+            string path = Data + "/W13_Adam.controller";
+            AssetDatabase.DeleteAsset(path);
+            var c = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(path);
+            c.AddParameter("Talk", AnimatorControllerParameterType.Bool);
+            var sm = c.layers[0].stateMachine;
+            var stand = sm.AddState("Stand"); stand.motion = Ward13EnemyBuilder.Clip("Patient27/Adam_StareIdle");
+            sm.defaultState = stand;
+            void Add(string name, string clip, float speed)
+            {
+                var s = sm.AddState(name); s.motion = Ward13EnemyBuilder.Clip(clip); s.speed = speed;
+                var on = stand.AddTransition(s); on.hasExitTime = false; on.duration = .3f; on.AddCondition(UnityEditor.Animations.AnimatorConditionMode.If, 0, name);
+                var off = s.AddTransition(stand); off.hasExitTime = false; off.duration = .3f; off.AddCondition(UnityEditor.Animations.AnimatorConditionMode.IfNot, 0, name);
+            }
+            Add("Talk", "NPC/NPC_TalkingStanding", 1f);
+            return c;
+        }
+
+        /// <summary>The same text design as in the hospital: Cinzel for titles and names, one style of boxes.</summary>
+        static void PlaceScreens()
+        {
+            var font = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>("Assets/_Ward13/UI/Fonts/Cinzel_Title_SDF.asset");
+            var parent = Child(root, "UI", Vector3.zero, 0);
+            ObjectiveHUD.Build(parent, font); DialogueUI.Build(parent, font); TitleCard.Build(parent, font); PauseMenu.Build(parent, font);
+            var go = new GameObject("UI_Ward13", typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler));
+            go.transform.SetParent(parent, false);
+            var canvas = go.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 30;
+            var scaler = go.GetComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;
+            var ui = go.AddComponent<WardUI>();
+            ui.titleFont = font; ui.lockerDoor = Picture("W13_LockerDoor"); ui.lockerSide = Picture("W13_LockerSide");
+        }
+
+        static Sprite Picture(string name)
+        {
+            string path = $"{Data}/{name}.png";
+            var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (imp.textureType != TextureImporterType.Sprite)
+            {
+                imp.textureType = TextureImporterType.Sprite; imp.spriteImportMode = SpriteImportMode.Single; imp.alphaIsTransparency = true; imp.mipmapEnabled = false;
+                imp.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         static Transform View(string name, Vector3 eye, Vector3 look)
@@ -167,6 +213,10 @@ namespace Ward13.EditorTools
             var bank = level.Find("Props/Room_W_41").Cast<Transform>().Where(t => t.name.StartsWith("PF_HV2_StaffLockers")).OrderBy(t => (t.position - near).sqrMagnitude).First();
             var b = BoundsOf(bank);
             var target = Thing<CodeLock>("Locker13_CodeLock", new Vector3(b.center.x, 1.3f, b.max.z + .04f), new Vector3(.55f, .75f, .14f));
+            target.clue = "Adam ke X-rays: har din ke screw gino.\nDAY 1, DAY 2, DAY 3, DAY 4";
+            target.help = "DAY 1: 2,  DAY 2: 7,  DAY 3: 1,  DAY 4: 4.";
+            target.foundLine = "Yahi hai Hale ka keycard! Ab generator ki chabi… woh apne office ki safe mein rakhta hai.";
+            target.emptyLine = "Locker 13. Ab khaali hai.";
             var t = target.transform;
             Box(t, "Lock", Vector3.zero, new Vector3(.2f, .28f, .05f), "DarkSteel");
             Box(t, "Status_Light", new Vector3(0, .09f, .03f), new Vector3(.12f, .04f, .02f), "GlowRed");
@@ -174,6 +224,76 @@ namespace Ward13.EditorTools
             target.greenLight = green;
             Label(t, "Number", "13", new Vector3(0, .36f, .02f), 180, new Vector2(.4f, .3f), new Color(1f, .2f, .12f), true);
             Glow(t, new Vector3(0, .6f, .8f), new Color(1f, .45f, .3f), 2.5f, 3f);
+        }
+
+        /// <summary>The wall safe in Dr. Hale's office, with a page of his diary next to it.</summary>
+        static void PlaceSafe()
+        {
+            float wall = NorthWall(-9.5f, 1.35f, 106.9f);
+            var target = Thing<CodeLock>("Hale_Safe", new Vector3(-9.5f, 1.35f, wall - .1f), new Vector3(.6f, .6f, .24f));
+            target.title = "SAFE"; target.code = "1327"; target.holds = CodeLock.Item.GeneratorKey;
+            target.clue = "Pehle 2 number:  is ward ka number\nAakhri 2 number:  Adam ka patient number";
+            target.help = "Yeh Ward 13 hai, aur main Patient 27. Code 1327.";
+            target.foundLine = "Generator ki chabi! Ab Electrical Control room. Pehle breaker theek karne honge.";
+            target.emptyLine = "Safe ab khaali hai.";
+            var t = target.transform;
+            Box(t, "Body", Vector3.zero, new Vector3(.55f, .55f, .2f), "DarkSteel");
+            Box(t, "Door", new Vector3(0, 0, -.105f), new Vector3(.47f, .47f, .03f), "Rust");
+            Box(t, "Handle", new Vector3(-.13f, -.05f, -.14f), new Vector3(.04f, .16f, .04f), "Steel");
+            Box(t, "Status_Light", new Vector3(.1f, .13f, -.125f), new Vector3(.12f, .04f, .02f), "GlowRed");
+            target.statusLight = t.Find("Status_Light").GetComponent<Renderer>();
+            target.greenLight = green;
+            Glow(t, new Vector3(.2f, .5f, -1f), new Color(1f, .75f, .45f), 1.4f, 3f);
+
+            WallPaper("Paper_Hale_Diary", new Vector3(-8.85f, 1.45f, wall - .012f), "DR. HALE KI DIARY",
+                "Generator ki chabi safe mein hai.\n\nSafe ka code 4 number ka hai:\n\nPehle do number: is WARD ka number.\n\nAakhri do number: ADAM ka patient number. Wohi mareez jise main kabhi tor na saka.\n\n<i>V. Hale</i>");
+        }
+
+        /// <summary>Four breakers, switched on in the right order, on the power cabinets in the Electrical Control room.</summary>
+        static void PlaceBreakers()
+        {
+            var panel = Child(root, "Breakers", new Vector3(-9.1f, 1.3f, 117.03f), 0).gameObject.AddComponent<BreakerPanel>();
+            panel.greenLight = green;
+            panel.lights = new Renderer[4];
+            for (int i = 0; i < 4; i++)
+            {
+                var s = Thing<BreakerSwitch>("Breaker_" + (i + 1), new Vector3(-9.17f, 1.3f, 115.6f + i * .95f), new Vector3(.14f, 1f, .7f));     // 1 is on the left
+                s.panel = panel; s.index = i;
+                Box(s.transform, "Plate", Vector3.zero, new Vector3(.06f, .6f, .4f), "Black");
+                Box(s.transform, "Lever", new Vector3(.06f, -.1f, 0), new Vector3(.08f, .2f, .07f), "Rust");
+                Box(s.transform, "Light", new Vector3(.04f, .18f, 0), new Vector3(.03f, .09f, .22f), "GlowRed");
+                Label(s.transform, "Number", (i + 1).ToString(), new Vector3(.05f, .48f, 0), -90, new Vector2(.4f, .3f), new Color(.95f, .8f, .35f), true);
+                panel.lights[i] = s.transform.Find("Light").GetComponent<Renderer>();
+            }
+            panel.redLight = panel.lights[0].sharedMaterial;
+            Glow(panel.transform, new Vector3(1.2f, .8f, 0), new Color(1f, .75f, .45f), 3f, 4f);
+
+            bool found = Physics.Raycast(new Vector3(-8f, 1.5f, 119.5f), Vector3.left, out var wall, 3f);
+            WallPaper("Paper_Breaker_Note", new Vector3((found ? wall.point.x : -9.7f) + .012f, 1.5f, 119.5f), "BREAKER ON KARNE KI TARTEEB",
+                "Breaker sirf is tarteeb se on karein:\n\nPehle     <b>3</b>\nPhir        <b>1</b>\nPhir        <b>2</b>\nAakhir   <b>4</b>\n\nGhalat breaker dabaya to sab band ho jayen ge aur shuru se karna hoga.\n\n<i>Maintenance</i>", -90);
+        }
+
+        static float NorthWall(float x, float y, float fromZ)
+        {
+            Physics.SyncTransforms();
+            bool found = Physics.Raycast(new Vector3(x, y, fromZ), Vector3.forward, out var hit, 2f);
+            Debug.Log($"[Ward 13] wall at x {x}: {(found ? hit.collider.name + " z " + hit.point.z : "nothing")}");
+            return found ? hit.point.z : fromZ + .84f;
+        }
+
+        /// <summary>A readable sheet of paper on a wall (angle 0: the player looks north at it, -90: west).</summary>
+        static ReadablePaper WallPaper(string name, Vector3 at, string title, string text, float angle = 0)
+        {
+            var paper = Thing<ReadablePaper>(name, at, new Vector3(.36f, .46f, .06f));
+            paper.transform.localEulerAngles = new Vector3(0, angle, 0);
+            paper.title = title; paper.text = text;
+            var sheet = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            sheet.name = "Sheet"; Object.DestroyImmediate(sheet.GetComponent<Collider>());
+            sheet.transform.SetParent(paper.transform, false);
+            sheet.transform.localEulerAngles = new Vector3(0, 0, 3); sheet.transform.localScale = new Vector3(.27f, .38f, 1);
+            sheet.GetComponent<Renderer>().sharedMaterial = level.Find("Decals/STORY_Closure_Order").GetComponent<Renderer>().sharedMaterial;
+            Glow(paper.transform, new Vector3(0, .2f, -.7f), new Color(1f, .9f, .7f), .6f, 1.6f);
+            return paper;
         }
 
         static void PlaceGenerator()
@@ -203,6 +323,10 @@ namespace Ward13.EditorTools
 
         static void PlacePapers()
         {
+            var board = BoundsOf(level.Find("Props/Room_W_34").Cast<Transform>().First(t => t.name.StartsWith("PF_HV2_StaffNoticeboard")));
+            root.GetComponent<WardProgress>().fuseNote = WallPaper("Paper_Fuse_Note", new Vector3(board.center.x, 1.5f, board.min.z - .012f), "FUSE BOX: ZAROORI NOTE",
+                "Sirf chaar fuse hain: 5, 10, 15, 20 AMP.\nHar circuit ko ek fuse chahiye.\n\nX-RAY ko WARD se teen guna power chahiye.\n\nCORRIDOR ko SURGERY se aadhi power chahiye.\n\nGhalat fuse lagaya to short circuit hoga!\n\n<i>Maintenance</i>");
+
             void Paper(string decal, string title, string text)
             {
                 var sheet = level.Find("Decals/" + decal);
@@ -210,9 +334,9 @@ namespace Ward13.EditorTools
                 paper.title = title; paper.text = text;
                 Glow(paper.transform, new Vector3(0, .5f, 0), new Color(1f, .9f, .7f), 1.5f, 1.6f);
             }
-            Paper("STORY_Patient27_Record", "PATIENT RECORD No. 27", "Name:   Adam\nWard:   13\nDoctor: V. Hale\n\nTreatment 1 ..... no change\nTreatment 4 ..... screaming\nTreatment 9 ..... silent\n\nFamily not informed.\nContinue.\n\n<color=#8A1C14><b>CONFIDENTIAL</b></color>");
-            Paper("STORY_Fire_Report", "INCIDENT REPORT", "Fire started: 3:13 AM\nLocation: Ward 13\n\nDoors were locked from the outside.\n\nStaff lost:     9\nPatients lost: 26\n\nOne patient not found.\n\n<color=#8A1C14><b>DESTROY</b></color>");
-            Paper("STORY_Closure_Order", "CLOSURE ORDER", "Ward 13 is to be removed from all floor plans.\n\nLift button 13: disabled.\nStaff will say the ward never existed.\n\nSigned: Administration\n\n<color=#8A1C14><b>APPROVED</b></color>");
+            Paper("STORY_Patient27_Record", "PATIENT RECORD No. 27", "Naam:   Adam\nWard:   13\nDoctor: V. Hale\n\nTreatment 1 ..... koi farq nahi\nTreatment 4 ..... cheekhein\nTreatment 9 ..... khamoshi\n\nFamily ko nahi bataya gaya.\nTreatment jaari rahe.\n\n<color=#8A1C14><b>CONFIDENTIAL</b></color>");
+            Paper("STORY_Fire_Report", "INCIDENT REPORT", "Aag lagi: raat 3:13 AM\nJagah: Ward 13\n\nDarwaze bahar se lock thay.\n\nStaff halaak:     9\nPatients halaak: 26\n\nEk patient ka kuch pata nahi chala.\n\n<color=#8A1C14><b>DESTROY</b></color>");
+            Paper("STORY_Closure_Order", "CLOSURE ORDER", "Ward 13 ko har naqshe se hata diya jaye.\n\nLift ka button 13: band.\nStaff yehi kahe ga ke yeh ward kabhi tha hi nahi.\n\nSigned: Administration\n\n<color=#8A1C14><b>APPROVED</b></color>");
         }
 
         static void PlaceHidingLockers()

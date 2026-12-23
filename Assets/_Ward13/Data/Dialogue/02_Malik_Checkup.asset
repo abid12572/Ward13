@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 02_Malik_Checkup
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Dr. Malik
-    text: "Ah, our accident patient. Follow my finger\u2026 good. Any nausea?"
-  - speaker: '{player}'
-    text: No. Just tired.
-  - speaker: Dr. Malik
-    text: Aaram, paani, aur mobile bilkul nahi. Subah tak ghar.
+  - speaker: "Dr. Malik"
+    text: "Aaiye, accident wale patient. Meri ungli ko dekhein\u2026 good. Ulti ya chakkar to nahi aa rahe?"
+  - speaker: "{player}"
+    text: "Nahi doctor sahab, bas thakan bohat hai."
+  - speaker: "Dr. Malik"
+    text: "Theek hai. Aaram karein, paani piyen, aur mobile bilkul nahi. Subah tak ghar bhej denge."

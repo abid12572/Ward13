@@ -19,7 +19,6 @@ MonoBehaviour:
   viewDistance: 13
   viewAngle: 100
   closeSenseRadius: 1.6
-  crouchViewMultiplier: 0.5
   playerTargetHeight: 0.45
   sightCheckInterval: 0.1
   suspicionRiseRate: 0.8

@@ -581,7 +581,7 @@ namespace Ward13.EditorTools
         }
 
         /// <summary>A dirty copy of a hospital material: walls get peeling paint, props get rust, W05 gets soot.</summary>
-        static Material Dirty(Material source, string style)
+        internal static Material Dirty(Material source, string style)
         {
             if (!source || source.name.StartsWith("W13_")) return source;
             string n = source.name;

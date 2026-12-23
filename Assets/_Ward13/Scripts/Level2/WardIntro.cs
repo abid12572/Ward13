@@ -9,8 +9,8 @@ namespace Ward13.Level2
 {
     /// <summary>
     /// The story scenes of Ward 13:
-    /// 1. Opening: the lift is dead, footprints lead to a patient room.
-    /// 2. Adam (Patient 27) appears there and explains what happened and what to do. The objectives start here.
+    /// 1. Opening: the lift is dead, bloody footprints lead to a patient room.
+    /// 2. Adam's ghost waits there. The footprints are his. He explains what happened and what to do.
     /// 3. When the power comes back Dr. Hale wakes up: the camera shows him leaving the surgery.
     /// All lines can be changed in the Inspector.
     /// </summary>
@@ -18,36 +18,39 @@ namespace Ward13.Level2
     {
         [Header("Scene objects")]
         public GameObject adam;
-        public Transform adamView;             // camera while Adam talks
+        public Animator adamAnimator;
         public EnemyAI hale;                   // switched off until the power is back
         public Transform haleView;             // camera while Dr. Hale wakes up
-        public float adamDistance = 4.4f;
+        public float adamDistance = 2.8f;
         public int haleFirstPoint = 3;         // patrol point he walks to first
 
         [Header("Lines")]
         public DialogueLine[] opening =
         {
-            new DialogueLine("Thought", "Ward 13. Kareem told me never to press that button."),
-            new DialogueLine("Thought", "The lift is dead. I have to find another way out."),
-            new DialogueLine("Thought", "Footprints. Bare feet, in blood... and they are still wet."),
-            new DialogueLine("Hint", "WASD to walk.  Shift to run.  C to crouch.  E to use things.  Follow the footprints."),
+            new DialogueLine("Thought", "Ward 13… Kareem chacha ne isi button se mana kiya tha."),
+            new DialogueLine("Thought", "Lift band ho gayi hai. Wapas jane ka koi raasta nahi. Doosra exit dhoondna parega."),
+            new DialogueLine("Thought", "Yeh kya… khoon ke qadmon ke nishaan? Nange paon… aur abhi tak geele hain."),
+            new DialogueLine("Thought", "Jaise koi chahta ho ke main us ke peeche aaun."),
+            new DialogueLine("Hint", "WASD se chalo  ·  Shift se bhaago  ·  E se cheezein use karo"),
         };
         public DialogueLine[] adamStory =
         {
-            new DialogueLine("???", "You followed me. Good. Nobody has come here since the fire."),
-            new DialogueLine("{player}", "Who... what are you?"),
-            new DialogueLine("Adam", "Adam. Bed 27. Dr. Hale promised to cure us. He only wanted to see how much pain we could take."),
-            new DialogueLine("Adam", "The night of the fire he locked the doors from the outside. Twenty-six people burned. He never stopped working."),
-            new DialogueLine("{player}", "How do I get out of here?"),
-            new DialogueLine("Adam", "The emergency exit, at the far end. It needs power, and Hale's keycard."),
-            new DialogueLine("Adam", "I pulled out the four fuses to stop his machines, and hid them in the rooms near here. Put them back."),
-            new DialogueLine("Adam", "But be careful. When the lights come on... he wakes up."),
+            new DialogueLine("???", "Tum aa gaye. Mujhe laga tum bhi dar kar ruk jao ge."),
+            new DialogueLine("{player}", "K-kaun ho tum? Yeh nishaan… tumhare hain?"),
+            new DialogueLine("Adam", "Adam. Bed number 27. Haan, yeh mere hi qadam hain. Us raat se aaj tak sookhe nahi."),
+            new DialogueLine("Adam", "Dr. Hale kehta tha woh hamara ilaaj kar raha hai. Asal mein woh dekhta tha insaan kitna dard seh sakta hai."),
+            new DialogueLine("{player}", "To Ward 13 sach mein tha… aur woh aag?"),
+            new DialogueLine("Adam", "Jis raat aag lagi, us ne darwaze bahar se lock kar diye. Chabees log zinda jal gaye."),
+            new DialogueLine("{player}", "Mujhe yahan se nikalna hai. Please, koi raasta batao."),
+            new DialogueLine("Adam", "Raasta hai. Ward ke end pe emergency exit. Par usay power chahiye, aur Hale ka keycard."),
+            new DialogueLine("Adam", "Us ki machines rokne ke liye main ne chaar fuse nikaal kar chhupa diye thay. Unhein wapas lagana hoga."),
+            new DialogueLine("Adam", "Mere nishaan ke peeche chalna, main raasta dikhata rahoon ga. Bas yaad rakhna… lights aayen gi to woh bhi jaag jaye ga."),
         };
         public DialogueLine[] haleWakes =
         {
-            new DialogueLine("Adam", "The lights... He is awake."),
-            new DialogueLine("Adam", "His keycard is in locker 13. The code is hidden where only his patients carry it: in my bones."),
-            new DialogueLine("Adam", "Look at my X-rays in the Examination room. If he sees you, run, or hide in a corridor locker."),
+            new DialogueLine("Adam", "Lights aa gayin… woh jaag gaya."),
+            new DialogueLine("Adam", "Us ka keycard locker 13 mein hai. Aur code us ne wahan chhupaya hai jahan koi dekhta nahi… meri haddiyon mein."),
+            new DialogueLine("Adam", "Examination room mein mere X-rays dekho. Agar woh tumhein dekh le to rukna mat. Bhaago, ya corridor ke locker mein chhup jao."),
         };
 
         public static bool Playing { get; private set; }
@@ -59,6 +62,8 @@ namespace Ward13.Level2
             Show(false);
             hale.gameObject.SetActive(false);
         }
+
+        void Update() => adamAnimator.SetBool("Talk", Playing && DialogueUI.OtherSpeaks);
 
         IEnumerator Start()
         {
@@ -84,12 +89,18 @@ namespace Ward13.Level2
         {
             Playing = true;
             PlayerFreeze.Set(true);
-            yield return Flicker(adam.transform.position, true);
-            UseCamera(adamView);
+            yield return LampFlicker.Blackout(adam.transform.position, 12f, 0.6f, () => Show(true));
+
+            // both of them in the picture, like the talks in the hospital
+            Transform look = DialogueCamera.Begin(PlayerStealth.Current.transform, adam.transform, true);
+            Vector3 direction = look.position - adam.transform.position; direction.y = 0f;
+            adam.transform.rotation = Quaternion.LookRotation(direction);
             yield return new WaitForSeconds(0.8f);
             yield return Talk(adamStory);
+
             PlayerFreeze.Set(true);
-            yield return Flicker(adam.transform.position, false);
+            yield return LampFlicker.Blackout(adam.transform.position, 12f, 0.6f, () => Show(false));
+            DialogueCamera.End();
             PlayerFreeze.Set(false);
             WardProgress.Instance.HeardStory();
             Playing = false;
@@ -103,7 +114,7 @@ namespace Ward13.Level2
             ScreenFader fader = ScreenFader.Instance;
             fader.SetColor(Color.black);
             yield return fader.FadeTo(1f, 0.35f);
-            UseCamera(haleView);
+            Camera.main.transform.SetPositionAndRotation(haleView.position, haleView.rotation);
             hale.gameObject.SetActive(true);
             yield return null;
             yield return fader.FadeTo(0f, 0.5f);
@@ -135,24 +146,6 @@ namespace Ward13.Level2
             bool done = false;
             DialogueUI.Instance.Play(lines, () => done = true);
             while (!done) yield return null;
-        }
-
-        static void UseCamera(Transform view) => Camera.main.transform.SetPositionAndRotation(view.position, view.rotation);
-
-        /// <summary>The lamps near a place go out for a moment; Adam appears or disappears in the dark.</summary>
-        IEnumerator Flicker(Vector3 place, bool adamVisible)
-        {
-            var lamps = new List<FlickerLight>();
-            foreach (var lamp in FindObjectsByType<FlickerLight>(FindObjectsSortMode.None))
-                if (Vector3.Distance(lamp.transform.position, place) < 12f) lamps.Add(lamp);
-            for (int i = 0; i < 3; i++)
-            {
-                foreach (var lamp in lamps) { lamp.enabled = false; lamp.GetComponent<Light>().enabled = false; }
-                yield return new WaitForSeconds(i == 1 ? 0.5f : 0.12f);
-                if (i == 1) Show(adamVisible);
-                foreach (var lamp in lamps) lamp.enabled = true;
-                yield return new WaitForSeconds(0.1f);
-            }
         }
 
         void Show(bool on)

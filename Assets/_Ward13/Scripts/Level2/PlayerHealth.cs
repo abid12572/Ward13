@@ -51,7 +51,7 @@ namespace Ward13.Level2
             if (Hits >= maxHits) return;
             Hits++;
             healTimer = healDelay;
-            flash.color = new Color(0.6f, 0f, 0f, 0.4f);
+            flash.color = new Color(0.03f, 0.005f, 0.005f, 0.55f);    // the view goes dark for a moment, no red flash
             CameraShake.AddTrauma(0.9f);
             LeaveBlood();
             if (Hits >= maxHits) Died?.Invoke(enemy); else Hurt?.Invoke();
@@ -63,11 +63,11 @@ namespace Ward13.Level2
         {
             if (Hits > 0 && Hits < maxHits && (healTimer -= Time.deltaTime) <= 0f) { Hits--; healTimer = healDelay * 0.5f; }
 
-            float wanted = Hits == 0 ? 0f : Mathf.Lerp(0.55f, 1f, (Hits - 1f) / (maxHits - 1f));
-            bloodAlpha = Mathf.MoveTowards(bloodAlpha, wanted, Time.unscaledDeltaTime * (wanted > bloodAlpha ? 4f : 0.35f));
-            float pulse = Hits > 0 ? 0.08f * Mathf.Sin(Time.time * (3f + Hits * 2f)) : 0f;      // beats faster when badly hurt
+            float wanted = Hits == 0 ? 0f : Mathf.Lerp(0.5f, 0.9f, (Hits - 1f) / (maxHits - 1f));
+            bloodAlpha = Mathf.MoveTowards(bloodAlpha, wanted, Time.unscaledDeltaTime * (wanted > bloodAlpha ? 1.6f : 0.2f));
+            float pulse = Hits > 0 ? 0.04f * Mathf.Sin(Time.time * (1.2f + Hits * 0.7f)) : 0f;    // a slow pulse, a little faster when badly hurt
             blood.color = new Color(1f, 1f, 1f, Mathf.Clamp01(bloodAlpha + pulse * bloodAlpha));
-            flash.color = new Color(0.6f, 0f, 0f, Mathf.MoveTowards(flash.color.a, 0f, Time.unscaledDeltaTime * 1.2f));
+            flash.color = new Color(0.03f, 0.005f, 0.005f, Mathf.MoveTowards(flash.color.a, 0f, Time.unscaledDeltaTime * 1.2f));
         }
 
         void LeaveBlood()

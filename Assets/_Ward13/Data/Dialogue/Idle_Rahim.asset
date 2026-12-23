@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Idle_Rahim
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Mr. Rahim
-    text: "Ding\u2026 ding\u2026 Aaj raat sunna zaroor. Phir mujhe batana."
+  - speaker: "Mr. Rahim"
+    text: "Ding\u2026 ding\u2026 Aaj raat zaroor sunna. Phir mujhe batana."

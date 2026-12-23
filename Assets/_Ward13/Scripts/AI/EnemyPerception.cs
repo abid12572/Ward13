@@ -78,7 +78,7 @@ namespace Ward13.AI
 
             if (CanSeePlayer)
             {
-                float range = Mathf.Max(EffectiveViewDistance(), 0.01f);
+                float range = Mathf.Max(Profile.viewDistance, 0.01f);
                 float closeness = 1f - Mathf.Clamp01(lastSeenDistance / range);   // 0 at edge, 1 touching
                 Suspicion01 += Profile.suspicionRiseRate * (1f + closeness * 2f) * dt;
             }
@@ -115,11 +115,6 @@ namespace Ward13.AI
             return true;
         }
 
-        float EffectiveViewDistance()
-        {
-            return Profile.viewDistance * (stealth != null && stealth.IsCrouching ? Profile.crouchViewMultiplier : 1f);
-        }
-
         Vector3 EyePosition => eyes != null ? eyes.position : transform.position + Vector3.up * 1.6f;
 
         bool CheckVisible(out float distance)
@@ -132,7 +127,7 @@ namespace Ward13.AI
             Vector3 toTarget = target - eye;
             distance = toTarget.magnitude;
 
-            if (distance > EffectiveViewDistance()) return false;
+            if (distance > Profile.viewDistance) return false;
 
             if (distance > Profile.closeSenseRadius &&
                 Vector3.Angle(transform.forward, toTarget) > Profile.viewAngle * 0.5f)

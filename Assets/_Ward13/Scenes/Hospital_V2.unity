@@ -3104,7 +3104,7 @@ MonoBehaviour:
   - speaker: Humpty Dumpty
     text: Doctor kehte hain halat stable hai. Bas thora sa crack hai.
   - speaker: Thought
-    text: "All the king's horses\u2026 aur ek nurse Sara."
+    text: "Itne saare doctor\u2026 aur jorne wali akeli nurse Sara."
   nightLines: []
 --- !u!65 &53518704
 BoxCollider:
@@ -6439,7 +6439,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.CaptionInteractable
   lines:
   - speaker: Thought
-    text: "Employee of the month\u2026 all three of them?"
+    text: "Employee of the month\u2026 teeno ke teeno?"
   - speaker: Thought
     text: Shakal se to lagta hai yeh game bhi inhi ne banaya hai.
   nightLines: []
@@ -30835,7 +30835,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "W A S D  move   \xB7   Shift  sprint   \xB7   C  crouch\nE  talk / interact   \xB7   Mouse  look   \xB7   Esc  pause"
+  m_text: "W A S D  chalna   \xB7   Shift  bhaagna   \xB7   Mouse  dekhna\nE  baat karna / use karna   \xB7   Esc  pause"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -71601,8 +71601,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.ElevatorPanel
   dingInterval: 14
   mainMenuScene: MainMenu
-  panelThought: "Twelve buttons. And\u2026 thirteen. That wasn't there before."
-  pressThought: "Kareem said not to\u2026"
+  ward13Scene: Ward13
+  panelThought: "Barah button\u2026 aur yeh terah? Yeh pehle to yahan nahi tha."
+  pressThought: "Kareem chacha ne mana kiya tha\u2026"
   endCard: "<size=150%><color=#C0392B><b>WARD 13</b></color></size>\n<size=70%>Under development</size>\n\n<size=55%>Abhi 60% bana hai \u2013 100% hone ka intezar karein to see what's inside\u2026\n\n<i>Kareem ne mana kiya tha na?</i></size>"
   dingSource: {fileID: 1982631071}
 --- !u!114 &1694436321
@@ -73624,7 +73625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.CaptionInteractable
   lines:
   - speaker: Thought
-    text: "\"STAIRS \u2013 Staff only after 9 PM.\"  \u2026Lift hi theek hai."
+    text: "\"STAIRS \u2013 Staff only after 9 PM.\"  \u2026Chalo, lift hi theek hai."
   nightLines: []
 --- !u!65 &1720965356
 BoxCollider:
@@ -79045,9 +79046,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.CaptionInteractable
   lines:
   - speaker: Duck
-    text: Quack. Stay safe.
+    text: Quack. Apna khayal rakhna.
   - speaker: Thought
-    text: "\u2026Infection control ka level hi alag hai."
+    text: "\u2026Infection control ka level hi alag hai yahan."
   nightLines: []
 --- !u!65 &1854780605
 BoxCollider:

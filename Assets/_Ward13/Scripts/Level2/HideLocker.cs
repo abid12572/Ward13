@@ -15,9 +15,9 @@ namespace Ward13.Level2
         public void Interact()
         {
             foreach (EnemyAI enemy in EnemyAI.Active)
-                if (enemy.IsChasing && enemy.Perception.CanSeePlayer) { WardProgress.Say("Not now, he can see me!"); return; }
+                if (enemy.IsChasing && enemy.Perception.CanSeePlayer) { WardProgress.Say("Abhi nahi, woh mujhe dekh raha hai!"); return; }
 
-            if (EnemyAttack.AnyBusyNear(view.position, 5f)) { WardProgress.Say("He is right here. Run first!"); return; }
+            if (EnemyAttack.AnyBusyNear(view.position, 5f)) { WardProgress.Say("Woh bilkul saamne hai! Pehle bhaago!"); return; }
 
             PlayerStealth.Current.IsHidden = true;
             WardUI.Instance.Hide(view, () => PlayerStealth.Current.IsHidden = false);

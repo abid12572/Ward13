@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: 01_Sara_Wake
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Sara
-    text: "Arey, aaram se \u2013 itni jaldi mat utho. You're at City General. Do you remember the accident?"
-  - speaker: '{player}'
-    text: Thora thora. Sar phat raha hai.
-  - speaker: Sara
-    text: Halki si concussion hai. Dr. Malik chahte hain aap aaj raat yahin rahein, bas ehtiyatan.
-  - speaker: Sara
-    text: You can walk around if you like. Just stay on this floor.
-  - speaker: Sara
-    text: Dr. Malik will see you in the Consultation Room. Down the corridor, in the Clinical Wing.
-  - speaker: Hint
-    text: "WASD to walk  \xB7  Shift to sprint  \xB7  C to crouch  \xB7  E to talk or open doors"
+  - speaker: "Sara"
+    text: "Arey arey, aaram se! Itni jaldi mat uthein. Aap City General mein hain. Accident yaad hai aap ko?"
+  - speaker: "{player}"
+    text: "Thora thora\u2026 sar phat raha hai."
+  - speaker: "Sara"
+    text: "Halka sa concussion hai, tension wali baat nahi. Dr. Malik keh rahe hain aaj raat yahin rukna parega, bas observation ke liye."
+  - speaker: "{player}"
+    text: "Matlab ghar nahi ja sakte?"
+  - speaker: "Sara"
+    text: "Subah tak ki baat hai. Thora chal phir lein, acha lagega. Bas is floor se bahar mat jaiye ga."
+  - speaker: "Sara"
+    text: "Pehle Dr. Malik se mil lein. Corridor mein seedha jayen, Clinical Wing mein Consultation Room hai."
+  - speaker: "Hint"
+    text: "WASD se chalein  \u00b7  Shift se bhaagein  \u00b7  E se baat karein ya darwaza kholein"

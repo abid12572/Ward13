@@ -6,7 +6,7 @@ namespace Ward13.Level2
 {
     /// <summary>
     /// Connects the spawned player to the enemies: adds PlayerStealth (so they can see him),
-    /// passes on crouching, and makes noise when he runs. Walking and crouching are silent.
+    /// and makes noise when he runs. Walking is silent.
     /// </summary>
     public class PlayerNoise : MonoBehaviour
     {
@@ -16,7 +16,6 @@ namespace Ward13.Level2
 
         PlayableCharacterAnimator character;
         CharacterController body;
-        PlayerStealth stealth;
         float timer;
 
         void Update()
@@ -26,10 +25,8 @@ namespace Ward13.Level2
                 character = FindFirstObjectByType<PlayableCharacterAnimator>();   // the player is spawned after the scene starts
                 if (!character) return;
                 body = character.GetComponent<CharacterController>();
-                if (!character.TryGetComponent(out stealth)) stealth = character.gameObject.AddComponent<PlayerStealth>();
+                if (!character.TryGetComponent(out PlayerStealth _)) character.gameObject.AddComponent<PlayerStealth>();
             }
-
-            stealth.IsCrouching = character.Crouching;
 
             timer -= Time.deltaTime;
             if (timer > 0f) return;

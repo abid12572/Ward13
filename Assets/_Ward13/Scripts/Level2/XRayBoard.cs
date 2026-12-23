@@ -28,9 +28,9 @@ namespace Ward13.Level2
 
         public void Interact()
         {
-            if (!glow.enabled) { WardProgress.Say("An X-ray board. There is no power."); return; }
+            if (!glow.enabled) { WardProgress.Say("X-ray board hai, lekin power nahi hai."); return; }
             WardProgress.Instance.LookedAtXRays();
-            WardUI.Instance.LookAt(view, "Someone wrote on the frame:  \"Count the screws. Day after day.\"");
+            WardUI.Instance.LookAt(view, AdamGuide.Voice("Meri haddiyon mein lage screw gino… din ki tarteeb se. DAY 1 se DAY 4 tak."));
         }
     }
 }

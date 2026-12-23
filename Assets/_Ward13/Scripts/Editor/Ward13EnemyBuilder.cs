@@ -14,7 +14,7 @@ using Ward13.Story;
 namespace Ward13.EditorTools
 {
     /// <summary>
-    /// Step 2 of Level 2: bakes the NavMesh and places Dr. Hale, the checkpoints and the three scripted scares.
+    /// Step 2 of Level 2: bakes the NavMesh and places Dr. Hale, the checkpoints, the Burned Nurse and the Crawling Patient.
     /// Only the object "Ward13_Characters" is replaced when it runs again; the level itself is not touched.
     /// </summary>
     public static class Ward13EnemyBuilder
@@ -32,7 +32,6 @@ namespace Ward13.EditorTools
             new Vector2(0, 43.5f), new Vector2(0, 56f), new Vector2(-3.8f, 63.5f), new Vector2(0, 66f), new Vector2(0, 78f), new Vector2(3.8f, 78f),
             new Vector2(0, 85f), new Vector2(0, 97.5f), new Vector2(-4.4f, 104.5f), new Vector2(0, 111f), new Vector2(0, 118.5f), new Vector2(0, 124.5f),
         };
-        static readonly float[] Checkpoints = { 1.6f, 31f, 49f, 71f, 91f, 111f };
 
         [MenuItem("Ward 13/8. Place Enemies (Level 2)")]
         public static void Build()
@@ -56,7 +55,7 @@ namespace Ward13.EditorTools
             PlaceRules(root);
             PlaceCheckpoints(root);
             PlaceHale(root);
-            PlaceScares(root);
+            PlaceGhosts(root);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -141,10 +140,9 @@ namespace Ward13.EditorTools
 
         static void PlaceCheckpoints(Transform root)
         {
-            var go = new GameObject("Checkpoints");
+            var go = new GameObject("Checkpoints (every finished objective)");
             go.transform.SetParent(root, false);
             go.AddComponent<CheckpointRespawn>();
-            for (int i = 0; i < Checkpoints.Length; i++) Point(go.transform, "Checkpoint_" + (i + 1), new Vector2(0, Checkpoints[i]));
         }
 
         // ------------------------------------------------------------------ Dr. Hale
@@ -166,7 +164,7 @@ namespace Ward13.EditorTools
             {
                 // The player really walks at about 1.6 m/s and runs at about 4 m/s, so Hale is in between.
                 p.patrolSpeed = 1.25f; p.alertSpeed = 1.4f; p.searchSpeed = 2f; p.chaseSpeed = 3.2f;
-                p.viewDistance = 13f; p.viewAngle = 100f; p.closeSenseRadius = 1.6f; p.crouchViewMultiplier = .5f;
+                p.viewDistance = 13f; p.viewAngle = 100f; p.closeSenseRadius = 1.6f;
                 p.playerTargetHeight = .45f;                               // the player's pivot is at his waist
                 p.catchDistance = 1f; p.searchDuration = 14f;
             });
@@ -203,47 +201,43 @@ namespace Ward13.EditorTools
             return c;
         }
 
-        // ------------------------------------------------------------------ scripted scares
-        static void PlaceScares(Transform root)
+        // ------------------------------------------------------------------ the other ghosts
+        static void PlaceGhosts(Transform root)
         {
-            // Patient 27: stands at the end of the dark connector and is gone when you come close (script from the hospital level).
-            var adam = new GameObject("Scare_Patient27");
-            adam.transform.SetParent(root, false);
-            adam.transform.SetPositionAndRotation(new Vector3(.2f, 0, 32.4f), Quaternion.Euler(0, 180, 0));
-            Model("Patient27_Adam", adam.transform, AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/_Ward13/Animations/NPC/NPC_Patient27.controller"));
-            adam.AddComponent<Patient27Glimpse>().vanishDistance = 7f;
+            // Burned Nurse: her night round through the burned section, up and down
+            var nurse = Ghost(root, "BurnedNurse", new Vector2(-.3f, 77f), 0, "BurnedNurse/Nurse_PushWalk_InPlace", 1.5f, 0f, .42f, 45f);
+            var alarm = nurse.AddComponent<NurseAlarm>();
+            alarm.animator = nurse.GetComponentInChildren<Animator>();
+            var round = new GameObject("BurnedNurse_Round").transform; round.SetParent(root, false);
+            alarm.round = new[] { Point(round, "Point_1", new Vector2(-.3f, 77f)), Point(round, "Point_2", new Vector2(.2f, 82f)), Point(round, "Point_3", new Vector2(-.2f, 87.5f)) };
+            var chair = (GameObject)PrefabUtility.InstantiatePrefab(Prefab("PF_Wheelchair"), nurse.transform);
+            chair.transform.localPosition = new Vector3(0, 0, .85f);
+            foreach (var col in chair.GetComponentsInChildren<Collider>()) col.enabled = false;
 
-            // Burned Nurse: pushes an empty wheelchair away through the burned section.
-            var nurse = Scare(root, "Scare_BurnedNurse", "BurnedNurse", "BurnedNurse/Nurse_PushWalk_InPlace", new Vector2(-.4f, 80.5f), new Vector2(-.4f, 84.3f), .42f, 8f, 1.5f, 0f);
-            var cart = (GameObject)PrefabUtility.InstantiatePrefab(Prefab("PF_Wheelchair"), nurse);
-            cart.transform.localPosition = new Vector3(0, 0, .85f);
-            foreach (var col in cart.GetComponentsInChildren<Collider>()) col.enabled = false;
-
-            // Crawling Patient: comes out of the dark towards you in the generator wing.
-            var crawler = Scare(root, "Scare_CrawlingPatient", "CrawlingPatient", "CrawlingPatient/Crawler_FastCrawl_InPlace", new Vector2(.3f, 128.5f), new Vector2(.3f, 119f), 1.85f, 10.5f, 1f, -13f);     // the clip crawls 13 degrees to the side
-            // a weak glow that moves with it, otherwise nobody sees it in the dark corridor
-            var glow = new GameObject("Glow").AddComponent<Light>();
-            glow.transform.SetParent(crawler, false);
+            // Crawling Patient: waits in the dark in front of the generator
+            var crawler = Ghost(root, "CrawlingPatient", new Vector2(.3f, 127.5f), 180, "CrawlingPatient/Crawler_FastCrawl_InPlace", 1f, -13f, 1.85f, 200f);
+            crawler.AddComponent<CrawlerHunt>();
+            var glow = new GameObject("Glow").AddComponent<Light>();     // otherwise nobody sees it in the dark corridor
+            glow.transform.SetParent(crawler.transform, false);
             glow.transform.localPosition = new Vector3(.4f, 1.7f, 1.1f);
             glow.color = new Color(1f, .62f, .38f); glow.intensity = 3.5f; glow.range = 4.5f; glow.shadows = LightShadows.None;
         }
 
-        static Transform Scare(Transform root, string name, string model, string clip, Vector2 from, Vector2 to, float speed, float trigger, float clipSpeed, float turn)
+        /// <summary>A ghost that moves on the NavMesh. clipSpeed and turn make the feet match the movement.</summary>
+        static GameObject Ghost(Transform root, string model, Vector2 at, float angle, string clip, float clipSpeed, float turn, float speed, float turnSpeed)
         {
-            var go = new GameObject(name);
+            var go = new GameObject(model);
             go.transform.SetParent(root, false);
-            var a = new Vector3(from.x, 0, from.y); var b = new Vector3(to.x, 0, to.y);
-            go.transform.SetPositionAndRotation(a, Quaternion.LookRotation(b - a));
+            go.transform.SetPositionAndRotation(new Vector3(at.x, 0, at.y), Quaternion.Euler(0, angle, 0));
+            var agent = go.AddComponent<NavMeshAgent>();
+            agent.radius = .3f; agent.height = 1.6f; agent.speed = speed; agent.angularSpeed = turnSpeed; agent.acceleration = 8f;
             string path = $"{Data}/W13_{model}.controller";
             AssetDatabase.DeleteAsset(path);
             var c = AnimatorController.CreateAnimatorControllerAtPath(path);
             var move = c.layers[0].stateMachine.AddState("Move");
-            move.motion = Clip(clip); move.speed = clipSpeed;              // feet must match the moving speed, or it slides
+            move.motion = Clip(clip); move.speed = clipSpeed;
             Model(model, go.transform, c).transform.localRotation = Quaternion.Euler(0, turn, 0);
-            var scare = go.AddComponent<ScareWalk>();
-            scare.speed = speed; scare.triggerDistance = trigger;
-            scare.endPoint = Point(root, name + "_End", to);
-            return go.transform;
+            return go;
         }
 
         // ------------------------------------------------------------------ helpers

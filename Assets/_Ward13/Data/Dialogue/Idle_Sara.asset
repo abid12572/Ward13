@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Idle_Sara
   m_EditorClassIdentifier: Assembly-CSharp::Ward13.Story.DialogueData
   lines:
-  - speaker: Sara
-    text: "Kuch chahiye ho to Nurse Station par hoon. Aur please \u2013 zyada door mat jaana."
+  - speaker: "Sara"
+    text: "Kuch chahiye ho to main Nurse Station pe hoon. Aur please, zyada door mat jaiye ga."

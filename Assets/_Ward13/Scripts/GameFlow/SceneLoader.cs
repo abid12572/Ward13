@@ -30,6 +30,10 @@ public class SceneLoader : MonoBehaviour
 
     public void QuitGame()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;     // Application.Quit does nothing inside Unity
+#else
         Application.Quit();
+#endif
     }
 }

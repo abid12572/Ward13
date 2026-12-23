@@ -10,8 +10,8 @@ namespace Ward13.EditorTools
     /// <summary>
     /// Ward 13 > 1. Prepare Animation Clips  – import settings for every Mixamo clip (Humanoid, loops, root motion).
     /// Ward 13 > 3. Build Player Animator Controller – Animations/Player/Player_Locomotion.controller:
-    ///   Locomotion blend tree (Idle / Walk / Run on "Speed") and Crouch blend tree (idle pose / sneak on "Speed"),
-    ///   switched by the "Crouch" bool, IK pass on for FootIKGrounder.
+    ///   Locomotion blend tree (Idle / Walk / Run on "Speed") and a Talk state for conversations,
+    ///   switched by the "Talk" bool, IK pass on for FootIKGrounder.
     /// </summary>
     public static class Ward13Animations
     {
@@ -23,10 +23,9 @@ namespace Ward13.EditorTools
         const string BreathingIdle = Mixamo + "/Shared/YBot_Reference_WithSkin_BreathingIdle.fbx";
         const string WalkClip = Mixamo + "/Shared/Walk_InPlace.fbx";
         const string RunFbx = Loco + "/W13_Run_InPlace.fbx";
-        const string CrouchWalkFbx = Loco + "/W13_CrouchSneak_InPlace.fbx";
         const string PickUpFbx = Mixamo + "/Player/Player_PickUp.fbx";
         const string OpenDoorFbx = Mixamo + "/Player/Player_OpenDoor.fbx";
-        const float CrouchIdlePhase = 0.61f;   // frame of the sneak walk used as the crouch idle (both feet flat)
+
 
         // NPC + enemy clip folders (each clip gets its own Humanoid avatar).
         static readonly string[] OwnAvatarFolders =
@@ -98,22 +97,13 @@ namespace Ward13.EditorTools
                 imp.SaveAndReimport();
 
                 ModelImporterClipAnimation[] clips = imp.defaultClipAnimations;
-                if (path == CrouchWalkFbx && clips.Length > 0)
-                {
-                    // Crouch idle = one held frame of the sneak walk (same height and posture as the walk, feet flat).
-                    var walk = clips[0];
-                    walk.name = "SneakWalk";
-                    int f = Mathf.RoundToInt(walk.firstFrame + CrouchIdlePhase * (walk.lastFrame - walk.firstFrame));
-                    var pose = new ModelImporterClipAnimation { name = "SneakIdlePose", takeName = walk.takeName, firstFrame = f, lastFrame = f + 1 };
-                    clips = new[] { walk, pose };
-                }
                 foreach (var clip in clips)
                 {
                     bool action = path == PickUpFbx || path == OpenDoorFbx;
                     clip.loopTime = !action;
                     clip.loopPose = !action;
                     clip.lockRootRotation = true;   clip.keepOriginalOrientation = false;   // body orientation
-                    clip.lockRootHeightY = true;    clip.keepOriginalPositionY = true;      // keep crouch height
+                    clip.lockRootHeightY = true;    clip.keepOriginalPositionY = true;
                     clip.lockRootPositionXZ = true; clip.keepOriginalPositionXZ = false;    // played in place
                     clip.heightFromFeet = false;
                     clip.rotationOffset = 0f;
@@ -142,7 +132,7 @@ namespace Ward13.EditorTools
 
             var c = AnimatorController.CreateAnimatorControllerAtPath(PlayerController);
             c.AddParameter("Speed", AnimatorControllerParameterType.Float);      // reference speed (m/s / humanScale)
-            c.AddParameter("Crouch", AnimatorControllerParameterType.Bool);
+            c.AddParameter("Talk", AnimatorControllerParameterType.Bool);
             c.AddParameter("IdleVariant", AnimatorControllerParameterType.Float);
 
             // Standing: idle (3 variants) -> walk -> run, blended by Speed.
@@ -158,32 +148,23 @@ namespace Ward13.EditorTools
             AddClip(loco, WalkClip, PlayableCharacterAnimator.RefWalk);
             AddClip(loco, RunFbx, PlayableCharacterAnimator.RefRun);
 
-            // Crouching: held sneak pose -> sneak walk (slowed down), blended by Speed.
-            c.CreateBlendTreeInController("Crouch", out BlendTree crouch, 0);
-            crouch.blendType = BlendTreeType.Simple1D;
-            crouch.blendParameter = "Speed";
-            crouch.useAutomaticThresholds = false;
-            AddClip(crouch, CrouchWalkFbx, 0f, "SneakIdlePose");
-            AddClip(crouch, CrouchWalkFbx, PlayableCharacterAnimator.RefCrouch, "SneakWalk");
-            ChildMotion[] cc = crouch.children;
-            if (cc.Length > 1) { cc[1].timeScale = PlayableCharacterAnimator.CrouchClipTimeScale; crouch.children = cc; }
-
             AnimatorStateMachine sm = c.layers[0].stateMachine;
             AnimatorState locoState = sm.states.First(s => s.state.name == "Locomotion").state;
-            AnimatorState crouchState = sm.states.First(s => s.state.name == "Crouch").state;
-            locoState.iKOnFeet = crouchState.iKOnFeet = true;
+            AnimatorState talkState = sm.AddState("Talk");
+            talkState.motion = AssetDatabase.LoadAllAssetsAtPath(Mixamo + "/NPC/NPC_TalkingStanding.fbx").OfType<AnimationClip>().First(a => !a.name.StartsWith("__preview__"));
+            locoState.iKOnFeet = talkState.iKOnFeet = true;
             sm.defaultState = locoState;
 
             AnimatorControllerLayer[] layers = c.layers;
             layers[0].iKPass = true;        // FootIKGrounder plants the feet on stairs / slopes
             c.layers = layers;
 
-            var toCrouch = locoState.AddTransition(crouchState);
-            toCrouch.hasExitTime = false; toCrouch.duration = 0.25f;
-            toCrouch.AddCondition(AnimatorConditionMode.If, 0f, "Crouch");
-            var toStand = crouchState.AddTransition(locoState);
-            toStand.hasExitTime = false; toStand.duration = 0.25f;
-            toStand.AddCondition(AnimatorConditionMode.IfNot, 0f, "Crouch");
+            var toTalk = locoState.AddTransition(talkState);
+            toTalk.hasExitTime = false; toTalk.duration = 0.3f;
+            toTalk.AddCondition(AnimatorConditionMode.If, 0f, "Talk");
+            var toStand = talkState.AddTransition(locoState);
+            toStand.hasExitTime = false; toStand.duration = 0.3f;
+            toStand.AddCondition(AnimatorConditionMode.IfNot, 0f, "Talk");
 
             AssetDatabase.SaveAssets();
             return c;

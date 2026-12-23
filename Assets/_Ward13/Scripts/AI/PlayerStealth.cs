@@ -16,9 +16,6 @@ namespace Ward13.AI
         [Tooltip("True while the player is inside a locker or other hiding spot. Enemies cannot see or catch a hidden player.")]
         public bool IsHidden;
 
-        [Tooltip("True while crouching. Enemies see a crouching player from a shorter distance.")]
-        public bool IsCrouching;
-
         void OnEnable() => Current = this;
 
         void OnDisable()

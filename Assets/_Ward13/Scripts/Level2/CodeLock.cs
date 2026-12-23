@@ -3,19 +3,31 @@ using Ward13.Story;
 
 namespace Ward13.Level2
 {
-    /// <summary>Puzzle 3: locker 13 opens with the code from the X-rays and holds Dr. Hale's keycard.</summary>
+    /// <summary>
+    /// A keypad lock with four digits. Used twice:
+    /// Puzzle 3: locker 13, code from the X-rays (screws on day 1-4), holds Dr. Hale's keycard.
+    /// Puzzle 4: the safe in his office, code from his diary (Ward 13 + Patient 27), holds the generator key.
+    /// </summary>
     public class CodeLock : MonoBehaviour, IStoryInteractable
     {
-        public string code = "2714";        // screws on day 1, 2, 3 and 4
+        public enum Item { Keycard, GeneratorKey }
+
+        public string title = "LOCKER 13";
+        public string code = "2714";
+        public Item holds = Item.Keycard;
+        [TextArea] public string clue;       // shown on the keypad
+        [TextArea] public string help;       // Adam says it after three wrong codes
+        [TextArea] public string foundLine, emptyLine;
         public float wrongCodeNoise = 18f;  // metres
         public Renderer statusLight;
         public Material greenLight;
 
         public bool IsOpen { get; private set; }
+        public int WrongTries { get; private set; }
 
         public void Interact()
         {
-            if (IsOpen) { WardProgress.Say("Locker 13. Empty now."); return; }
+            if (IsOpen) { WardProgress.Say(emptyLine); return; }
             WardUI.Instance.AskCode(this);
         }
 
@@ -24,13 +36,14 @@ namespace Ward13.Level2
         {
             if (typed != code)
             {
+                WrongTries++;
                 WardProgress.MakeNoise(transform.position, wrongCodeNoise);     // the lock buzzes loudly
                 return false;
             }
             IsOpen = true;
             statusLight.sharedMaterial = greenLight;
-            WardProgress.Instance.FoundKeycard();
-            WardProgress.Say("Dr. Hale's keycard. Adam was right. Now the generator.");
+            if (holds == Item.Keycard) WardProgress.Instance.FoundKeycard(); else WardProgress.Instance.FoundGeneratorKey();
+            AdamGuide.Speak(foundLine);
             return true;
         }
     }

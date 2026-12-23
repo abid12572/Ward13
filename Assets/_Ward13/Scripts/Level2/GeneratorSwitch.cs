@@ -3,7 +3,7 @@ using Ward13.Story;
 
 namespace Ward13.Level2
 {
-    /// <summary>Puzzle 4: the old generator needs a few pulls to start. Every pull can be heard far away.</summary>
+    /// <summary>Puzzle 6: needs the key from the safe and all four breakers, then a few pulls to start. Every pull can be heard far away.</summary>
     public class GeneratorSwitch : MonoBehaviour, IStoryInteractable
     {
         public int pullsNeeded = 3;
@@ -21,16 +21,19 @@ namespace Ward13.Level2
 
         public void Interact()
         {
-            if (WardProgress.Instance.GeneratorOn) { WardProgress.Say("The generator is running."); return; }
+            if (WardProgress.Instance.GeneratorOn) { WardProgress.Say("Generator chal raha hai."); return; }
+
+            if (!WardProgress.Instance.HasGeneratorKey) { WardProgress.Say("Chabi ke bagair nahi chalega. Hale ke office mein dekhna parega."); return; }
+            if (!WardProgress.Instance.BreakersOn) { WardProgress.Say("Breaker band hain. Electrical Control room saamne hai."); return; }
 
             pulls++;
             WardProgress.MakeNoise(transform.position, noiseRadius);
-            if (pulls < pullsNeeded) { WardProgress.Say(pulls == 1 ? "It coughs... He must have heard that. Again!" : "Almost. Again!"); return; }
+            if (pulls < pullsNeeded) { WardProgress.Say(pulls == 1 ? "Khans kar band ho gaya… us ne zaroor suna hoga. Dobara!" : "Bas thora sa aur. Dobara!"); return; }
 
             statusLight.sharedMaterial = greenLight;
             foreach (Light l in exitLights) l.enabled = true;
             WardProgress.Instance.StartedGenerator();
-            WardProgress.Say("It runs. The emergency exit has power.");
+            AdamGuide.Speak("Chal gaya! Ab exit ki taraf BHAAGO!");
         }
     }
 }

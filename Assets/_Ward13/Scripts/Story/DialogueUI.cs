@@ -30,6 +30,10 @@ namespace Ward13.Story
             }
         }
         public static bool IsOpen => instance != null && instance.open;
+        /// <summary>True while a line of the player is on screen (he plays the talking animation, the NPC listens).</summary>
+        public static bool PlayerSpeaks => IsOpen && instance.index < instance.lines.Count && instance.lines[instance.index].speaker == "{player}";
+        /// <summary>True while somebody else speaks.</summary>
+        public static bool OtherSpeaks => IsOpen && !PlayerSpeaks;
 
         [SerializeField] GameObject box, thoughtBox;
         [SerializeField] TextMeshProUGUI nameText, lineText, continueText, thoughtText;
@@ -145,7 +149,7 @@ namespace Ward13.Story
             }
             continueText.enabled = !typing;
 
-            if (PauseMenu.IsPaused) return;
+            if (PauseMenu.IsPaused) { inputDelay = Mathf.Max(inputDelay, 0.2f); return; }     // the click on Resume must not skip a line
             if (inputDelay > 0f) { inputDelay -= Time.unscaledDeltaTime; return; }
             bool next = (Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame ||
                          Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame)) ||
