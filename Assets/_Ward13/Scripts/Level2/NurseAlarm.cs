@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Ward13.Sound;
 using UnityEngine.AI;
 using Ward13.AI;
 using Ward13.Horror;
@@ -45,6 +46,7 @@ namespace Ward13.Level2
             }
 
             quiet -= Time.deltaTime;
+            agent.isStopped = PlayerInTheWay();
             PlayerStealth player = PlayerStealth.Current;
             if (player == null || player.IsHidden || WardProgress.Instance.Escaped) return;
             Vector3 to = player.transform.position - transform.position; to.y = 0f;
@@ -54,6 +56,14 @@ namespace Ward13.Level2
                 AdamGuide.Speak("Sister Zubaida… us raat bhi duty pe thi. Us ki nazar se bacho, warna cheekhegi aur Hale aa jaye ga.", 6f);
             }
             if (quiet <= 0f && Sees(player.transform, to)) StartCoroutine(Scream(player.transform.position));
+        }
+
+        /// <summary>She waits instead of pushing the wheelchair through the player.</summary>
+        bool PlayerInTheWay()
+        {
+            if (PlayerStealth.Current == null || PlayerStealth.Current.IsHidden) return false;
+            Vector3 to = PlayerStealth.Current.transform.position - transform.position; to.y = 0f;
+            return to.magnitude < 1.9f && Vector3.Angle(transform.forward, to) < 50f;
         }
 
         bool Sees(Transform player, Vector3 to)
@@ -68,6 +78,7 @@ namespace Ward13.Level2
             screaming = true;
             agent.isStopped = true;
             animator.speed = 0f;
+            Sfx.At("nurse_scream", transform.position + Vector3.up * 1.5f, 1f, 60f);
             CameraShake.AddTrauma(0.8f);
             WardProgress.MakeNoise(playerPosition, screamRadius);
             AdamGuide.SpeakOnce("Us ne tumhein dekh liya! Hale aa raha hai, chhup jao!");

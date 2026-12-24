@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.Story;
 
 namespace Ward13.Level2
@@ -28,8 +29,10 @@ namespace Ward13.Level2
 
             pulls++;
             WardProgress.MakeNoise(transform.position, noiseRadius);
+            Sfx.At(pulls < pullsNeeded ? "generator_cough" : "generator_start", transform.position, 1f, 35f);
             if (pulls < pullsNeeded) { WardProgress.Say(pulls == 1 ? "Khans kar band ho gaya… us ne zaroor suna hoga. Dobara!" : "Bas thora sa aur. Dobara!"); return; }
 
+            Sfx.Loop("generator_run", transform, 0.7f, 28f, 2.3f);
             statusLight.sharedMaterial = greenLight;
             foreach (Light l in exitLights) l.enabled = true;
             WardProgress.Instance.StartedGenerator();

@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 5562904170930152493}
   - component: {fileID: 1528544443437481674}
   - component: {fileID: 5235284261724243897}
+  - component: {fileID: 7491654509584785496}
   m_Layer: 0
   m_Name: NPC_Ayesha
   m_TagString: Untagged
@@ -257,6 +258,27 @@ MonoBehaviour:
   turnSpeed: 4
   markerOffset: {x: 0, y: 1.7, z: 0}
   marker: {fileID: 76933166294464406}
+--- !u!65 &7491654509584785496
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101899519718626984}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.6, z: 0.6}
+  m_Center: {x: 0, y: 0.32, z: 0.42}
 --- !u!1001 &8542178035934388382
 PrefabInstance:
   m_ObjectHideFlags: 0

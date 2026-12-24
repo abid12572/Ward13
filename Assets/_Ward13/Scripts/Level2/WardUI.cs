@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using Ward13.Sound;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Ward13.AI;
@@ -84,6 +85,7 @@ namespace Ward13.Level2
         /// <summary>First number: choose a fuse. Second number: the two fuses change places.</summary>
         void ChooseFuse(int circuit)
         {
+            Sfx.Play("fuse_pickup", 0.5f);
             if (chosen < 0) { chosen = circuit; fuseMessage.text = $"{fuseBox.circuits[circuit]} ka fuse chuna. Ab doosra number dabao."; }
             else
             {
@@ -241,6 +243,7 @@ namespace Ward13.Level2
         public void Type(int digit)
         {
             typed += digit;
+            Sfx.Play("keypad_beep", 0.5f);
             codeMessage.text = "";
             if (typed.Length == 4)
             {

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.AI;
 
 namespace Ward13.Level2
@@ -51,6 +52,7 @@ namespace Ward13.Level2
             Busy = true;
             ai.Stop();
             ai.enabled = false;                        // the brain pauses while he attacks and recovers
+            Sfx.At("hale_swing", transform.position + Vector3.up * 1.4f, 1f, 15f, 0.3f);
             ai.animator.CrossFadeInFixedTime("Catch", 0.12f, 0, 0.75f);
 
             for (float t = 0f; t < swingTime; t += Time.deltaTime)

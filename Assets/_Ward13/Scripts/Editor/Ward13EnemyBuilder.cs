@@ -81,6 +81,7 @@ namespace Ward13.EditorTools
             Physics.SyncTransforms();
             // Doors count as open: their moving leaves are left out, Dr. Hale opens them himself.
             var leaves = new HashSet<Transform>();
+            foreach (var a in Object.FindObjectsByType<NavMeshAgent>(FindObjectsInactive.Include, FindObjectsSortMode.None)) leaves.Add(a.transform);     // the enemies are not walls
             foreach (var d in Object.FindObjectsByType<DoorInteractable>(FindObjectsSortMode.None)) leaves.Add(d.doorPivot);
             foreach (var d in Object.FindObjectsByType<DoubleDoorInteractable>(FindObjectsSortMode.None)) { leaves.Add(d.leftDoorPivot); leaves.Add(d.rightDoorPivot); }
             bool Skip(Component c)
@@ -173,6 +174,7 @@ namespace Ward13.EditorTools
             ai.patrolRoute = route;
             hale.AddComponent<EnemyDoorOpener>();
             hale.AddComponent<EnemyAttack>();
+            Solid(hale, new Vector3(0, .95f, 0), 1.9f, 1);
             ai.animator = Model("DrHale", hale.transform, HaleController());
             ai.onStateChanged = new UnityEngine.Events.UnityEvent<string>();
             ai.onChaseStarted = new UnityEngine.Events.UnityEvent(); ai.onPlayerLost = new UnityEngine.Events.UnityEvent(); ai.onPlayerCaught = new UnityEngine.Events.UnityEvent();
@@ -212,11 +214,12 @@ namespace Ward13.EditorTools
             alarm.round = new[] { Point(round, "Point_1", new Vector2(-.3f, 77f)), Point(round, "Point_2", new Vector2(.2f, 82f)), Point(round, "Point_3", new Vector2(-.2f, 87.5f)) };
             var chair = (GameObject)PrefabUtility.InstantiatePrefab(Prefab("PF_Wheelchair"), nurse.transform);
             chair.transform.localPosition = new Vector3(0, 0, .85f);
-            foreach (var col in chair.GetComponentsInChildren<Collider>()) col.enabled = false;
+            Solid(nurse, new Vector3(0, .85f, 0), 1.7f, 1);
 
             // Crawling Patient: waits in the dark in front of the generator
             var crawler = Ghost(root, "CrawlingPatient", new Vector2(.3f, 127.5f), 180, "CrawlingPatient/Crawler_FastCrawl_InPlace", 1f, -13f, 1.85f, 200f);
             crawler.AddComponent<CrawlerHunt>();
+            Solid(crawler, new Vector3(0, .32f, 0), 1.1f, 2);
             var glow = new GameObject("Glow").AddComponent<Light>();     // otherwise nobody sees it in the dark corridor
             glow.transform.SetParent(crawler.transform, false);
             glow.transform.localPosition = new Vector3(.4f, 1.7f, 1.1f);
@@ -241,6 +244,17 @@ namespace Ward13.EditorTools
         }
 
         // ------------------------------------------------------------------ helpers
+        /// <summary>A solid body, so the player cannot walk through. direction: 1 = standing, 2 = lying.
+        /// "Ignore Raycast" keeps the player's camera from jumping when an enemy is behind him.</summary>
+        internal static void Solid(GameObject go, Vector3 centre, float length, int direction)
+        {
+            if (!go.TryGetComponent(out CapsuleCollider body)) body = go.AddComponent<CapsuleCollider>();
+            body.center = centre; body.height = length; body.radius = .32f; body.direction = direction;
+            if (!go.TryGetComponent(out Rigidbody rb)) rb = go.AddComponent<Rigidbody>();
+            rb.isKinematic = true; rb.useGravity = false;
+            foreach (var c in go.GetComponentsInChildren<Collider>(true)) { c.enabled = true; c.gameObject.layer = 2; }
+        }
+
         static Transform Point(Transform parent, string name, Vector2 at)
         {
             var t = new GameObject(name).transform;

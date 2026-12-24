@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 
 namespace Ward13.Level2
 {
@@ -25,6 +26,7 @@ namespace Ward13.Level2
             if (!progress.PowerOn) { WardProgress.Say("Breaker mein power nahi hai."); return; }
 
             int number = index + 1;
+            Sfx.At("breaker_switch", lights[index].transform.position);
             for (int i = 0; i < done; i++)
                 if (order[i] == number) { WardProgress.Say($"Breaker {number} pehle se on hai."); return; }
 
@@ -32,6 +34,7 @@ namespace Ward13.Level2
             {
                 AllOff();
                 wrong++;
+                Sfx.At("short_circuit", transform.position);
                 WardProgress.MakeNoise(transform.position, noiseRadius);
                 if (wrong >= helpAfter) AdamGuide.Speak($"Tarteeb yeh hai: {string.Join(", phir ", order)}.", 7f);
                 else WardProgress.Say("Ghalat tarteeb! Sab band ho gaye. Saath wala note parho, phir shuru se.");

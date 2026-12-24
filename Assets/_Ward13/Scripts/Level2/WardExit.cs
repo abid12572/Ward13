@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Ward13.Sound;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using Ward13.AI;
@@ -8,13 +9,12 @@ using Ward13.Story;
 
 namespace Ward13.Level2
 {
-    /// <summary>Puzzle 7 and the ending: the exit needs the generator and Dr. Hale's keycard.</summary>
+    /// <summary>Puzzle 7 and the ending: the exit needs the generator and Dr. Hale's keycard. WardEnding plays the last cutscene.</summary>
     public class WardExit : MonoBehaviour, IStoryInteractable
     {
         public Transform[] leftDoor, rightDoor;
         public Renderer statusLight;
         public Material greenLight;
-        public float openSeconds = 2f;
         public string mainMenuScene = "MainMenu";
         public DialogueLine[] lastWords =
         {
@@ -41,22 +41,12 @@ namespace Ward13.Level2
         IEnumerator Ending()
         {
             PlayerFreeze.Set(true);
-            Vector3 eye = transform.position + new Vector3(0f, 0.5f, -4f);
-            Camera.main.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(transform.position - eye));
-            statusLight.sharedMaterial = greenLight;
-
-            for (float moved = 0f; moved < 1.05f;)
-            {
-                float step = 1.05f / openSeconds * Time.deltaTime;
-                moved += step;
-                foreach (Transform t in leftDoor) t.position += Vector3.left * step;
-                foreach (Transform t in rightDoor) t.position += Vector3.right * step;
-                yield return null;
-            }
+            Sfx.Loop("ending_music", transform, 0.7f, 0f, 1.5f).loop = false;
+            yield return WardEnding.Play(this);          // the last cutscene, ends with a black screen
 
             ScreenFader fader = ScreenFader.Instance;
             fader.SetColor(Color.black);
-            yield return fader.FadeTo(1f, 1.5f);
+            fader.SetAlpha(1f);
             TitleCard card = TitleCard.Show(endCard, 0f, 60f);
             yield return card.FadeText(1f, 1.5f);
             yield return new WaitForSecondsRealtime(2f);

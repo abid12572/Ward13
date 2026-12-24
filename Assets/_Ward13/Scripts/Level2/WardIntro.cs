@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.AI;
 using Ward13.Horror;
 using Ward13.Story;
@@ -89,6 +90,7 @@ namespace Ward13.Level2
         {
             Playing = true;
             PlayerFreeze.Set(true);
+            Sfx.Play("adam_appear", 0.8f);
             yield return LampFlicker.Blackout(adam.transform.position, 12f, 0.6f, () => Show(true));
 
             // both of them in the picture, like the talks in the hospital

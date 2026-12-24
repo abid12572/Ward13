@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.Story;
 
 namespace Ward13.Level2
@@ -53,12 +54,14 @@ namespace Ward13.Level2
             if (RightOnes() < correct.Length)
             {
                 WrongTries++;
+                Sfx.At("short_circuit", transform.position);
                 StartCoroutine(LampFlicker.Blackout(transform.position, 15f, 0.5f, null));      // short circuit
                 WardProgress.MakeNoise(transform.position, 25f);
                 return false;
             }
             foreach (GameObject fuse in fuses) fuse.SetActive(true);
             statusLight.sharedMaterial = greenLight;
+            Sfx.Play("power_on", 0.9f);
             WardProgress.Instance.RestorePower();
             return true;
         }

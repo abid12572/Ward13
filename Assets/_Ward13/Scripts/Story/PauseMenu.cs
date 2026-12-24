@@ -42,7 +42,7 @@ namespace Ward13.Story
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
             if (IsPaused) { Resume(); return; }
             // Esc already closes the elevator panel, and the end card owns the screen.
-            if (liftPanelOpen || TitleCardVisible()) return;
+            if (liftPanelOpen || TitleCardVisible() || Ward13.Level2.WardEnding.Playing) return;
             Pause();
         }
 

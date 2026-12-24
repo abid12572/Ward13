@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Ward13.Sound;
 using UnityEngine.AI;
 using Ward13.AI;
 using Ward13.Horror;
@@ -56,6 +57,7 @@ namespace Ward13.Level2
         IEnumerator Hunt()
         {
             hunting = true;
+            Sfx.At("crawler_growl", transform.position, 1f, 25f, 0.3f);
             yield return LampFlicker.Blackout(transform.position, 14f, 0.35f, () => Show(true));
             AdamGuide.SpeakOnce("Neeche dekho! Bilal… Hale ne us ki taangein tor di thin. Paas mat aane dena!", 5f);
 
@@ -84,6 +86,7 @@ namespace Ward13.Level2
         {
             foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = on;
             foreach (var l in GetComponentsInChildren<Light>(true)) l.enabled = on;
+            foreach (var c in GetComponentsInChildren<Collider>(true)) c.enabled = on;      // nobody bumps into it while it is invisible
         }
     }
 }

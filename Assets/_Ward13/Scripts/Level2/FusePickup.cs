@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.Story;
 
 namespace Ward13.Level2
@@ -15,6 +16,7 @@ namespace Ward13.Level2
         public void Interact()
         {
             WardProgress progress = WardProgress.Instance;
+            Sfx.Play("fuse_pickup", 0.8f);
             progress.FoundFuse();
             if (progress.FusesFound == 1) AdamGuide.Speak("Pehla mil gaya. Teen aur hain, mere nishaan ke peeche aao.");
             if (progress.FusesFound == progress.fusesNeeded) AdamGuide.Speak("Yeh aakhri tha. Lekin har fuse ki apni jagah hai… pehle Staff Room ka note parh lo.", 6f);

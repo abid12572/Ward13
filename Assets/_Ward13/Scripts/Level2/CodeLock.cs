@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.Story;
 
 namespace Ward13.Level2
@@ -37,10 +38,12 @@ namespace Ward13.Level2
             if (typed != code)
             {
                 WrongTries++;
+                Sfx.At("code_wrong", transform.position);
                 WardProgress.MakeNoise(transform.position, wrongCodeNoise);     // the lock buzzes loudly
                 return false;
             }
             IsOpen = true;
+            Sfx.At("code_right", transform.position);
             statusLight.sharedMaterial = greenLight;
             if (holds == Item.Keycard) WardProgress.Instance.FoundKeycard(); else WardProgress.Instance.FoundGeneratorKey();
             AdamGuide.Speak(foundLine);

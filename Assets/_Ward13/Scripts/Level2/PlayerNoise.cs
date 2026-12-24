@@ -1,6 +1,7 @@
 using UnityEngine;
 using Ward13.AI;
 using Ward13.Characters;
+using Ward13.Story;
 
 namespace Ward13.Level2
 {
@@ -31,6 +32,10 @@ namespace Ward13.Level2
             timer -= Time.deltaTime;
             if (timer > 0f) return;
             timer = noiseInterval;
+
+            // While the controls are off (locker, keypad, paper, dialogue) the CharacterController keeps its last speed.
+            // Without this line a player who ran into a locker was "heard" running inside it, and Hale never left.
+            if (PlayerFreeze.Frozen || PlayerStealth.Current == null || PlayerStealth.Current.IsHidden) return;
 
             Vector3 speed = body.velocity; speed.y = 0f;
             if (speed.magnitude < noisySpeed) return;

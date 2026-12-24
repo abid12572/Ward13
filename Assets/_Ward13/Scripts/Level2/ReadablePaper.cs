@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.Story;
 
 namespace Ward13.Level2
@@ -14,6 +15,7 @@ namespace Ward13.Level2
         public void Interact()
         {
             WasRead = true;
+            Sfx.Play("paper", 0.8f);
             WardUI.Instance.Read(title, text);
             WardProgress.Instance.ShowObjective();
         }

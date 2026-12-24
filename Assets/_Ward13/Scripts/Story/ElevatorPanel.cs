@@ -140,6 +140,12 @@ namespace Ward13.Story
 
             if (Application.CanStreamedLevelBeLoaded(ward13Scene))
             {
+                // The ride up: Resources/Cutscenes/Elevator. Without the video the game simply goes on.
+                var night = FindFirstObjectByType<NightTransition>();
+                if (night && night.humSource) night.humSource.Stop();
+                bool arrived = false;
+                Cutscene.Play("Elevator", () => arrived = true);
+                while (!arrived) yield return null;
                 SceneManager.LoadScene(ward13Scene);   // the screen stays black; WardIntro fades it in
                 yield break;
             }

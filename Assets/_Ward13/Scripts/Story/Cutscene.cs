@@ -14,7 +14,8 @@ namespace Ward13.Story
     /// Plays a video over the whole screen, then runs what comes next. Space, Enter or Esc skips it.
     /// The videos are in Resources/Cutscenes:
     ///  - "Intro" plays once when the game starts in the main menu;
-    ///  - "Crash_Haider", "Crash_Areeba" and "Crash_Abid" play after the character was chosen (CharacterSelectionManager).
+    ///  - "Crash_Haider", "Crash_Areeba" and "Crash_Abid" play after the character was chosen (CharacterSelectionManager);
+    ///  - "Elevator" plays after button 13 was pressed (ElevatorPanel).
     /// </summary>
     public class Cutscene : MonoBehaviour
     {

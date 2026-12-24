@@ -1,4 +1,5 @@
 using UnityEngine;
+using Ward13.Sound;
 using Ward13.AI;
 using Ward13.Story;
 
@@ -20,7 +21,8 @@ namespace Ward13.Level2
             if (EnemyAttack.AnyBusyNear(view.position, 5f)) { WardProgress.Say("Woh bilkul saamne hai! Pehle bhaago!"); return; }
 
             PlayerStealth.Current.IsHidden = true;
-            WardUI.Instance.Hide(view, () => PlayerStealth.Current.IsHidden = false);
+            Sfx.Play("locker_open", 0.7f);
+            WardUI.Instance.Hide(view, () => { PlayerStealth.Current.IsHidden = false; Sfx.Play("locker_close", 0.6f); });
         }
     }
 }
